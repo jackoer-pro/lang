@@ -7,3 +7,17 @@ FRONTEND_GUIDELINES, BACKEND_STRUCTURE and IMPLEMENTATION_PLAN.
 - The docs win over the code. To go beyond them (a new dependency, screen, route,
   API or table), propose the doc change, get the user's OK, update it, then code.
 - Progress is in docs/flow-log.md.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues in jackoer-pro/lang (private); in Claude Code cloud sessions use the REST forms (`gh api`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
