@@ -4,11 +4,12 @@
 
 **Design principles:**
 - **Culture-first and timeless.** Vietnamese craft, nature and wisdom; no trendy effects. Good design and real value for people.
-- **Simple.** The fewest screens and choices that do the job. One block list, three tabs, no account, no subscription.
+- **Simple.** The fewest screens and choices that do the job. One block list, four tabs, no account, no subscription.
 
 Status: **Approved 2026-12-03** (end of Phase 2).
 - Updated 2026-12-03: iPhone first; Mac and Windows added as Later.
 - Updated 2026-12-04 with the [grill decisions](grill/2026-12-03-v1-plan.md): no QR, schedules, one block list, Nhà mode in the MVP, prices and the 20M budget.
+- Updated 2026-12-04 (design pass, [round 4](grill/2026-12-03-v1-plan.md#round-4-2026-12-04-the-design-pass)): the name is Lắng only, a brush-calligraphy wordmark, a 4th tab (Tiến bộ) and invite-only Nhóm bạn.
 
 Design concepts: [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci), [Lắng 3D](https://claude.ai/artifact/4Xzs7kqf6KffLvu7ac74fm).
 
@@ -43,11 +44,12 @@ Today they use:
 | Lắng block screen | Must | A blocked app shows the quote, "Để sau" and "Mở Lắng" (a notification that opens the scan) |
 | Emergency unlock | Must | A 5-minute countdown, then everything unlocks; 3 per 4 weeks, refilled automatically; none in Nhà |
 | Strict mode | Must | During every block the app can't be deleted (no setting). Switching off Lắng's Screen Time access counts as an emergency unlock and ends the streak |
-| Progress on the Lắng tab | Must | Today's focus time, a 7-day strip, a streak towards 21 days ("Lòng bền") against one daily goal |
+| Tiến bộ tab | Must | Today against one daily goal, a 7-day chart with the goal line, total hours, best streak, and a streak towards 21 days ("Lòng bền"). The Lắng tab shows only one status line |
 | Nhà mode | Must | Chosen at setup ("Cho con"): no emergency unlocks; changing the list, schedules or settings needs the parent's drop; a guide to set an Apple Screen Time passcode |
 | Help screens | Must | "Khóa chặt hơn" (Screen Time passcode), "Gỡ chặn hoàn toàn" (stuck blocks), "Hỗ trợ" (Zalo OA, with iPhone model, iOS and app version to copy) |
-| Vietnamese UI, on-device only | Must | No account, no server; all data stays on the phone |
-| Share image | Should | "Chia sẻ" on the streak makes an image for Zalo, Facebook and TikTok |
+| Vietnamese UI, on-device only | Must | No account; all data stays on the phone, except what a user chooses to share in Nhóm bạn |
+| Share image | Should | "Chia sẻ" on the streak makes a 9:16 image (brush wordmark, streak, 21 circles) for Zalo, Facebook and TikTok |
+| Nhóm bạn (friends) | Should | Invite-only groups joined by a Zalo link or code. Members see only a nickname you type and your Lòng bền days. No phone, email, account or contacts. "Rời nhóm" deletes your data at once. "Ẩn" and "Báo cáo" on each member. Not in Nhà. Built last; can ship in v1.1 |
 | Android | Next | The same app from the shared code, after its own spike |
 | Shortcuts automation guide | Later | Start and stop without opening the app |
 | iOS screen-time stats (pickups, top apps) | Later | Needs a 5th extension and another Apple approval |
@@ -60,12 +62,14 @@ Today they use:
 ## 5. Smallest version
 - **The box:** the water drop (NFC, no QR) and the Lời Bác card. It is the same box for everyone. Bộ Nhà adds a spare drop.
 - **iPhone only** (iOS 16+; the spike may raise the minimum), with every Must feature.
-- **Screens:** 10 of our own.
+- **Screens:** 12 of our own, plus the share image.
   - Setup: 4 screens, 5 for "Cho con".
-  - 3 tabs: **Lắng · Lịch · Cài đặt**.
-  - 2 sheets: the schedule editor and the emergency countdown.
+  - 4 tabs: **Lắng · Tiến bộ · Lịch · Cài đặt**.
+  - 3 sheets: the schedule editor, the emergency countdown and joining friends.
   - iOS draws the NFC scan, the app picker and the block screen.
-  - Full list: [grill](grill/2026-12-03-v1-plan.md#the-app-every-screen).
+  - Full list: [grill](grill/2026-12-03-v1-plan.md#the-app-every-screen). Designs: [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci), rows "Ứng dụng v1".
+- **Brand:** the word "Lắng" in Vietnamese brush calligraphy with a đỏ son seal holding the drop. The current one is temporary (Water Brush font, OFL); an ông đồ writes the real one in January.
+- **One small server**, only for Nhóm bạn: a Cloudflare Worker + D1 on the free tier.
 
 ## 6. Prior art
 | Product | Does well | Lacks (for VN) | Source |
@@ -82,11 +86,11 @@ Today they use:
 - How Brick, Bloom, Opal and Foqos work and what users complain about: [research/app-patterns.md](research/app-patterns.md).
 
 ## 7. Out of scope
-- Accounts, logins, cloud sync or any server.
+- Accounts, logins or cloud sync. The only server is the small Nhóm bạn service (a nickname and a streak).
 - Subscriptions or in-app purchases.
 - More than one block list, allow-only lists, or modes.
 - QR codes on the drop or the card.
-- An in-app community or leaderboards.
+- Public communities, public leaderboards, chat or feeds. Nhóm bạn is invite-only and shows only streaks.
 - Ads, selling or sharing user data.
 - Lucky draws or prize draws (registration needed). Only guaranteed rewards.
 - Companies and schools managing many devices.
@@ -100,10 +104,12 @@ Today they use:
 - **Apple approval:** the App Store and TestFlight need Family Controls (Distribution) approval for the app and each of its 3 extensions, which can take weeks. Apply as soon as the developer account is active.
 - **Legal / IP:**
   - Brick's US patents and our design rules: [research/patents-and-ip.md](research/patents-and-ip.md).
-  - File the "Lắng" trademark (word + drop logo, class 9) via VNeID before 2026-12-31 (~1.19M); search IP Vietnam's database first.
+  - File the **word** "Lắng" as a trademark (class 9) via VNeID before 2026-12-31 (~1.19M); search IP Vietnam's database first.
+  - The calligraphy logo is the ông đồ's work: get a signed note that lets us use it as our logo. A logo trademark can wait until sales justify it.
   - Vietnamese label on the box.
 - **Children:** children's data stays on the device.
-- **Privacy:** VN personal data law in force since 2026-01-01.
+- **Privacy:** VN personal data law in force since 2026-01-01. Nhóm bạn sends a nickname and a streak, so its join sheet says exactly what is shared, nothing is sent before joining, and leaving deletes it.
+- **Apple, user content:** nicknames in Nhóm bạn count as user content (App Review guideline 1.2), so each member has "Ẩn" and "Báo cáo" and we answer reports on the Zalo OA.
 - **Copying:** anyone can pair a sticker. Our edge is brand, design, Vietnamese UX and distribution.
 - **Tết (6 Feb 2027):** factories and print shops close. Order the drops on "go", print by ~01-28, promise delivery late February. See [launch-plan.md](launch-plan.md).
 - **Hardware:** the user sources the drop and the card in January from samples.
@@ -117,5 +123,5 @@ Today they use:
   - Class order: 169,000 each for 10 or more.
   - Deposit: 50,000, refundable.
 - **Budget:** **20M VND** total: ~5M online in December, ~11.6M for 300 boxes in January (only on "go"), 3M launch marketing.
-- **Running cost:** ~3.8M a year (Apple, domain, builds). We keep the app working at least 3 years after the last box sold; 199k covers that even if only the first 300 sell.
+- **Running cost:** ~3.8M a year (Apple, domain, builds). The Nhóm bạn server is on Cloudflare's free tier (0 VND). We keep the app working at least 3 years after the last box sold; 199k covers that even if only the first 300 sell.
 - **Detail:** [research/cost-model.md](research/cost-model.md); tasks and dates in [launch-plan.md](launch-plan.md).

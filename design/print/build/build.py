@@ -141,12 +141,9 @@ def back():
     p, x1 = text("sans", "Ký tên", 9.5, 67.8, pt(7.4), INK, side="back")
     parts.append(p)
     parts.append(f'<path d="M{num(x1 + 1.5)} 68.1 H50.5" stroke="{MUTED}" stroke-width="0.2"/>')
-    parts.append(f'<rect x="9.5" y="70.4" width="12" height="12" rx="0.6" fill="none" stroke="{MUTED}" '
-                 f'stroke-width="0.2" stroke-dasharray="0.8 0.6"/>')
-    parts.append(text("sans-b", "QR", 15.5, 77.4, pt(7.1), MUTED, "middle", "back")[0])
-    parts.append(text("sans-m", "Quét để tải Lắng.", 23.0, 73.6, pt(7.1), INK, side="back")[0])
-    parts.append(text("sans", "Máy không có NFC?", 23.0, 77.2, pt(7.1), MUTED, side="back")[0])
-    parts.append(text("sans", "Quét mã sau giọt nước.", 23.0, 80.8, pt(7.1), MUTED, side="back")[0])
+    # No QR (grill Q4/Q19): the app is found by name, on the same baselines as the front's credit.
+    parts.append(text("sans-m", "Tải Lắng", 9.5, 77.4, pt(7.1), INK, side="back")[0])
+    parts.append(text("sans", "Tìm “Lắng” trên App Store.", 9.5, 81.0, pt(7.1), MUTED, side="back")[0])
     return parts
 
 

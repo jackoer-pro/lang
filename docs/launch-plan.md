@@ -14,7 +14,7 @@ From the grill decisions ([grill](grill/2026-12-03-v1-plan.md)) and the 20M budg
 | 12-15 | **Pre-orders open** | | |
 | 12-20 | Message 3–5 sellers on Alibaba or 1688: **standard** teardrop epoxy NFC tag, NTAG213, ~45 mm, translucent green; MOQ 300; sample price. Order samples from the best 2, shipped to a family address in VN (a VN "order hộ" agent can combine them) | You | ~1,000,000 |
 | 12-20 | Ask 2–3 VN print shops on Zalo for quotes: 300 PVC cards (85.6 × 54 mm, 0.76 mm, matte), stock kraft boxes, logo stickers. Quotes only | You | 0 |
-| **12-31** | Search IP Vietnam's online database for "Lắng", then file the trademark via VNeID (word + drop logo, class 9). If VNeID won't work abroad, file in January for ~150–270k more | You | 1,190,000 |
+| **12-31** | Search IP Vietnam's online database for "Lắng", then file the **word** "Lắng" as a trademark via VNeID (class 9). The calligraphy logo isn't final yet, so it isn't in this filing. If VNeID won't work abroad, file in January for ~150–270k more | You | 1,190,000 |
 
 ## January: in Vietnam
 | By | Task | VND |
@@ -23,6 +23,7 @@ From the grill decisions ([grill](grill/2026-12-03-v1-plan.md)) and the 20M budg
 | **01-12** (earlier if 50 deposits arrive sooner) | Go / pivot / stop | |
 | On "go" | Order 300 drops **straight away** | ~7,700,000 |
 | On "go" | Register the hộ kinh doanh (online or at the commune office); then open the Zalo OA | 100,000 |
+| By ~01-20 | Ask an ông đồ (a calligraphy club, or the Tết calligraphy street) to write "Lắng" with a brush. Film it for launch content. Get a signed note that lets us use it as our logo. Send me a scan and I'll trace it for the sticker, the app and the site. If it's late, the sticker uses the temporary brush version | ~500,000 (from the 3M launch marketing; estimate) |
 | By ~01-28 | Test-print the cards, then print 300; buy boxes and stickers | ~3,850,000 |
 | Feb | Pack, ship pre-orders by GHN, open the Shopee shop, start the 3M launch marketing | 3,000,000 |
 
