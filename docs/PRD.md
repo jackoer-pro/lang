@@ -10,6 +10,7 @@ Status: **Approved 2026-12-03** (end of Phase 2).
 - Updated 2026-12-03: iPhone first; Mac and Windows added as Later.
 - Updated 2026-12-04 with the [grill decisions](grill/2026-12-03-v1-plan.md): no QR, schedules, one block list, Nhà mode in the MVP, prices and the 20M budget.
 - Updated 2026-12-04 (design pass, [round 4](grill/2026-12-03-v1-plan.md#round-4-2026-12-04-the-design-pass)): the name is Lắng only, a brush-calligraphy wordmark, a 4th tab (Tiến bộ) and invite-only Nhóm bạn.
+- Updated 2026-12-04 ([round 6](grill/2026-12-03-v1-plan.md#round-6-2026-12-04-one-line-a-quiet-card-and-nhóm-bạn-cut)): **Nhóm bạn cut from v1**, so there is no server; the drop's motif is one connected line; red appears once, as the seal on the card; the card is a picture and the poem; a calm story site.
 - Updated 2026-12-04 ([round 5](grill/2026-12-03-v1-plan.md#round-5-2026-12-04-a-real-look-and-the-launch-steps)): the drop is a printed stone pebble, one stone palette, real-looking photos and a site hero; legal, build and test steps in [launch-steps.md](launch-steps.md).
 
 Design concepts: [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci) (current look in the top row, "Bản hiện tại · màu đá"), [Lắng 3D](https://claude.ai/artifact/4Xzs7kqf6KffLvu7ac74fm) (older teardrop and jade look). Pre-order site: [`site/`](../site/index.html).
@@ -48,9 +49,8 @@ Today they use:
 | Tiến bộ tab | Must | Today against one daily goal, a 7-day chart with the goal line, total hours, best streak, and a streak towards 21 days ("Lòng bền"). The Lắng tab shows only one status line |
 | Nhà mode | Must | Chosen at setup ("Cho con"): no emergency unlocks; changing the list, schedules or settings needs the parent's drop; a guide to set an Apple Screen Time passcode |
 | Help screens | Must | "Khóa chặt hơn" (Screen Time passcode), "Gỡ chặn hoàn toàn" (stuck blocks), "Hỗ trợ" (Zalo OA, with iPhone model, iOS and app version to copy) |
-| Vietnamese UI, on-device only | Must | No account; all data stays on the phone, except what a user chooses to share in Nhóm bạn |
+| Vietnamese UI, on-device only | Must | No account; all data stays on the phone |
 | Share image | Should | "Chia sẻ" on the streak makes a 9:16 image (brush wordmark, streak, 21 circles) for Zalo, Facebook and TikTok |
-| Nhóm bạn (friends) | Should | Invite-only groups joined by a Zalo link or code. Members see only a nickname you type and your Lòng bền days. No phone, email, account or contacts. "Rời nhóm" deletes your data at once. "Ẩn" and "Báo cáo" on each member. Not in Nhà. Built last; can ship in v1.1 |
 | Android | Next | The same app from the shared code, after its own spike |
 | Shortcuts automation guide | Later | Start and stop without opening the app |
 | iOS screen-time stats (pickups, top apps) | Later | Needs a 5th extension and another Apple approval |
@@ -58,21 +58,23 @@ Today they use:
 | Child's iPhone via Family Sharing | Later | |
 | Challenges and the clearing-pond game | Later | |
 | Remote control from the parent's phone | Later | Needs accounts and a server |
+| Nhóm bạn (friends) | Later | Cut from v1 in round 6: very likely a social network under Decree 147, which needs a company, phone verification and a server in Vietnam ([L13](launch-steps.md)). Revisit only with a company and a lawyer's view |
 | Mac and Windows app | Later | Laptops have no NFC and the drop has no QR, so the unlock method is still to be decided |
 
 ## 5. Smallest version
 - **The box:** the drop and the Lời Bác card. It is the same box for everyone. Bộ Nhà adds a spare drop.
-  - **The drop:** a stock rounded-square NFC tag, ~45 × 45 mm, 5–10 mm thick, NTAG213, in stone colour, with the ripple, the water drop and the brush "Lắng" printed in raised UV varnish. No QR, no light, no port, no mould.
+  - **The card** (54 × 85.6 mm): the front is an ink picture of a water jar (lu nước) with a coconut-shell ladle under old eaves, with a small brush "Lắng". The back has the 4-line poem, "Chủ tịch Hồ Chí Minh · 1951" and one seal. No App Store line, no 21-day pledge: the 21-day goal lives in the app. The picture is AI-made for now and labelled "Ảnh minh họa" in photos; a commissioned picture can replace it in January.
+  - **The drop:** a stock rounded-square NFC tag, ~45 × 45 mm, 5–10 mm thick, NTAG213, in stone colour, with the one-line motif (the drop, its ripple, and one stream that flows down and settles into a still line) and the brush "Lắng" printed in raised UV varnish. No QR, no light, no port, no mould.
 - **iPhone only** (iOS 16+; the spike may raise the minimum), with every Must feature.
-- **Screens:** 12 of our own, plus the share image.
+- **Screens:** 11 of our own, plus the share image.
   - Setup: 4 screens, 5 for "Cho con".
   - 4 tabs: **Lắng · Tiến bộ · Lịch · Cài đặt**.
-  - 3 sheets: the schedule editor, the emergency countdown and joining friends.
+  - 2 sheets: the schedule editor and the emergency countdown.
   - iOS draws the NFC scan, the app picker and the block screen.
   - Full list: [grill](grill/2026-12-03-v1-plan.md#the-app-every-screen). Designs: [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci), rows "Ứng dụng v1".
-- **Brand:** the word "Lắng" in Vietnamese brush calligraphy with a đỏ son seal holding the drop. The current one is temporary (Water Brush font, OFL); an ông đồ writes the real one in January.
-- **Colours:** stone, warm grey and charcoal; the đỏ son seal is the only colour. AI product photos say "Ảnh minh họa" until the samples are photographed in January.
-- **One small server**, only for Nhóm bạn: a Cloudflare Worker + D1 on the free tier. *Pending:* Decree 147 may treat Nhóm bạn as a social network; see Risks.
+- **Brand:** the word "Lắng" in Vietnamese brush calligraphy and the one-line motif ([`design/brand/lang-motif.svg`](../design/brand/lang-motif.svg)). The current wordmark is temporary (Water Brush font, OFL); an ông đồ writes the real one in January.
+- **Colours:** stone, warm grey and charcoal. Red (đỏ son) appears once: the hand-pressed seal on the card's back, temporary until the calligrapher's own seal in January. None on the drop, site or app. AI product photos say "Ảnh minh họa" until the samples are photographed in January.
+- **No server.** The app runs entirely on the phone; the pre-order site is static (Cloudflare Pages).
 
 ## 6. Prior art
 | Product | Does well | Lacks (for VN) | Source |
@@ -89,11 +91,11 @@ Today they use:
 - How Brick, Bloom, Opal and Foqos work and what users complain about: [research/app-patterns.md](research/app-patterns.md).
 
 ## 7. Out of scope
-- Accounts, logins or cloud sync. The only server is the small Nhóm bạn service (a nickname and a streak).
+- Accounts, logins, cloud sync or any server for the app.
 - Subscriptions or in-app purchases.
 - More than one block list, allow-only lists, or modes.
 - QR codes on the drop or the card.
-- Public communities, public leaderboards, chat or feeds. Nhóm bạn is invite-only and shows only streaks.
+- Communities, groups, leaderboards, chat or feeds, including the invite-only Nhóm bạn (cut in round 6). Sharing is the 9:16 image only.
 - Ads, selling or sharing user data.
 - Lucky draws or prize draws (registration needed). Only guaranteed rewards.
 - Companies and schools managing many devices.
@@ -110,10 +112,9 @@ Today they use:
   - File the **word** "Lắng" as a trademark (class 9) via VNeID before 2026-12-31 (~1.19M); search IP Vietnam's database first.
   - The calligraphy logo is the ông đồ's work: get a signed note that lets us use it as our logo. A logo trademark can wait until sales justify it.
   - **Selling:** register the hộ kinh doanh and get the e-commerce notification confirmed before taking deposits; the pre-order terms list the 12 items of the consumer law (Art. 37). Box label per Decree 37/2026 (producer, importer, origin, specs). Steps and sources: [launch-steps.md](launch-steps.md).
-  - **Nhóm bạn and Decree 147/2024:** a feature where users share information with each other is very likely a social network. That needs a legal entity, a notification, phone verification and a server in Vietnam, which a hộ kinh doanh can't meet. Recommended: ship v1 without it; the user decides ([L13](launch-steps.md)).
+  - **Nhóm bạn and Decree 147/2024:** cut from v1 (round 6). A feature where users share information with each other is very likely a social network, which needs a legal entity, a notification, phone verification and a server in Vietnam; a hộ kinh doanh can't meet that ([L13](launch-steps.md)).
 - **Children:** children's data stays on the device.
-- **Privacy:** VN personal data law in force since 2026-01-01. Nhóm bạn sends a nickname and a streak, so its join sheet says exactly what is shared, nothing is sent before joining, and leaving deletes it.
-- **Apple, user content:** nicknames in Nhóm bạn count as user content (App Review guideline 1.2), so each member has "Ẩn" and "Báo cáo" and we answer reports on the Zalo OA.
+- **Privacy:** VN personal data law in force since 2026-01-01. The app sends nothing off the phone. The pre-order form collects name, phone and address with a separate consent tick ([L5](launch-steps.md)).
 - **Copying:** anyone can pair a sticker. Our edge is brand, design, Vietnamese UX and distribution.
 - **Tết (6 Feb 2027):** factories and print shops close. Order the drops on "go", print by ~01-28, promise delivery late February. See [launch-plan.md](launch-plan.md).
 - **Hardware:** the user sources the pebble and the card in January from samples; NFC must read through the pebble's thickness (test T1).
@@ -127,5 +128,5 @@ Today they use:
   - Class order: 169,000 each for 10 or more.
   - Deposit: 50,000, refundable.
 - **Budget:** **20M VND** total: ~5M online in December, ~11.6M for 300 boxes in January (only on "go"), 3M launch marketing.
-- **Running cost:** ~3.8M a year (Apple, domain, builds). The Nhóm bạn server is on Cloudflare's free tier (0 VND). We keep the app working at least 3 years after the last box sold; 199k covers that even if only the first 300 sell.
+- **Running cost:** ~3.8M a year (Apple, domain, builds). We keep the app working at least 3 years after the last box sold; 199k covers that even if only the first 300 sell.
 - **Detail:** [research/cost-model.md](research/cost-model.md); tasks and dates in [launch-plan.md](launch-plan.md).
