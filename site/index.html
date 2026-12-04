@@ -2,129 +2,314 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lắng · giọt nước chặn ứng dụng cho iPhone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lắng · giọt đá chặn ứng dụng</title>
 <meta name="description" content="Chạm giọt Lắng vào iPhone để chặn các ứng dụng gây xao nhãng. Chạm lần nữa để mở. Không tài khoản, không phí hằng tháng.">
-<meta name="theme-color" content="#F1ECE4">
-<link rel="icon" href="img/seal.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
 <style>
-  /* Stone palette, the same values as the app (design/brand/stone.py) */
-  :root {
-    --paper: #F1ECE4; --card: #FAF7F2; --line: #DDD5C9;
-    --ink: #2B2926; --muted: #68625B; --accent: #34312D; --red: #A8322D;
-    color-scheme: light;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 16px; line-height: 1.5;
-  }
-  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
-  figcaption, .note, .lead { text-wrap: balance; }
+/* VOICE occasion, hushed: a calm story page for a small Vietnamese object
+   IDEA the drop's own motif: a touch, a ripple, one stream that settles into still water, run down the whole page
+   PICTURE the product photo full-bleed; one hairline stream in the left margin with a ripple at every chapter, ending as the footer's still line
+   COLOUR stone paper ground, charcoal ink, a deeper stone band for the story, a charcoal band for the pre-order; no red anywhere
+   TYPE Lora 500 (the card's serif) for headings, Be Vietnam Pro for text
+   LAYOUT laptop: photo across the first screen, copy in the quiet wall on the right; phone: photo, then title, price, button */
+:root{color-scheme:light dark;--bg:#F1ECE4;--ink:#2B2926;--muted:#5F5952;--band:#E5DDD0;--rule:#D3CABC;--stone:#D9D0C3;--stream:#9E9184;--deep:#2B2926;--btn:#2B2926;--btn-ink:#F1ECE4;--deep-ink:#F1ECE4;--deep-muted:#C2B9AD;
+  --gut:max(5vw,16px,env(safe-area-inset-left,0px));--gutr:max(5vw,16px,env(safe-area-inset-right,0px));--rail:30px;
+  --serif:"Lora",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1D1B19;--ink:#EEE8DF;--muted:#ABA398;--band:#262320;--rule:#3A3631;--stone:#4A443D;--stream:#857A6E;--deep:#11100F;--btn:#EEE8DF;--btn-ink:#1D1B19}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1D1B19;--ink:#EEE8DF;--muted:#ABA398;--band:#262320;--rule:#3A3631;--stone:#4A443D;--stream:#857A6E;--deep:#11100F;--btn:#EEE8DF;--btn-ink:#1D1B19}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+.in{max-width:1240px;margin-inline:auto;padding-left:var(--rail)}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:var(--gut);padding-right:var(--gutr)}
+.flow{position:relative}
+#stream{position:absolute;top:0;left:0;pointer-events:none;overflow:visible}
+.word{display:block;background:currentColor;-webkit-mask:url(img/lang-wordmark.svg) no-repeat left center/contain;mask:url(img/lang-wordmark.svg) no-repeat left center/contain}
 
-  header .wrap { display: flex; align-items: center; height: 60px; }
-  .brand { display: inline-flex; align-items: flex-end; gap: 6px; text-decoration: none; }
-  .brand .word { height: 34px; width: auto; display: block; }
-  .brand .seal { width: 16px; height: 16px; display: block; margin-bottom: 4px; }
+header{padding-left:var(--gut);padding-right:var(--gutr);padding-top:env(safe-area-inset-top,0px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+header .word{width:66px;height:42px}
+nav{display:flex;gap:28px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted);padding-block:10px}
+nav a:hover{color:var(--ink)}
+nav a.go{color:var(--ink);font-weight:500}
+nav .wide{display:none}
 
-  .hero { display: grid; gap: 20px; padding-bottom: 40px; }
-  .hero figure { margin: 0; }
-  .photo { position: relative; border-radius: 18px; overflow: hidden; background: var(--line); }
-  .photo img { display: block; width: 100%; height: auto; }
-  figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.hero .ph{position:relative;overflow:hidden;background:var(--stone)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero .ph{aspect-ratio:375/380}
+.copy{padding:16px var(--gutr) 8px calc(var(--gut) + var(--rail))}
+h1{font-size:clamp(36px,5vw,64px)}
+.lead{margin-top:12px;max-width:30em;font-size:16px}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:12px}
+.price b{font-size:24px;font-weight:600;white-space:nowrap}
+.price s,.price span{color:var(--muted);white-space:nowrap}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;margin-top:14px;border-radius:12px;background:var(--btn);color:var(--btn-ink);text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap}
+.cta:hover{opacity:.9}
+.cta:focus-visible,nav a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.small{margin-top:12px;font-size:14px;color:var(--muted);max-width:32em}
 
-  .eyebrow { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: .2px; }
-  h1 { margin: 0; font-size: 34px; line-height: 1.18; font-weight: 600; letter-spacing: -.3px; }
-  .lead { margin: 12px 0 0; color: var(--ink); max-width: 34em; }
-  .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 16px 0 0; }
-  .price .now { font-size: 28px; font-weight: 600; }
-  .price s { color: var(--muted); font-size: 16px; }
-  .price .tag { font-size: 14px; color: var(--muted); }
-  .cta {
-    display: flex; align-items: center; justify-content: center; margin-top: 14px;
-    min-height: 52px; padding: 0 24px; border-radius: 14px;
-    background: var(--accent); color: var(--paper); text-decoration: none;
-    font-size: 17px; font-weight: 600;
-  }
-  .cta:hover { background: var(--ink); }
-  .cta:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-  .note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.head{display:grid;gap:16px 48px;margin-bottom:clamp(36px,5vw,64px)}
+h2{font-size:clamp(30px,3.6vw,46px);max-width:14em}
+.head p{font-size:17px;max-width:34em;color:var(--muted)}
+.steps{display:grid;gap:40px;list-style:none;margin:0;padding:0}
+.steps svg{width:120px;height:48px;display:block;margin-bottom:14px;color:var(--ink)}
+.steps h3{font-size:28px;margin-bottom:8px}
+.steps p{max-width:26em}
 
-  .soon { border-top: 1px solid var(--line); padding: 40px 0 24px; }
-  .soon h2 { margin: 0 0 6px; font-size: 22px; font-weight: 600; }
-  .soon p { margin: 0; color: var(--muted); }
-  footer { padding: 24px 0 40px; font-size: 13px; color: var(--muted); }
+#cau-chuyen{background:var(--band)}
+.story{display:grid;gap:36px;align-items:center}
+.story figure{margin:0;max-width:420px}
+.story figure img{border:1px solid var(--rule);background:#F4EFE7}
+figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+.story .txt p{max-width:32em;font-size:17px;margin-top:16px}
+.story .txt p.end{font-family:var(--serif);font-style:italic;font-size:21px}
 
-  /* Phone: trim only the wall above the pebble so the button fits on the first screen.
-     The photo's "Ảnh minh họa" corner stays in view (object-position: bottom). */
-  @media (max-width: 719px) {
-    .photo { aspect-ratio: 343 / 300; }
-    .photo img { height: 100%; object-fit: cover; object-position: 50% 100%; }
-  }
-  @media (min-width: 720px) {
-    .wrap { padding: 0 32px; }
-    header .wrap { height: 76px; }
-    .brand .word { height: 42px; }
-    .brand .seal { width: 20px; height: 20px; }
-    h1 { font-size: 44px; }
-  }
-  @media (min-width: 960px) {
-    .wrap { max-width: 1360px; padding: 0 48px; }
-    .hero { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 56px; padding: 8px 48px 72px; }
-    h1 { font-size: 52px; }
-    .lead { font-size: 18px; }
-    .cta { display: inline-flex; }
-  }
+.photos{display:grid;gap:24px;margin:0 0 48px}
+.photos figure{margin:0}
+.photos img{width:100%;border-radius:4px}
+.items{display:grid;gap:28px;margin:0;padding:0;list-style:none;border-top:1px solid var(--rule);padding-top:28px}
+.items h3{font-size:22px;margin-bottom:6px}
+.items p{color:var(--muted);max-width:28em}
+
+#dat-truoc{background:var(--deep);color:var(--deep-ink)}
+.order{display:grid;gap:40px}
+.order .lead{color:var(--deep-ink)}
+.shut{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:22px;border:1px solid #6D655C;border-radius:12px;color:var(--deep-muted);font-weight:500}
+.rows{margin:0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid #4A443E}
+.rows li:first-child{border-top:1px solid #4A443E}
+.rows h3{font-size:22px}
+.rows .p{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.rows .p b{font-size:22px;font-weight:600}
+.rows .p s,.rows .d,.order .small{color:var(--deep-muted)}
+.rows .d{grid-column:1/-1}
+
+footer{padding:clamp(48px,6vw,80px) var(--gutr) calc(40px + env(safe-area-inset-bottom,0px)) var(--gut)}
+footer .in{display:grid;gap:20px}
+footer .word{width:84px;height:54px}
+footer p{font-size:14px;color:var(--muted);max-width:40em}
+
+@media (min-width:600px){
+  nav .wide{display:inline}
+  .lead{font-size:17px}
+  .price b{font-size:26px}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+  .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photos{grid-template-columns:1.79fr 1.49fr}
+  .story{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,80px)}
+}
+@media (min-width:720px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+  header .in{height:64px}
+  .hero .ph{aspect-ratio:4/5}
+  .copy{padding:32px var(--gutr) 32px 32px}
+  .head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .head p{padding-top:6px}
+  .order{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+}
+@media (min-width:900px){
+  :root{--rail:64px}
+  header .in{height:76px}
+  header .word{width:76px;height:48px}
+  .items{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1200px){
+  .hero{display:block;position:relative}
+  .hero .ph{aspect-ratio:auto;height:min(calc(100svh - 76px),860px);min-height:600px}
+  .hero .ph img{object-position:30% 100%}
+  .hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgb(241 236 228/.82),rgb(241 236 228/.6) 36%,rgb(241 236 228/0) 58%);-webkit-mask:linear-gradient(#000 78%,transparent 90%);mask:linear-gradient(#000 78%,transparent 90%)}
+  .copy{position:absolute;top:50%;right:var(--gutr);transform:translateY(-50%);width:min(36vw,470px);padding:0;color:#2B2926}
+  .copy .small,.copy .price s,.copy .price span{color:#403B36}
+  .copy .cta{background:#2B2926;color:#F1ECE4}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Lắng, trang chủ">
-      <img class="word" src="img/lang-wordmark.svg" alt="Lắng" width="108" height="68">
-      <img class="seal" src="img/seal.svg" alt="" width="20" height="20">
-    </a>
+  <div class="in">
+    <a href="#" aria-label="Lắng, về đầu trang"><span class="word" role="img" aria-label="Lắng"></span></a>
+    <nav aria-label="Mục lục">
+      <a class="wide" href="#cach-dung">Cách dùng</a>
+      <a class="wide" href="#cau-chuyen">Câu chuyện</a>
+      <a class="wide" href="#trong-hop">Trong hộp</a>
+      <a class="go" href="#dat-truoc">Đặt trước</a>
+    </nav>
   </div>
 </header>
 
+<div class="flow">
+<svg id="stream" aria-hidden="true"></svg>
 <main>
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <figure>
-      <div class="photo">
-        <picture>
-          <source media="(max-width: 719px)" srcset="img/lang-hero-mobile.jpg" width="1200" height="1500">
-          <img src="img/lang-hero.jpg" width="2400" height="1610" fetchpriority="high"
-               alt="Giọt Lắng màu đá với gợn nước, giọt nước và chữ Lắng, đặt trên phiến đá (ảnh minh họa)">
-        </picture>
-      </div>
-      <figcaption>Ảnh minh họa · ảnh chụp thật sẽ cập nhật tháng 1/2027</figcaption>
-    </figure>
-
+  <section class="hero" aria-labelledby="t-hero">
+    <div class="ph">
+      <picture>
+        <source media="(max-width: 1199px)" srcset="img/lang-hero-mobile.jpg" width="1200" height="1500">
+        <img src="img/lang-hero.jpg" width="2400" height="1610" fetchpriority="high"
+             alt="Giọt Lắng màu đá trên phiến đá: giọt nước, gợn sóng và một dòng nước chảy xuống ôm lấy chữ Lắng viết tay (ảnh minh họa)">
+      </picture>
+    </div>
     <div class="copy">
-      <p class="eyebrow">Giọt nước chặn ứng dụng · cho iPhone</p>
-      <h1 id="hero-title">Lắng lại,<br>để thấy rõ.</h1>
+      <h1 id="t-hero">Lắng lại,<br>để thấy rõ.</h1>
       <p class="lead">Chạm giọt Lắng vào iPhone để chặn các ứng dụng gây xao nhãng. Chạm lần nữa để mở. Không tài khoản, không phí hằng tháng.</p>
-      <p class="price"><span class="now">179.000đ</span><s>199.000đ</s><span class="tag">Giá đặt sớm</span></p>
+      <p class="price"><b>179.000đ</b><s>199.000đ</s><span>Giá đặt sớm</span></p>
       <a class="cta" href="#dat-truoc">Đặt trước · cọc 50.000đ</a>
-      <p class="note">Cọc được hoàn lại · Giao hàng sau Tết, cuối tháng 2/2027</p>
+      <p class="small">Cọc được hoàn lại. Giao hàng cuối tháng 2/2027, sau Tết. Ảnh minh họa; ảnh chụp mẫu thật sẽ có vào tháng 1.</p>
     </div>
   </section>
 
-  <section class="soon" id="dat-truoc" aria-labelledby="soon-title">
-    <div class="wrap">
-      <h2 id="soon-title">Đặt trước mở ngày 15/12/2026</h2>
-      <p>Mẫu đặt trước, điều khoản và thông tin người bán sẽ có ở đây khi mở.</p>
+  <section class="band" id="cach-dung" aria-labelledby="t-steps">
+    <div class="in">
+      <div class="head">
+        <h2 id="t-steps" data-st>Một cái chạm thay cho ý chí</h2>
+        <p>Ý chí dễ mỏi, nhất là lúc nửa đêm. Lắng đặt một bước nhỏ giữa bạn và bảng tin: muốn mở lại, bạn phải tìm đến giọt đá.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <svg viewBox="0 0 120 48" aria-hidden="true"><path d="M22 6 C22 6 14 17 14 22 A8 8 0 0 0 30 22 C30 17 22 6 22 6 Z" fill="var(--stone)" stroke="currentColor" stroke-width="1.3"/><path d="M8 42 H36" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".5"/></svg>
+          <h3>Chạm</h3>
+          <p>Bấm “Lắng lại”, chọn thời gian, rồi chạm giọt đá vào đầu iPhone. Những ứng dụng bạn chọn sẽ tạm khóa.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3"><ellipse cx="46" cy="24" rx="8" ry="2.4"/><ellipse cx="46" cy="24" rx="22" ry="6.4" opacity=".75"/><ellipse cx="46" cy="24" rx="40" ry="11.5" opacity=".45"/></g></svg>
+          <h3>Lắng</h3>
+          <p>Mở một ứng dụng đang khóa, bạn gặp một câu nhắc thay cho bảng tin. Để giọt đá ở phòng khác, việc mở lại cần thêm một bước chân.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 48" aria-hidden="true"><path d="M6 8 C22 8 26 38 50 38 H116" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <h3>Mở</h3>
+          <p>Chạm giọt đá lần nữa là mở. Lịch hằng ngày tự mở khi hết giờ. Khi thật cần, có 3 lần mở khẩn cấp mỗi 4 tuần.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="cau-chuyen" aria-labelledby="t-story">
+    <div class="in story">
+      <figure>
+        <img src="img/card-picture.jpg" width="960" height="1431" loading="lazy"
+             alt="Tranh mực: chiếc lu nước có gáo dừa đặt trên nắp, dưới mái hiên nhà xưa, bên khóm tre (ảnh minh họa)">
+        <figcaption>Tranh lu nước trên thẻ Lời Bác. Ảnh minh họa.</figcaption>
+      </figure>
+      <div class="txt">
+        <h2 id="t-story" data-st>Nước lắng thì trong</h2>
+        <p>Ngày trước, dưới mái hiên nhà nào cũng có một chiếc lu. Nước gánh từ sông về còn đục, người ta thả vào một chút phèn rồi để yên. Qua một đêm, cặn chìm xuống đáy; sáng ra, gáo dừa múc lên nước trong.</p>
+        <p>Tâm trí cũng vậy. Không cần gạn hết những thứ làm mình xao nhãng, chỉ cần thôi khuấy. Đặt điện thoại xuống, để mọi thứ lắng lại, rồi thấy rõ việc mình cần làm.</p>
+        <p class="end">Tên Lắng lấy từ câu ấy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="trong-hop" aria-labelledby="t-box">
+    <div class="in">
+      <div class="head">
+        <h2 id="t-box" data-st>Trong hộp: một giọt đá, một tấm thẻ</h2>
+        <p>Cùng một hộp cho mọi người. Ứng dụng tải miễn phí trên App Store khi hàng về.</p>
+      </div>
+      <div class="photos">
+        <figure>
+          <img src="img/lang-front-side-back.jpg" width="1800" height="1005" loading="lazy"
+               alt="Giọt Lắng nhìn từ mặt trước, cạnh bên và mặt sau; mặt sau in Lắng lại, để thấy rõ (ảnh minh họa)">
+          <figcaption>Mặt trước, cạnh và mặt sau giọt Lắng. Ảnh minh họa.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/lang-card-flatlay.jpg" width="1600" height="1073" loading="lazy"
+               alt="Hai mặt thẻ Lời Bác, tranh lu nước và bốn câu thơ, đặt cạnh giọt Lắng (ảnh minh họa)">
+          <figcaption>Thẻ Lời Bác hai mặt, cạnh giọt Lắng. Ảnh minh họa.</figcaption>
+        </figure>
+      </div>
+      <ul class="items">
+        <li><h3>Giọt Lắng</h3><p>Khoảng 45 × 45 mm, màu đá, giọt nước và chữ Lắng in nổi. Chip NFC bên trong: không pin, không cần sạc.</p></li>
+        <li><h3>Thẻ Lời Bác</h3><p>Mặt trước là tranh lu nước dưới mái hiên. Mặt sau là bốn câu thơ của Chủ tịch Hồ Chí Minh, năm 1951.</p></li>
+        <li><h3>Ứng dụng Lắng</h3><p>Cho iPhone chạy iOS 16 trở lên. Không tài khoản; dữ liệu ở lại trên máy của bạn.</p></li>
+        <li><h3>Bộ Nhà</h3><p>Thêm một giọt dự phòng. Ở chế độ Cho con, bố mẹ giữ giọt đá và không có mở khẩn cấp.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="dat-truoc" aria-labelledby="t-order">
+    <div class="in order">
+      <div>
+        <h2 id="t-order" data-st>Đặt trước mở ngày 15/12/2026</h2>
+        <p class="lead">Đặt cọc 50.000đ, được hoàn lại. Giao hàng cuối tháng 2/2027, sau Tết.</p>
+        <span class="shut">Chưa nhận đặt hàng</span>
+        <p class="small">Bản xem trước. Mẫu đặt trước, điều khoản và thông tin người bán sẽ có ở đây khi mở.</p>
+      </div>
+      <ul class="rows">
+        <li><h3>Hộp Lắng</h3><span class="p"><s>199.000đ</s><b>179.000đ</b></span><span class="d">Giọt Lắng và thẻ Lời Bác</span></li>
+        <li><h3>Bộ Nhà</h3><span class="p"><s>249.000đ</s><b>229.000đ</b></span><span class="d">Thêm một giọt dự phòng cho bố mẹ</span></li>
+        <li><h3>Cho cả lớp</h3><span class="p"><b>169.000đ</b></span><span class="d">Mỗi hộp, khi đặt từ 10 hộp</span></li>
+      </ul>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">Bản xem trước. Website chưa nhận đặt hàng.</div>
+<footer data-end>
+  <div class="in">
+    <span class="word" role="img" aria-label="Lắng"></span>
+    <p>Bản xem trước. Website chưa nhận đặt hàng. Liên hệ qua Zalo OA của Lắng, mở cùng ngày đặt trước.</p>
+    <p>Ảnh sản phẩm là ảnh minh họa. © 2026 Lắng.</p>
+  </div>
 </footer>
+</div>
+
+<script>
+{
+  // The stream: one hairline down the left margin. A drop falls above the first chapter,
+  // every chapter heading gets a ripple, and at the footer the line turns and settles flat.
+  const flow = document.querySelector('.flow');
+  const svg = document.getElementById('stream');
+  const draw = () => {
+    const box = flow.getBoundingClientRect();
+    const sts = [...document.querySelectorAll('[data-st]')];
+    const inner = document.querySelector('#cach-dung .in');
+    const end = document.querySelector('[data-end] .in');
+    if (!sts.length || !inner || !end) return;
+    const rail = parseFloat(getComputedStyle(inner).paddingLeft);
+    const ib = inner.getBoundingClientRect();
+    const x = Math.round(ib.left - box.left + Math.max(13, rail * 0.42));
+    const wide = rail > 40;
+    const rx1 = wide ? 7 : 5, rx2 = wide ? 15 : 10, ry1 = rx1 * 0.28, ry2 = rx2 * 0.28;
+    const a = wide ? 11 : 5;
+    const ys = sts.map(h => {
+      const r = h.getBoundingClientRect();
+      const lh = parseFloat(getComputedStyle(h).lineHeight) || 40;
+      return Math.round(r.top - box.top + Math.min(r.height, lh) / 2);
+    });
+    const eb = end.getBoundingClientRect();
+    const yf = Math.round(eb.top - box.top - 28);
+    const xr = Math.round(eb.right - box.left);
+    const R = 22;
+    let d = '';
+    const seg = (y1, y2) => {
+      const L = y2 - y1;
+      d += `M${x} ${y1} C${x + a} ${y1 + L * 0.35} ${x - a} ${y1 + L * 0.65} ${x} ${y2} `;
+    };
+    for (let i = 0; i < ys.length - 1; i++) seg(ys[i] + ry2 + 3, ys[i + 1] - ry2 - 3);
+    const yl = ys[ys.length - 1] + ry2 + 3;
+    d += `M${x} ${yl} L${x} ${yf - R} C${x} ${yf - R * 0.45} ${x + R * 0.45} ${yf} ${x + R} ${yf} L${xr} ${yf}`;
+    const rings = ys.map(y => `<ellipse cx="${x}" cy="${y}" rx="${rx1}" ry="${ry1}"/><ellipse cx="${x}" cy="${y}" rx="${rx2}" ry="${ry2}" opacity=".7"/>`).join('');
+    const y0 = ys[0] - (wide ? 40 : 30), h = wide ? 15 : 11, w = h * 0.34;
+    const drop = `<path d="M${x} ${y0} C${x} ${y0} ${x - w} ${y0 + h * 0.42} ${x - w} ${y0 + h * 0.64} A${w} ${w} 0 0 0 ${x + w} ${y0 + h * 0.64} C${x + w} ${y0 + h * 0.42} ${x} ${y0} ${x} ${y0} Z" fill="var(--stone)" stroke="var(--stream)" stroke-width="1"/>`;
+    svg.setAttribute('width', Math.round(box.width));
+    svg.setAttribute('height', Math.round(box.height));
+    svg.innerHTML = `<g fill="none" stroke="var(--stream)" stroke-width="1.1" stroke-linecap="round"><path d="${d}"/>${rings}</g>${drop}`;
+  };
+  const streamObserver = new ResizeObserver(draw);
+  streamObserver.observe(document.body);
+  if (document.fonts) document.fonts.ready.then(draw);
+  window.addEventListener('load', draw);
+  draw();
+}
+</script>
 </body>
 </html>
