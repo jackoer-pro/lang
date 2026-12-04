@@ -37,7 +37,7 @@ p{margin:0}
 
 header{padding-left:var(--gut);padding-right:var(--gutr);padding-top:env(safe-area-inset-top,0px)}
 header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
-header .word{width:66px;height:42px}
+header .word{width:90px;height:34px}
 nav{display:flex;gap:28px;font-size:15px}
 nav a{text-decoration:none;color:var(--muted);padding-block:10px}
 nav a:hover{color:var(--ink)}
@@ -96,7 +96,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 
 footer{padding:clamp(48px,6vw,80px) var(--gutr) calc(40px + env(safe-area-inset-bottom,0px)) var(--gut)}
 footer .in{display:grid;gap:20px}
-footer .word{width:84px;height:54px}
+footer .word{width:122px;height:46px}
 footer p{font-size:14px;color:var(--muted);max-width:40em}
 
 @media (min-width:600px){
@@ -113,7 +113,7 @@ footer p{font-size:14px;color:var(--muted);max-width:40em}
   .steps svg{display:none}
   .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
   header .in{height:64px}
-  .hero .ph{aspect-ratio:4/5}
+  .hero .ph{aspect-ratio:1/1}
   .copy{padding:32px var(--gutr) 32px 32px}
   .story figure{margin-block:8px}
   .head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
@@ -123,13 +123,13 @@ footer p{font-size:14px;color:var(--muted);max-width:40em}
 @media (min-width:900px){
   :root{--rail:64px}
   header .in{height:76px}
-  header .word{width:76px;height:48px}
+  header .word{width:106px;height:40px}
   .items{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (min-width:1200px){
   .hero{display:block;position:relative}
   .hero .ph{aspect-ratio:auto;height:min(calc(100svh - 76px),860px);min-height:600px}
-  .hero .ph img{object-position:30% 100%}
+  .hero .ph img{object-position:42% 100%}
   .hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgb(241 236 228/.82),rgb(241 236 228/.6) 36%,rgb(241 236 228/0) 58%);-webkit-mask:linear-gradient(#000 78%,transparent 90%);mask:linear-gradient(#000 78%,transparent 90%)}
   .copy{position:absolute;top:50%;right:var(--gutr);transform:translateY(-50%);width:min(36vw,470px);padding:0;color:#2B2926}
   .copy .small,.copy .price s,.copy .price span{color:#403B36}
@@ -156,9 +156,9 @@ footer p{font-size:14px;color:var(--muted);max-width:40em}
   <section class="hero" aria-labelledby="t-hero">
     <div class="ph">
       <picture>
-        <source media="(max-width: 1199px)" srcset="img/lang-hero-mobile.jpg" width="1200" height="1500">
-        <img src="img/lang-hero.jpg" width="2400" height="1610" fetchpriority="high"
-             alt="Giọt Lắng màu đá trên phiến đá: giọt nước, gợn sóng và một dòng nước chảy xuống ôm lấy chữ Lắng viết tay (ảnh minh họa)">
+        <source media="(max-width: 1199px)" srcset="img/lang-hero-mobile.jpg" width="1200" height="1200">
+        <img src="img/lang-hero.jpg" width="2400" height="931" fetchpriority="high"
+             alt="Giọt Lắng màu đá trên phiến đá: giọt nước, gợn sóng lan thành một dải chữ S ôm lấy chữ Lắng viết bút lông (ảnh minh họa)">
       </picture>
     </div>
     <div class="copy">
@@ -207,7 +207,7 @@ footer p{font-size:14px;color:var(--muted);max-width:40em}
         <h2 id="t-story" data-st>Nước lắng thì trong</h2>
         <p>Ngày trước, dưới mái hiên nhà nào cũng có một chiếc lu. Nước gánh từ sông về còn đục, người ta thả vào một chút phèn rồi để yên. Qua một đêm, cặn chìm xuống đáy; sáng ra, gáo dừa múc lên nước trong.</p>
         <p>Tâm trí cũng vậy. Không cần gạn hết những thứ làm mình xao nhãng, chỉ cần thôi khuấy. Đặt điện thoại xuống, để mọi thứ lắng lại, rồi thấy rõ việc mình cần làm.</p>
-        <p class="end">Tên Lắng lấy từ câu ấy.</p>
+        <p class="end">Tên Lắng lấy từ câu ấy. Trên mặt giọt đá, vòng nước lan ra thành một dải chữ S, như dải đất mình.</p>
       </div>
     </div>
   </section>
@@ -220,7 +220,7 @@ footer p{font-size:14px;color:var(--muted);max-width:40em}
       </div>
       <div class="photos">
         <figure>
-          <img src="img/lang-front-side-back.jpg" width="1800" height="1005" loading="lazy"
+          <img src="img/lang-front-side-back.jpg" width="1800" height="700" loading="lazy"
                alt="Giọt Lắng nhìn từ mặt trước, cạnh bên và mặt sau; mặt sau in Lắng lại, để thấy rõ (ảnh minh họa)">
           <figcaption>Mặt trước, cạnh và mặt sau giọt Lắng. Ảnh minh họa.</figcaption>
         </figure>
@@ -283,11 +283,11 @@ footer p{font-size:14px;color:var(--muted);max-width:40em}
     const cL = ib.l + parseFloat(cs.paddingLeft), cR = ib.r - parseFloat(cs.paddingRight);
     const W = B.width, wide = innerWidth >= 720;
     const L = cL - Math.min(36, cL / 2), Rt = cR + Math.min(36, (W - cR) / 2);
-    // start under the pebble: its centre is 38% across the landscape photo, 50% across the portrait one
+    // start under the pebble: its centre is 34% across the landscape photo, 50% across the square one
     const P = box(ph), land = /lang-hero\.jpg/.test(img.currentSrc || img.src);
-    const iw = img.naturalWidth || (land ? 2400 : 1200), ih = img.naturalHeight || (land ? 1610 : 1500);
+    const iw = img.naturalWidth || (land ? 2400 : 1200), ih = img.naturalHeight || (land ? 931 : 1200);
     const sc = Math.max(P.w / iw, P.h / ih), dw = iw * sc;
-    const x0 = P.l + (P.w - dw) * (parseFloat(getComputedStyle(img).objectPosition) || 50) / 100 + (land ? 0.381 : 0.5) * dw;
+    const x0 = P.l + (P.w - dw) * (parseFloat(getComputedStyle(img).objectPosition) || 50) / 100 + (land ? 0.339 : 0.5) * dw;
     const pts = [[x0, P.b]];
     const h1 = box(q('#t-hero'));
     if (h1.t >= P.b - 1) { const y = mid(P.b, h1.t); pts.push([x0, y], [L, y]); }
