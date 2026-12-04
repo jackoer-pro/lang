@@ -13,19 +13,70 @@ STONE = {
     "JADE": "#34312D",    # accent = charcoal (buttons, active tab, bars)
     "JADE_L": "#B9B1A6",  # warm grey (inactive bars, ring track)
     "JADE_T": "#E6E0D6",  # stone tint (highlighted row, banners)
-    "RED": "#A8322D",     # đỏ son seal, streak, goal line
+    "RED": "#A8322D",     # đỏ son: only the hand-pressed seal on the card back (round 6). Never on the drop, app or site.
     "PEBBLE": "#DCD4C8",  # the drop's own colour (product)
 }
+
+
+def _bez(p0, p1, p2, p3, n):
+    out = []
+    for i in range(n + 1):
+        t = i / n; u = 1 - t
+        out.append(tuple(u ** 3 * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t ** 3 * p3[k] for k in (0, 1)))
+    return out
+
+
+def stream_strands(cx, cy, rx, ry, n=4, gap=2.8):
+    """Path data for the motif's stream under a ripple of centre (cx, cy) and radii rx, ry.
+    The outer strand starts at the ripple's right tip; inner strands start where they leave the ellipse."""
+    x0, base = cx + rx, min(cy + 31, 166)
+    pts = _bez((x0, cy), (x0 + 7, cy + 5), (x0 + 6, cy + 17), (x0 - 4, cy + 23), 32)
+    pts += _bez((x0 - 4, cy + 23), (x0 - 14, base - 3), (x0 - 30, base), (x0 - 50, base), 32)[1:]
+    end = 6
+    steps = max(2, int((x0 - 50 - end) / 1.5))
+    pts += [(x0 - 50 - (x0 - 50 - end) * j / steps, base) for j in range(1, steps + 1)]
+    inside = lambda q: ((q[0] - cx) / rx) ** 2 + ((q[1] - cy) / ry) ** 2 < 1
+    # inner side: the normal that points from the first point toward the ripple's centre
+    tx, ty = pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]
+    sgn = 1 if (-ty) * (cx - pts[0][0]) + tx * (cy - pts[0][1]) > 0 else -1
+    d = []
+    for k in range(n):
+        q = []
+        for i, (x, y) in enumerate(pts):
+            a, b = pts[max(i - 1, 0)], pts[min(i + 1, len(pts) - 1)]
+            ux, uy = b[0] - a[0], b[1] - a[1]; m = (ux * ux + uy * uy) ** 0.5 or 1
+            q.append((x + sgn * (-uy / m) * gap * k, y + sgn * (ux / m) * gap * k))
+        j = 0
+        while j < len(q) and inside(q[j]): j += 1
+        if j == len(q): continue
+        if j > 0:  # bisect to the ellipse edge so the strand touches the ripple
+            lo, hi = q[j - 1], q[j]
+            for _ in range(14):
+                mid = ((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2)
+                lo, hi = (mid, hi) if inside(mid) else (lo, mid)
+            q = [hi] + q[j:]
+        d.append("M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in q))
+    return " ".join(d)
+
 
 
 def glass_drop(w, uid="d", ripples=3, strong=False, label="Giọt nước Lắng"):
     """A clear water drop above ripples, drawn on a light stone ground (viewBox 120 x 170)."""
     h = round(w * 170 / 120)
-    o = (0.55, 0.38, 0.22) if strong else (0.45, 0.28, 0.14)
+    o = (0.6, 0.5, 0.42) if strong else (0.5, 0.42, 0.34)
+    # Round 6: the one-line motif. Closed ripples, then 4 raised lines leave the outer ripple on the
+    # right, turn down and settle into still lines that fade out to the left (like the pebble's swirl).
+    ring = [(60, 132 + 2 * i, 22 + 13 * i, 3.6 + 2.4 * i) for i in range(ripples)]
     rings = "".join(
-        f'<ellipse cx="60" cy="{134 + 2 * i}" rx="{26 + 16 * i}" ry="{4.2 + 2.9 * i:.1f}" fill="none" '
-        f'stroke="#7D756B" stroke-width="{1.5 - 0.25 * i:.2f}" opacity="{o[i]}"></ellipse>'
-        for i in range(ripples))
+        f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry:.1f}" fill="none" '
+        f'stroke="#7D756B" stroke-width="{1.4 - 0.15 * i:.2f}" opacity="{o[i]}"></ellipse>'
+        for i, (cx, cy, rx, ry) in enumerate(ring))
+    if ring:
+        rings += (f'<defs><linearGradient id="still{uid}" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="44" y2="0">'
+                  f'<stop offset="0" stop-color="#7D756B" stop-opacity="0"></stop>'
+                  f'<stop offset="1" stop-color="#7D756B" stop-opacity="{o[-1]}"></stop></linearGradient></defs>'
+                  f'<path d="{stream_strands(*ring[-1])}" fill="none" stroke="url(#still{uid})" stroke-width="1.15" '
+                  f'stroke-linecap="round" stroke-linejoin="round"></path>')
     D = "M60 6 C60 6 24 50 24 76 A36 36 0 0 0 96 76 C96 50 60 6 60 6 Z"
     return (
         f'<svg width="{w}" height="{h}" viewBox="0 0 120 170" role="img" aria-label="{label}">'
