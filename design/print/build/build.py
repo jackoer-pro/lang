@@ -5,6 +5,7 @@ so each face is 60 x 91.6 mm and the trim box starts at (3, 3).
 Usage: python3 -I build.py <fonts_dir> <out_dir>
 """
 import json
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -17,10 +18,12 @@ from fontTools.ttLib import TTFont
 FONTS_DIR, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
 
-PAPER, INK, MUTED, RED = "#F4F0E6", "#1F2A2E", "#5B6469", "#A8322D"
+# Stone palette (2026-12-04): off-white stone card, charcoal, warm grey; đỏ son is the only colour.
+PAPER, INK, MUTED, RED = "#F4EFE7", "#2B2926", "#68625B", "#A8322D"
+TONE = "#C9BFB1"  # tone-on-tone ripple lines, like the pebble's pressed relief
 BLEED, TRIM_W, TRIM_H = 3.0, 54.0, 85.6
 W, H = TRIM_W + 2 * BLEED, TRIM_H + 2 * BLEED
-SAFE = (8.5, 51.5)  # text must stay inside the red border with 2.5 mm air
+SAFE = (8.5, 51.5)  # text stays 5.5 mm inside the trim (no frame since the stone restyle)
 MIN_PT = 7.0
 MM_PER_PT = 25.4 / 72
 
@@ -80,24 +83,18 @@ def pt(p):
     return p * MM_PER_PT
 
 
-SCENE = """<g transform="translate(9.5 15) scale(0.15769)">
-<circle cx="226" cy="30" r="12" fill="#A8322D"/>
-<path d="M38 112 L32 30 M50 112 L56 24 M62 112 L70 40" fill="none" stroke="#3F6E5E" stroke-width="3" stroke-linecap="round"/>
-<path d="M32 42 L18 36 L30 46 Z M33 60 L19 56 L31 64 Z M56 34 L70 28 L58 40 Z M57 56 L72 52 L59 61 Z M69 48 L82 44 L71 53 Z M34 78 L21 75 L33 82 Z" fill="#3F6E5E"/>
-<path d="M32 70 H38 M32 92 H38 M50 66 H56 M51 90 H57 M64 74 H70 M65 96 H71" fill="none" stroke="#F4F0E6" stroke-width="1.6"/>
-<rect x="110" y="72" width="80" height="34" fill="#EFE8D8" stroke="#5B6469" stroke-width="1.6"/>
-<path d="M96 74 L150 40 L204 74 Z" fill="#C9A86A" stroke="#9C7440" stroke-width="1.6"/>
-<path d="M108 66 L150 46 L192 66" fill="none" stroke="#9C7440" stroke-width="1.6" opacity="0.7"/>
-<rect x="142" y="84" width="16" height="22" fill="#5B6469"/>
-<path d="M0 112 H260" fill="none" stroke="#2B4C7E" stroke-width="1.6" opacity="0.4"/>
-<ellipse cx="62" cy="128" rx="28" ry="7" fill="#82AC6C"/>
-<ellipse cx="202" cy="132" rx="32" ry="8" fill="#6F9A5B"/>
-<path d="M120 104 C126 111 126 119 120 126 C114 119 114 111 120 104 Z" fill="#E7A9B4"/>
-<path d="M120 126 C113 126 108 121 106 115 C113 115 118 120 120 126 Z" fill="#D98E9C"/>
-<path d="M120 126 C127 126 132 121 134 115 C127 115 122 120 120 126 Z" fill="#D98E9C"/>
-<path d="M232 110 C236 115 236 120 232 124 C228 120 228 115 232 110 Z" fill="#E7A9B4"/>
-<path d="M0 144 Q20 140 40 144 T80 144 T120 144 T160 144 T200 144 T240 144 T260 144" fill="none" stroke="#2B4C7E" stroke-width="1.6" opacity="0.5"/>
-</g>"""
+# The pebble's face in print: a drop above four ripple rings and two lines sweeping to the lower left.
+DROP = "M60 6 C60 6 24 50 24 76 A36 36 0 0 0 96 76 C96 50 60 6 60 6 Z"
+MOTIF = (
+    '<defs><linearGradient id="dropfill" x1="0" y1="0" x2="0.4" y2="1">'
+    '<stop offset="0" stop-color="#E4DCD1"/><stop offset="1" stop-color="#C4BAAC"/></linearGradient></defs>'
+    + "".join(f'<ellipse cx="30" cy="31.6" rx="{num(3.2 * k)}" ry="{num(0.82 * k)}" fill="none" stroke="{TONE}" stroke-width="0.28"/>'
+              for k in (1, 2, 3.05, 4.15))
+    + f'<path d="M54 26.5 C49 33.5 39 37 30 38.2 C20 39.5 10 40.8 0 44.6" fill="none" stroke="{TONE}" stroke-width="0.3"/>'
+    + f'<path d="M55 30.5 C50 36.5 41 40 32 41.2 C22 42.5 12 43.8 0 47.6" fill="none" stroke="{TONE}" stroke-width="0.26"/>'
+    + f'<g transform="translate(25.5 17.05) scale(0.075)"><path d="{DROP}" fill="url(#dropfill)" stroke="{INK}" stroke-width="2.4" stroke-opacity="0.75"/>'
+    + f'<ellipse cx="45" cy="60" rx="5" ry="11" transform="rotate(24 45 60)" fill="{PAPER}" opacity="0.9"/></g>'
+)
 
 SEAL = f"""<g transform="translate(42.9 73.4)">
 <rect width="7.6" height="7.6" rx="0.5" fill="{RED}"/>
@@ -105,12 +102,25 @@ SEAL = f"""<g transform="translate(42.9 73.4)">
 <path d="M15 25 Q17.5 23.5 20 25 T25 25" fill="none" stroke="{PAPER}" stroke-width="1.5" stroke-linecap="round"/></g>
 </g>"""
 
-FRAME = (f'<rect width="{num(W)}" height="{num(H)}" fill="{PAPER}"/>'
-         f'<rect x="6" y="6" width="48" height="79.6" rx="1.6" fill="none" stroke="{RED}" stroke-width="0.3"/>')
+FRAME = f'<rect width="{num(W)}" height="{num(H)}" fill="{PAPER}"/>'
+
+# The temporary brush wordmark (design/brand), already outlined; its baseline is y=0 in font units.
+_brush = (Path(__file__).resolve().parents[2] / "brand" / "lang-brush-temp.svg").read_text(encoding="utf-8")
+BRUSH_VB = [float(v) for v in re.search(r'viewBox="([^"]+)"', _brush).group(1).split()]
+BRUSH_D = re.search(r' d="([^"]+)"', _brush).group(1)
+
+
+def brush(x_right, baseline, height):
+    """The brush "Lắng", right-aligned at x_right, `height` mm from its top to the bottom of the g."""
+    k = height / BRUSH_VB[3]
+    x0 = x_right - (BRUSH_VB[0] + BRUSH_VB[2]) * k
+    LOG.append({"side": "back", "text": "[brush Lắng]", "pt": 99, "x0": round(x0 + BRUSH_VB[0] * k, 2), "x1": round(x_right, 2),
+                "top": round(baseline + BRUSH_VB[1] * k, 2), "bottom": round(baseline + (BRUSH_VB[1] + BRUSH_VB[3]) * k, 2)})
+    return f'<path fill="{INK}" transform="translate({num(x0)} {num(baseline)}) scale({k:.6f})" d="{BRUSH_D}"><title>Lắng</title></path>'
 
 
 def front():
-    parts = [FRAME, SCENE]
+    parts = [FRAME, MOTIF]
     parts.append(text("sans-b", "Lời Bác dạy", 30, 12.4, pt(7.4), RED, "middle", "front")[0])
     poem = ["Không có việc gì khó", "Chỉ sợ lòng không bền", "Đào núi và lấp biển", "Quyết chí ắt làm nên."]
     for i, line in enumerate(poem):
@@ -143,6 +153,7 @@ def back():
     parts.append(f'<path d="M{num(x1 + 1.5)} 68.1 H50.5" stroke="{MUTED}" stroke-width="0.2"/>')
     # No QR (grill Q4/Q19): the app is found by name, on the same baselines as the front's credit.
     parts.append(text("sans-m", "Tải Lắng", 9.5, 77.4, pt(7.1), INK, side="back")[0])
+    parts.append(brush(50.5, 75.4, 5.8))
     parts.append(text("sans", "Tìm “Lắng” trên App Store.", 9.5, 81.0, pt(7.1), MUTED, side="back")[0])
     return parts
 

@@ -1,6 +1,6 @@
 # PRD: Lắng
 
-> *Lắng lại, để thấy rõ.* A water-drop NFC tag and an app that blocks distracting apps until you tap the drop again.
+> *Lắng lại, để thấy rõ.* A stone-coloured NFC pebble printed with a water drop ("the drop"), and an app that blocks distracting apps until you tap the drop again.
 
 **Design principles:**
 - **Culture-first and timeless.** Vietnamese craft, nature and wisdom; no trendy effects. Good design and real value for people.
@@ -10,8 +10,9 @@ Status: **Approved 2026-12-03** (end of Phase 2).
 - Updated 2026-12-03: iPhone first; Mac and Windows added as Later.
 - Updated 2026-12-04 with the [grill decisions](grill/2026-12-03-v1-plan.md): no QR, schedules, one block list, Nhà mode in the MVP, prices and the 20M budget.
 - Updated 2026-12-04 (design pass, [round 4](grill/2026-12-03-v1-plan.md#round-4-2026-12-04-the-design-pass)): the name is Lắng only, a brush-calligraphy wordmark, a 4th tab (Tiến bộ) and invite-only Nhóm bạn.
+- Updated 2026-12-04 ([round 5](grill/2026-12-03-v1-plan.md#round-5-2026-12-04-a-real-look-and-the-launch-steps)): the drop is a printed stone pebble, one stone palette, real-looking photos and a site hero; legal, build and test steps in [launch-steps.md](launch-steps.md).
 
-Design concepts: [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci), [Lắng 3D](https://claude.ai/artifact/4Xzs7kqf6KffLvu7ac74fm).
+Design concepts: [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci) (current look in the top row, "Bản hiện tại · màu đá"), [Lắng 3D](https://claude.ai/artifact/4Xzs7kqf6KffLvu7ac74fm) (older teardrop and jade look). Pre-order site: [`site/`](../site/index.html).
 
 ## 1. Problem
 Young Vietnamese phone users lose hours a day to TikTok, Facebook, games and shopping apps and can't stop on willpower alone. Parents can't keep children off phones without fights.
@@ -60,7 +61,8 @@ Today they use:
 | Mac and Windows app | Later | Laptops have no NFC and the drop has no QR, so the unlock method is still to be decided |
 
 ## 5. Smallest version
-- **The box:** the water drop (NFC, no QR) and the Lời Bác card. It is the same box for everyone. Bộ Nhà adds a spare drop.
+- **The box:** the drop and the Lời Bác card. It is the same box for everyone. Bộ Nhà adds a spare drop.
+  - **The drop:** a stock rounded-square NFC tag, ~45 × 45 mm, 5–10 mm thick, NTAG213, in stone colour, with the ripple, the water drop and the brush "Lắng" printed in raised UV varnish. No QR, no light, no port, no mould.
 - **iPhone only** (iOS 16+; the spike may raise the minimum), with every Must feature.
 - **Screens:** 12 of our own, plus the share image.
   - Setup: 4 screens, 5 for "Cho con".
@@ -69,7 +71,8 @@ Today they use:
   - iOS draws the NFC scan, the app picker and the block screen.
   - Full list: [grill](grill/2026-12-03-v1-plan.md#the-app-every-screen). Designs: [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci), rows "Ứng dụng v1".
 - **Brand:** the word "Lắng" in Vietnamese brush calligraphy with a đỏ son seal holding the drop. The current one is temporary (Water Brush font, OFL); an ông đồ writes the real one in January.
-- **One small server**, only for Nhóm bạn: a Cloudflare Worker + D1 on the free tier.
+- **Colours:** stone, warm grey and charcoal; the đỏ son seal is the only colour. AI product photos say "Ảnh minh họa" until the samples are photographed in January.
+- **One small server**, only for Nhóm bạn: a Cloudflare Worker + D1 on the free tier. *Pending:* Decree 147 may treat Nhóm bạn as a social network; see Risks.
 
 ## 6. Prior art
 | Product | Does well | Lacks (for VN) | Source |
@@ -106,13 +109,14 @@ Today they use:
   - Brick's US patents and our design rules: [research/patents-and-ip.md](research/patents-and-ip.md).
   - File the **word** "Lắng" as a trademark (class 9) via VNeID before 2026-12-31 (~1.19M); search IP Vietnam's database first.
   - The calligraphy logo is the ông đồ's work: get a signed note that lets us use it as our logo. A logo trademark can wait until sales justify it.
-  - Vietnamese label on the box.
+  - **Selling:** register the hộ kinh doanh and get the e-commerce notification confirmed before taking deposits; the pre-order terms list the 12 items of the consumer law (Art. 37). Box label per Decree 37/2026 (producer, importer, origin, specs). Steps and sources: [launch-steps.md](launch-steps.md).
+  - **Nhóm bạn and Decree 147/2024:** a feature where users share information with each other is very likely a social network. That needs a legal entity, a notification, phone verification and a server in Vietnam, which a hộ kinh doanh can't meet. Recommended: ship v1 without it; the user decides ([L13](launch-steps.md)).
 - **Children:** children's data stays on the device.
 - **Privacy:** VN personal data law in force since 2026-01-01. Nhóm bạn sends a nickname and a streak, so its join sheet says exactly what is shared, nothing is sent before joining, and leaving deletes it.
 - **Apple, user content:** nicknames in Nhóm bạn count as user content (App Review guideline 1.2), so each member has "Ẩn" and "Báo cáo" and we answer reports on the Zalo OA.
 - **Copying:** anyone can pair a sticker. Our edge is brand, design, Vietnamese UX and distribution.
 - **Tết (6 Feb 2027):** factories and print shops close. Order the drops on "go", print by ~01-28, promise delivery late February. See [launch-plan.md](launch-plan.md).
-- **Hardware:** the user sources the drop and the card in January from samples.
+- **Hardware:** the user sources the pebble and the card in January from samples; NFC must read through the pebble's thickness (test T1).
 - **Test devices:** the user's iPhone 13 on iOS 18. Test on more iPhones before the batch.
 
 ## 9. Price and budget

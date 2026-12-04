@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lắng · giọt nước chặn ứng dụng cho iPhone</title>
+<meta name="description" content="Chạm giọt Lắng vào iPhone để chặn các ứng dụng gây xao nhãng. Chạm lần nữa để mở. Không tài khoản, không phí hằng tháng.">
+<meta name="theme-color" content="#F1ECE4">
+<link rel="icon" href="img/seal.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Stone palette, the same values as the app (design/brand/stone.py) */
+  :root {
+    --paper: #F1ECE4; --card: #FAF7F2; --line: #DDD5C9;
+    --ink: #2B2926; --muted: #68625B; --accent: #34312D; --red: #A8322D;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px; line-height: 1.5;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+  figcaption, .note, .lead { text-wrap: balance; }
+
+  header .wrap { display: flex; align-items: center; height: 60px; }
+  .brand { display: inline-flex; align-items: flex-end; gap: 6px; text-decoration: none; }
+  .brand .word { height: 34px; width: auto; display: block; }
+  .brand .seal { width: 16px; height: 16px; display: block; margin-bottom: 4px; }
+
+  .hero { display: grid; gap: 20px; padding-bottom: 40px; }
+  .hero figure { margin: 0; }
+  .photo { position: relative; border-radius: 18px; overflow: hidden; background: var(--line); }
+  .photo img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+  .eyebrow { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: .2px; }
+  h1 { margin: 0; font-size: 34px; line-height: 1.18; font-weight: 600; letter-spacing: -.3px; }
+  .lead { margin: 12px 0 0; color: var(--ink); max-width: 34em; }
+  .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 16px 0 0; }
+  .price .now { font-size: 28px; font-weight: 600; }
+  .price s { color: var(--muted); font-size: 16px; }
+  .price .tag { font-size: 14px; color: var(--muted); }
+  .cta {
+    display: flex; align-items: center; justify-content: center; margin-top: 14px;
+    min-height: 52px; padding: 0 24px; border-radius: 14px;
+    background: var(--accent); color: var(--paper); text-decoration: none;
+    font-size: 17px; font-weight: 600;
+  }
+  .cta:hover { background: var(--ink); }
+  .cta:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+  .soon { border-top: 1px solid var(--line); padding: 40px 0 24px; }
+  .soon h2 { margin: 0 0 6px; font-size: 22px; font-weight: 600; }
+  .soon p { margin: 0; color: var(--muted); }
+  footer { padding: 24px 0 40px; font-size: 13px; color: var(--muted); }
+
+  /* Phone: trim only the wall above the pebble so the button fits on the first screen.
+     The photo's "Ảnh minh họa" corner stays in view (object-position: bottom). */
+  @media (max-width: 719px) {
+    .photo { aspect-ratio: 343 / 300; }
+    .photo img { height: 100%; object-fit: cover; object-position: 50% 100%; }
+  }
+  @media (min-width: 720px) {
+    .wrap { padding: 0 32px; }
+    header .wrap { height: 76px; }
+    .brand .word { height: 42px; }
+    .brand .seal { width: 20px; height: 20px; }
+    h1 { font-size: 44px; }
+  }
+  @media (min-width: 960px) {
+    .wrap { max-width: 1360px; padding: 0 48px; }
+    .hero { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 56px; padding: 8px 48px 72px; }
+    h1 { font-size: 52px; }
+    .lead { font-size: 18px; }
+    .cta { display: inline-flex; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Lắng, trang chủ">
+      <img class="word" src="img/lang-wordmark.svg" alt="Lắng" width="108" height="68">
+      <img class="seal" src="img/seal.svg" alt="" width="20" height="20">
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <figure>
+      <div class="photo">
+        <picture>
+          <source media="(max-width: 719px)" srcset="img/lang-hero-mobile.jpg" width="1200" height="1500">
+          <img src="img/lang-hero.jpg" width="2400" height="1610" fetchpriority="high"
+               alt="Giọt Lắng màu đá với gợn nước, giọt nước và chữ Lắng, đặt trên phiến đá (ảnh minh họa)">
+        </picture>
+      </div>
+      <figcaption>Ảnh minh họa · ảnh chụp thật sẽ cập nhật tháng 1/2027</figcaption>
+    </figure>
+
+    <div class="copy">
+      <p class="eyebrow">Giọt nước chặn ứng dụng · cho iPhone</p>
+      <h1 id="hero-title">Lắng lại,<br>để thấy rõ.</h1>
+      <p class="lead">Chạm giọt Lắng vào iPhone để chặn các ứng dụng gây xao nhãng. Chạm lần nữa để mở. Không tài khoản, không phí hằng tháng.</p>
+      <p class="price"><span class="now">179.000đ</span><s>199.000đ</s><span class="tag">Giá đặt sớm</span></p>
+      <a class="cta" href="#dat-truoc">Đặt trước · cọc 50.000đ</a>
+      <p class="note">Cọc được hoàn lại · Giao hàng sau Tết, cuối tháng 2/2027</p>
+    </div>
+  </section>
+
+  <section class="soon" id="dat-truoc" aria-labelledby="soon-title">
+    <div class="wrap">
+      <h2 id="soon-title">Đặt trước mở ngày 15/12/2026</h2>
+      <p>Mẫu đặt trước, điều khoản và thông tin người bán sẽ có ở đây khi mở.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Bản xem trước. Website chưa nhận đặt hàng.</div>
+</footer>
+</body>
+</html>
