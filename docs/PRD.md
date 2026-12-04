@@ -64,7 +64,7 @@ Today they use:
 ## 5. Smallest version
 - **The box:** the drop and the Lời Bác card. It is the same box for everyone. Bộ Nhà adds a spare drop.
   - **The card** (54 × 85.6 mm): the front is an ink picture of a water jar (lu nước) with a coconut-shell ladle under old eaves, with a small brush "Lắng". The back has the 4-line poem, "Chủ tịch Hồ Chí Minh · 1951" and one seal. No App Store line, no 21-day pledge: the 21-day goal lives in the app. The picture is AI-made for now and labelled "Ảnh minh họa" in photos; a commissioned picture can replace it in January.
-  - **The drop:** a stock rounded-square NFC tag, ~45 × 45 mm, 5–10 mm thick, NTAG213, in stone colour, with the one-line motif (the drop, its ripple, and four fine raised lines, like raked sand, that leave the ripple and sweep together under "Lắng" into a still line at the base) and the brush "Lắng", all printed in raised UV varnish. No QR, no light, no port, no mould.
+  - **The drop:** a stock rounded-square NFC tag, ~45 × 45 mm, 5–10 mm thick, NTAG213, in stone colour, with the one-line motif (the drop, its ripple, and one broad, soft wave, like a sand dune, that leaves the ripple, curls under "Lắng" and runs off the edge onto the side) and the brush "Lắng", all in raised UV print. The wave is a soft height gradient (2.5D texture UV print from a greyscale height map), so real samples will be shallower than the illustrated photos. No QR, no light, no port, no mould.
 - **iPhone only** (iOS 16+; the spike may raise the minimum), with every Must feature.
 - **Screens:** 11 of our own, plus the share image.
   - Setup: 4 screens, 5 for "Cho con".
