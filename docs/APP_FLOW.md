@@ -1,6 +1,6 @@
 # App flow
 
-Lắng v1, iPhone only. Built from the [PRD](PRD.md) §4–5, the [grill](grill/2026-12-03-v1-plan.md) and the app boards on the [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci) (rows "Ứng dụng v1"). Screen names match the boards. Draft, Phase 3 (2026-12-05).
+Lắng v1, iPhone only. Built from the [PRD](PRD.md) §4–5, the [grill](grill/2026-12-03-v1-plan.md) and the app boards on the [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci) (rows "Ứng dụng v1"). Screen names match the boards. Phase 3 (2026-12-05); the six open rules were decided at the gate.
 
 ## Screens
 11 of our own, plus the share image and 3 that iOS draws. Routes are working names; `TECH_STACK.md` fixes the router.
@@ -8,7 +8,7 @@ Lắng v1, iPhone only. Built from the [PRD](PRD.md) §4–5, the [grill](grill/
 | Screen | Route | Who can see it | What it's for |
 | --- | --- | --- | --- |
 | Setup 1 · Welcome (`App-Setup-1`) | `/setup/welcome` | First open | Lời Bác, "Lắng dành cho ai?": **Cho tôi** or **Cho con** |
-| Setup 2 · Screen Time (`App-Setup-2`) | `/setup/screen-time` | Setup | Why Lắng needs Screen Time; "Cho phép" opens Apple's prompt |
+| Setup 2 · Screen Time (`App-Setup-2`) | `/setup/screen-time` | Setup | Why Lắng needs Screen Time; "Cho phép" opens Apple's prompt, then the notification prompt (rule 6) |
 | Setup 3 · Pair (`App-Setup-3`) | `/setup/pair` | Setup | "Ghép giọt nước": scan the first drop (the parent's, in Cho con) |
 | Setup 4 · Block list (`App-Setup-4`) | `/setup/list` | Setup | Pick apps, categories and websites in Apple's picker; daily goal shown (2 giờ) |
 | Setup 5 · Passcode (`App-Setup-5-Con`) | `/setup/passcode` | Setup, Cho con only | Guide to set an Apple Screen Time passcode only the parent knows |
@@ -29,7 +29,7 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 
 ### First use, for me (Cho tôi)
 1. Setup 1 → **Cho tôi**.
-2. Setup 2 → "Cho phép" → Apple's prompt → allowed.
+2. Setup 2 → "Cho phép" → Apple's Screen Time prompt → allowed → the notification prompt (allowed or not, setup goes on).
 3. Setup 3 → "Ghép giọt nước" → NFC sheet → hold the drop → vibrates → paired as **Giọt chính**.
 4. Setup 4 → "Sửa danh sách" → Apple's picker → done → "Xong, bắt đầu".
 5. Lắng tab, idle.
@@ -72,6 +72,7 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 - **Hỗ trợ qua Zalo:** opens the Zalo OA; "Sao chép" copies "iPhone 13 · iOS 18.2 · Lắng 1.0".
 
 ### Nhà (Cho con)
+- The child can start **timed** sessions only (rule 3).
 - Schedules run as above, but **only the parent's drop** ends one early ("Bố mẹ chạm giọt nước để mở"). No emergency unlocks.
 - Changing the block list, schedules, goal, drops or Tôi / Con first asks for the parent's drop ("Cần giọt nước của bố mẹ").
 
@@ -82,7 +83,7 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 | Setup 2 | Screen Time allowed / denied | Denied: stay, explain, "Thử lại". Lắng can't work without it |
 | Any scan | Paired drop / unknown tag / cancelled | Unknown: "Giọt nước này chưa được ghép", nothing changes. Cancelled: back, nothing changes |
 | Lắng tab | Idle / blocked by a session / blocked by a schedule | Different status text and buttons (boards `idle`, `blocked`, `Nha-blocked`) |
-| Block list, drops | A block is on | Read-only, with "Chỉ sửa được khi không đang lắng" |
+| Block list, schedules, drops | A block is on | Read-only, with "Chỉ sửa được khi không đang lắng" (rules 2, 4) |
 | "Thêm lịch" | 3 schedules exist | Hidden; "Tối đa 3 lịch" stays |
 | "Mở khẩn cấp" | Tôi with ≥ 1 left / 0 left / Nhà | Shown / disabled with the refill date / not shown |
 | Any change in Nhà | Parent's drop scanned or not | Scan first; an unknown tag changes nothing |
@@ -97,18 +98,19 @@ Everything runs on the phone, so there is no loading or offline state except whe
 | --- | --- | --- | --- | --- |
 | Lắng tab | Block list empty: "Lắng lại" disabled, "Chọn ứng dụng trước" | – | No Screen Time access: banner + "Cho phép lại" | Works |
 | Tiến bộ | First day: zeros and "Lắng lần đầu để thấy tiến bộ" | – | – | Works |
-| Lịch | "Chưa có lịch" + "Thêm lịch" | – | Start = end: "Giờ kết thúc phải khác giờ bắt đầu", Lưu disabled. No day picked: Lưu disabled | Works |
+| Lịch | "Chưa có lịch" + "Thêm lịch" | – | Start = end: "Giờ kết thúc phải khác giờ bắt đầu". No day picked, or overlaps another schedule (rule 5): Lưu disabled | Works |
 | Cài đặt | One drop: "Ghép giọt dự phòng" shown | – | Third drop: "Tối đa 2 giọt" | "Hỗ trợ qua Zalo" needs Zalo and internet; the device line can still be copied |
 | NFC sheet | – | iOS's sheet, about 60 s | Unknown tag, read failed: retry in the sheet | Works |
-| Block screen | – | – | Notifications off: "Mở Lắng" can't open the app (open question 6) | Works |
+| Block screen | – | – | Notifications off: "Mở Lắng" can't open the app; the Lắng tab shows "Bật thông báo để mở từ màn hình chặn" | Works |
 
-## Open questions for the Phase 3 gate
-1. **Does a normal emergency unlock end the Lòng bền streak?** Proposed: no. The time before it counts for today; only switching off Screen Time access ends the streak (PRD).
-2. **Can schedules be edited while a block is on?** Proposed: no, like the block list, so deleting a running schedule can't be an escape.
-3. **Can the child start a session in Nhà?** Proposed: timed only (30 phút, 1 giờ, 2 giờ), never "Đến khi chạm", so a lost parent drop can't leave the phone blocked.
-4. **Removing a drop:** proposed: allowed when nothing is blocked, but never the last one.
-5. **Two schedules that overlap:** proposed: not allowed; the editor says "Trùng giờ với lịch Giờ học". Overlaps would make one schedule's end open the other's block.
-6. **Notification permission:** "Mở Lắng" on the block screen works through a notification, and no setup screen asks for it. Proposed: ask on Setup 2, right after Screen Time, in one line ("Cho phép thông báo để mở Lắng từ màn hình chặn"), with no extra screen.
+## Rules decided at the Phase 3 gate (2026-12-05)
+The user said yes to all six, and to keep the logic close to Brick and Bloom, learning from their complaints.
+1. **An emergency unlock doesn't end the Lòng bền streak.** The time before it counts for today. Only switching off Screen Time access ends the streak.
+2. **Schedules are read-only while a block is on**, like the block list (Brick: "must be unblocked to edit").
+3. **In Nhà the child can start timed sessions only** (30 phút, 1 giờ, 2 giờ), never "Đến khi chạm", so a lost parent drop can't leave the phone locked.
+4. **A drop can be removed when nothing is blocked, but never the last one.**
+5. **Schedules can't overlap.** The editor says "Trùng giờ với lịch Giờ học" and Lưu stays disabled (Brick: one active schedule at a time).
+6. **Notification permission is asked on Setup 2**, right after Screen Time, in one line: "Cho phép thông báo để mở Lắng từ màn hình chặn". No extra screen.
 
 ## Map
 ```mermaid
