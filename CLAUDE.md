@@ -21,3 +21,8 @@ The five default roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-
 ### Domain docs
 
 Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## Security
+Threat model and checks: `docs/security/`. Before pushing, run
+`node --test "tests/security/**/*.test.mjs"`; after editing the site's inline
+script or style, run `node scripts/site-csp.mjs`. Never read or commit secrets.

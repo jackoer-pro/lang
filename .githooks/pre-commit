@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stops a commit that contains a secret. Turn on once per clone:
+#   git config core.hooksPath .githooks
+# Needs gitleaks 8.30.1 on PATH (docs/security/README.md). CI scans again on every push.
+if command -v gitleaks >/dev/null 2>&1; then
+  if ! gitleaks git --pre-commit --staged --redact --no-banner; then
+    echo "gitleaks found a possible secret in the staged changes. The commit was stopped." >&2
+    exit 1
+  fi
+else
+  echo "gitleaks is not installed, so this commit was not scanned. CI will scan it." >&2
+fi

@@ -1,0 +1,12 @@
+# Weekly update PRs. A new version waits 7 days before it is proposed, so a
+# poisoned release is usually pulled before it reaches us.
+# The npm entry is added in the step that creates package.json
+# (tests/security/repo-hygiene.test.mjs fails until it is).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

@@ -20,6 +20,8 @@ Confidence is noted where it isn't high.
   - Supported: Expo ≥ 54.
   - Has the three extensions, a custom shield and **Android support**.
   - It's young (0.1.x).
+  - **Its source (read 2026-12-05) holds one block list with one optional schedule**, so it is now the fallback.
+- **Neither library sets `denyAppRemoval`** (strict mode); a small patch adds it.
   - [npm](https://www.npmjs.com/package/expo-app-blocker)
 - **The shield's buttons can't open the app on iOS 18.** The workaround is a local notification the user taps; `openParentalControlsApp` needs iOS 26.5+. ([issue 60](https://github.com/kingstinct/react-native-device-activity/issues/60))
 
