@@ -30,6 +30,7 @@ Lắng v1: one Expo app for iPhone ([ADR 0001](adr/0001-expo-with-a-screen-time-
 | Screen previews | `react-native-web` + `react-dom` + `@expo/metro-runtime` | 0.21.4 + 19.3.0 + 58.0.18 | Renders our screens in a browser so the cloud session can screenshot them at 390 × 844 against the boards. Screen Time and NFC are stubbed there. Not part of the iPhone bundle |
 | Testing | `jest` + `jest-expo` + `@testing-library/react-native` + `test-renderer` + `@types/jest` | 30.5.2 + 58.0.16 + 14.1.1 + 1.3.0 + 30.0.0 | Unit tests for the rules (streak, emergency refill, schedule overlap, code lockout) and screen tests |
 | Lint | `eslint` + `eslint-config-expo` | 9.39.5 + 58.0.4 | ESLint 10 is out, but the React and import plugins in `eslint-config-expo` accept only up to 9 |
+| Security checks | gitleaks + Semgrep + `node:test` | 8.30.1 + 1.188.0 + built in | Secret scan before commit and in CI, static analysis, abuse tests ([security README](security/README.md)). CI actions pinned by SHA: `actions/checkout` v7.0.1, `actions/setup-node` v7.2.0 |
 | Site hosting | Cloudflare Pages | – | Free, and shops are allowed. `site/` is plain HTML with no build step |
 | Pre-orders | Google Form → Google Sheet, VietQR deposit | – | No database of our own |
 
@@ -76,4 +77,6 @@ Nothing secret lives in the app: the salt for hashing chip IDs is in the binary 
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run build:dev` | `eas build --profile development --platform ios` |
 | `npm run keys -- <uids.csv> <batch>` | Hashes a batch's chip IDs read at packing into `src/keys/batches/<batch>.json` |
-| site | No build: Cloudflare Pages serves `site/` from the main branch |
+| `node --test "tests/security/**/*.test.mjs"` | The abuse tests (also in CI) |
+| `node scripts/site-csp.mjs` | Rewrites `site/_headers` after the site's inline script or style changes |
+| site | No build: Cloudflare Pages serves `site/` and its `_headers` from the main branch |
