@@ -87,7 +87,7 @@ Checked 2026-12-04. Dates fit the [launch plan](launch-plan.md); prices come fro
 
 | ID | Area | Test | Passes when |
 | --- | --- | --- | --- |
-| T1 | NFC through the pebble | 20 taps with each supplier's sample: no case, a thin case, a thick case | ≥ 19 of 20 read within 2 s, on ≥ 4 different iPhones (before ordering 300) |
+| T1 | NFC through the pebble | 20 taps with each supplier's sample: no case, a thin case, a thick case | ≥ 19 of 20 read within 2 s, on ≥ 4 different iPhones (before ordering the pilot batch) |
 | T2 | Pairing | Pair the drop and the card, try a 3rd Lắng key, try a sticker and a bus card | The 3rd key is refused ("Tối đa 2 chìa"); a sticker or bus card shows "Đây không phải chìa Lắng" and never unlocks |
 | T3 | Block and unblock | Start, open a blocked app, tap to end | The shield appears within 2 s; a tap ends it; the list can't be edited during a block |
 | T4 | Schedule timing | Start and end with the phone locked, in Low Power Mode, after a reboot, overnight (22:00 → 06:00) | Within ±1 minute; a tap ends only today's run |

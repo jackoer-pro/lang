@@ -11,11 +11,11 @@ Lắng v1, iPhone only. Built from the [PRD](PRD.md) §4–5, the [grill](grill/
 | Setup 2 · Screen Time (`App-Setup-2`) | `/setup/screen-time` | Setup | Why Lắng needs Screen Time; "Cho phép" opens Apple's prompt, then the notification prompt (rule 6) |
 | Setup 3 · Pair (`App-Setup-3`) | `/setup/pair` | Setup | "Ghép giọt nước": scan the drop, then "Ghép thêm thẻ Lời Bác (dự phòng)" or "Để sau" (the parent's keys, in Cho con) |
 | Setup 4 · Block list (`App-Setup-4`) | `/setup/list` | Setup | Pick apps, categories and websites in Apple's picker; daily goal shown (2 giờ) |
-| Setup 5 · Passcode (`App-Setup-5-Con`) | `/setup/passcode` | Setup, Cho con only | Guide to set an Apple Screen Time passcode only the parent knows |
+| Setup 5 · Mã bố mẹ (`App-Setup-5-Con`) | `/setup/passcode` | Setup, Cho con only | The parent makes a 4-digit **Mã bố mẹ** for Lắng, then sets the same digits as the Apple Screen Time passcode (guide) |
 | **Lắng** tab (`App-Lang-idle`, `App-Lang-blocked`, `Nha-Lang-blocked`) | `/lang` | After setup | Idle: block list row, length, "Lắng lại", one status line. Blocked: elapsed or remaining time, how to open |
 | **Tiến bộ** tab (`App-TienBo`) | `/tien-bo` | After setup | Tuần / Tháng, today vs goal, 7-day chart, totals, best streak, Lòng bền x/21, "Chia sẻ" |
 | **Lịch** tab (`App-Lich`) | `/lich` | After setup | Up to 3 schedules with on/off switches, the next start, "Thêm lịch" |
-| **Cài đặt** tab (`App-CaiDat`, `Nha-CaiDat`) | `/cai-dat` | After setup | Lắng keys (drop, card), daily goal, Tôi / Con, emergency count, help guides, Zalo support |
+| **Cài đặt** tab (`App-CaiDat`, `Nha-CaiDat`) | `/cai-dat` | After setup | Lắng keys (drop, card), Mã bố mẹ (Nhà), daily goal, Tôi / Con, emergency count, help guides, Zalo support |
 | Schedule editor, sheet (`App-Lich-edit`) | `/lich/[id]` | From Lịch | Name, days, start, end; Lưu, Hủy, Xóa lịch |
 | Emergency countdown, sheet (`App-Emergency`) | `/khan-cap` | During a block, Tôi only, ≥ 1 left | 5-minute calm countdown, then everything opens |
 | Share image (`App-Share-image`) | none | From "Chia sẻ" | A 9:16 image made on the phone, handed to the iOS share sheet |
@@ -36,7 +36,7 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 
 ### First use, for my child (Cho con), on the child's iPhone
 1–4. As above; the drop and the card in step 3 are the **parent's** keys.
-5. Setup 5 → "Mở Cài đặt" (iOS Settings) → the parent sets a Screen Time passcode → back → "Tôi đã đặt mã".
+5. Setup 5 → the parent types a 4-digit **Mã bố mẹ** twice → "Mở Cài đặt" (iOS Settings) → sets the same digits as the Screen Time passcode → back → "Tôi đã đặt mã".
 6. Lắng tab in **Nhà** mode.
 
 ### Start a session (Tôi)
@@ -69,12 +69,19 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 - **Mục tiêu mỗi ngày:** pick hours; Tiến bộ and the status line use it.
 - **Khóa chặt hơn:** steps to set a Screen Time passcode (locks Lắng's access on iOS 26.4+).
 - **Gỡ chặn hoàn toàn:** steps for a block that stays after deleting the app.
+- **Mất chìa:** the steps in "Lost keys" below.
 - **Hỗ trợ qua Zalo:** opens the Zalo OA; "Sao chép" copies "iPhone 13 · iOS 18.2 · Lắng 1.0".
 
 ### Nhà (Cho con)
 - The child can start **timed** sessions only (rule 3).
-- Schedules run as above, but **only the parent's keys** end one early ("Bố mẹ chạm giọt nước để mở"). No emergency unlocks.
-- Changing the block list, schedules, goal, keys or Tôi / Con first asks for one of the parent's keys ("Cần chìa của bố mẹ").
+- Schedules run as above, but **only the parent's keys or the Mã bố mẹ** end one early ("Bố mẹ chạm giọt nước để mở", or "Nhập mã bố mẹ"). No emergency unlocks.
+- Changing the block list, schedules, goal, keys or Tôi / Con first asks for a parent's key or the Mã bố mẹ ("Cần chìa hoặc mã bố mẹ"). The code is changed in Cài đặt the same way.
+
+### Lost keys (no remote unlock: there is no server)
+- **One key lost:** the other key (drop or card) still works. Remove the lost one in Cài đặt when nothing is blocked.
+- **Tôi, both lost:** "Mở khẩn cấp" (5 minutes) frees the phone. With none left, switching Lắng off in iOS Settings frees it and ends the Lòng bền streak. Then buy a new box and pair its keys.
+- **Cho con, both lost:** the parent types the Mã bố mẹ. Code forgotten too: the Apple Screen Time passcode lets the parent switch Lắng off, then set Lắng up again.
+- **Support (Zalo):** sends these steps as a ready message and helps pair the new keys. It can't unlock a phone from far away.
 
 ## Decision points
 | Where | Branches on | Then |
@@ -86,7 +93,8 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 | Block list, schedules, keys | A block is on | Read-only, with "Chỉ sửa được khi không đang lắng" (rules 2, 4) |
 | "Thêm lịch" | 3 schedules exist | Hidden; "Tối đa 3 lịch" stays |
 | "Mở khẩn cấp" | Tôi with ≥ 1 left / 0 left / Nhà | Shown / disabled with the refill date / not shown |
-| Any change in Nhà | A parent's key scanned or not | Scan first; an unknown tag changes nothing |
+| Any change in Nhà | A parent's key, the Mã bố mẹ, or neither | Key or code first; an unknown tag or a wrong code changes nothing |
+| Mã bố mẹ | Right / wrong | Wrong 5 times: wait 1 minute, then 5, 15 and 60 ("Thử lại sau 5 phút"). A parent's key still works meanwhile |
 | Screen Time access | Switched off in iOS Settings | Next open: a banner to allow it again. If a block was on, it counts as one emergency unlock and the Lòng bền streak ends |
 | Khóa chặt hơn | iOS ≥ 26.4 or older | Older: the guide's first step is "update iOS" |
 | Device | Has NFC (iPhone) / none (iPad) | No NFC: Setup 3 says Lắng needs an iPhone, and stops |
@@ -117,7 +125,7 @@ The user said yes to all six, and to keep the logic close to Brick and Bloom, le
 flowchart LR
   S1[Setup 1] --> S2[Setup 2 · Screen Time] --> S3[Setup 3 · Pair] --> S4[Setup 4 · List]
   S4 -->|Cho tôi| L[Lắng tab]
-  S4 -->|Cho con| S5[Setup 5 · Passcode] --> L
+  S4 -->|Cho con| S5[Setup 5 · Mã bố mẹ] --> L
   L <--> T[Tiến bộ] & C[Lịch] & D[Cài đặt]
   L -->|Lắng lại + key| B[Blocked]
   B -->|key| L
