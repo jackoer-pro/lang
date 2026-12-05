@@ -3,7 +3,7 @@
 Status: **decided 2026-12-04** (grill round 3); card chip added 2026-12-05 (Q55); **pilot of ~50 boxes, 2026-12-05 (Q57)**. Mid-range figures from [vn-launch-costs.md](vn-launch-costs.md). When real quotes arrive, update `cost_model.py` and re-run it.
 
 ## The pilot: about 50 boxes (grill Q57)
-The user's plan: make **about 50 boxes**, sell them, ask buyers to post and give feedback, improve, then decide batch 2. The 20M stays the ceiling; the pilot spends about **11.9M** and keeps **about 8M for batch 2**. The boxes are ordered only on "go".
+The user's plan: make **about 50 boxes**, sell them, ask buyers to post and give feedback, improve, then decide batch 2. The 20M stays the ceiling; the pilot spends about **12.6M** and keeps **about 7.4M for batch 2** (2026-12-05: the calligraphy and posting the gift boxes were missing; added). The boxes are ordered only on "go".
 
 | Phase | When | What | VND |
 | --- | --- | --- | --- |
@@ -15,10 +15,14 @@ The user's plan: make **about 50 boxes**, sell them, ask buyers to post and give
 | | | Card test prints | 300,000 |
 | | | **50 boxes** at ~66,000 each (5 go to creators and teachers) | 3,300,000 |
 | | | Allowance: 50 more drops if the supplier's minimum is 100 (kept for batch 2 and replacements) | 1,750,000 |
+| | | Calligraphy by an ông đồ, with a signed note to use it as our logo (launch-plan; it had no line here until 2026-12-05) | 500,000 |
 | C. Launch | Jan–Feb 2027 | Boosting the best videos | 1,000,000 |
+| | | Posting the 5 gift boxes to creators and teachers | 125,000 |
 | | | Thank-you gifts for buyers who post a video or review (guaranteed, never a draw) | 500,000 |
-| | | **Total** | **11,939,000** |
-| | | Kept for batch 2 | ~8,061,000 |
+| | | **Total** | **12,564,000** |
+| | | Kept for batch 2 | ~7,436,000 |
+
+On top of this, each website order costs ~26,500 (shipping ~25,000 and the warranty ~1,500). It is paid from the buyer's money, so it is counted in "what the pilot brings back".
 
 ### One box at 50 units (estimates, quotes needed)
 Small orders cost more per box. Every line is a guess until the quotes arrive in December.
@@ -33,8 +37,8 @@ Small orders cost more per box. Every line is a guess until the quotes arrive in
 | **Total** | **66,000** | About 40,500 at 300 units |
 
 ### What the pilot brings back
-- If 45 boxes sell (5 are gifts) at 179k–199k, after ~25k shipping and the warranty: **~7.3M back**.
-- **Net after the pilot: about −4.6M**, with 50 spare drops in stock (if the minimum was 100), a year of Apple paid and the trademark filed. The pilot buys feedback, videos and proof, not profit.
+- If 45 boxes sell (5 are gifts), 20 at 199k and 25 at 249k, after ~25k shipping and the warranty: **~9.0M back**.
+- **Net after the pilot: about −3.6M** at the decided 249k / 199k (−5.2M at the old 199k / 179k), with 50 spare drops in stock (if the minimum was 100), a year of Apple paid and the trademark filed. The pilot buys feedback, videos and proof, not profit.
 - **Worst case:** only the pilot ever sells and the app is kept working for 3 years: about **−12.2M** (two more years of Apple, domain and builds).
 
 ### If batch 2 is 300 boxes: one box
@@ -77,12 +81,54 @@ At **199,000**:
 At 149k a slow year leaves almost nothing.
 
 ## Decided prices
+Decided 2026-12-05 (grill Q63): **249,000, early 199,000**. Before that: 199,000, early 179,000, class 169,000.
+
 | Item | Price | Early price (depositors) |
 | --- | --- | --- |
-| **Hộp Lắng**: one drop, the Lời Bác card (with a chip, the spare key), box | **199,000** | 179,000 |
-| Class order (10+ boxes, for teachers) | 169,000 each, arranged on Zalo | – |
+| **Hộp Lắng**: one drop, the Lời Bác card (with a chip, the spare key), box | **249,000** | 199,000 |
+| Class order (10+ boxes, for teachers) | 199,000 each, arranged on Zalo | – |
 | Deposit | 50,000, refundable, counted towards the price | – |
 
 - **No subscription.** The app is free and works with the Lắng keys in the box.
 - **One box for everyone.** Tôi and Nhà differ only in the app's mode; Bộ Nhà was removed at the Phase 3 gate (Q55).
 - **No spare drop for sale.** Each box has two keys (drop and card). Losing both means buying a new box (Q58).
+
+## Price options and what to sell (decided 2026-12-05: 249k, early 199k)
+The user asked whether 199k is right for the drop and the card together, or 249k, 279k, and whether to sell the drop alone or the card too. From `cost_model.py`; every unit cost is still an estimate until the December quotes.
+
+### Where one box's money goes (pilot, website order)
+| | 199k | **249k** | 279k |
+| --- | --- | --- | --- |
+| Drop (stock NFC tag, raised UV print) | 35,000 | 35,000 | 35,000 |
+| Freight from China, agent, import VAT | 6,000 | 6,000 | 6,000 |
+| Lời Bác card with chip | 20,000 | 20,000 | 20,000 |
+| Kraft box, label sticker, mailer | 5,000 | 5,000 | 5,000 |
+| Shipping to the buyer (we pay) | 25,000 | 25,000 | 25,000 |
+| Warranty (3% replaced) | 1,500 | 1,500 | 1,500 |
+| **Left for marketing, the app's yearly costs and you** | **106,500** | **156,500** | **186,500** |
+
+### The three prices
+Depositors get the early price; 20 depositors and 25 later buyers are assumed.
+
+| List (early) | Pilot revenue, 45 sold | Pilot net, 45 sold | Pilot net, 30 sold | Batch-2 margin per box | Batch-2 boxes to repay the pilot | Buyers you can lose vs 199k and still earn the same |
+| --- | --- | --- | --- | --- | --- | --- |
+| 199k (179k) | 8.55M | −5.20M | −7.79M | 116,500 | 45 | – |
+| **249k (199k)** | 10.21M | −3.55M | −6.89M | 159,900 | 22 | **27%** |
+| 279k (229k) | 11.55M | −2.20M | −5.99M | 185,900 | 12 | 37% |
+
+- **The rule:** a higher price wins unless it loses more buyers than the last column.
+- **The anchors:** Brick costs $59 (~1.5M VND); timed phone-lock boxes on Shopee cost ~100k–1M; VN parental-control apps are ~20k a month.
+- **Paid ads don't pay at these prices.** A Meta ad costs 115k–690k per purchase in VN, so at 199k almost every ad sale loses money. Sales must come from videos, creators paid on commission, teachers and word of mouth. At 249k there is room to pay creators 15–20%.
+- **Prices are easy to lower and hard to raise.** Nobody has paid yet, so this is the cheapest moment to choose.
+
+### Box, drop alone, or card alone
+| What | Cost at 50 / 300 | Example price | Margin on the website at 50 / 300 | Shipping as a share of the price |
+| --- | --- | --- | --- | --- |
+| **Box: drop + card** | 66,000 / 40,500 | 249,000 | 156,500 / 182,000 | 10% |
+| Drop only | 46,000 / 30,500 | 179,000 | 106,500 / 122,000 | 14% |
+| Card only | 24,000 / 14,000 | 149,000 | 98,500 / 108,500 | 17% |
+
+- **Shipping costs the same for a card as for a box** (GHN charges by the parcel up to 500 g), so cheap items lose a bigger share to it.
+- **The drop is the product people see:** the photos, the gift, the thing on the desk. It is also harder to copy than a card that looks like any NFC card.
+- **The card's convenience works both ways.** In a wallet it starts a block anywhere, but it also ends one anywhere, which weakens the whole idea. As the spare key kept in a drawer, it protects the buyer.
+- **A card-only product is tempting on margin** (cheap, light, a lower price for students), but in a 50-box pilot a second product halves each test.
