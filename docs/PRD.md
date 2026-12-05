@@ -39,7 +39,7 @@ Today they use:
 ## 4. Features
 | Feature | Priority | Done when |
 | --- | --- | --- |
-| Pair a drop | Must | Holding a drop to the phone pairs it; up to 2 per phone (main + spare); any NFC tag works |
+| Pair a Lắng key | Must | Holding a Lắng drop or the Lời Bác card to the phone pairs it; up to 2 per phone (drop + card). Only keys whose chip ID is on Lắng's list pair; any other tag shows "Đây không phải chìa Lắng" ([ADR 0002](adr/0002-only-lang-keys-pair.md)) |
 | One block list | Must | Apps, categories and websites picked in Apple's picker; used by sessions and schedules; editable only when nothing is blocked |
 | Start and stop by tap | Must | "Lắng lại", choose a length (until tapped / 30m / 1h / 2h), hold the drop; a tap on a paired drop ends it |
 | Schedules | Must | Up to 3, each with days, start and end (overnight allowed); a schedule ends at its end time; a tap ends only today's run |
@@ -62,8 +62,8 @@ Today they use:
 | Mac and Windows app | Later | Laptops have no NFC and the drop has no QR, so the unlock method is still to be decided |
 
 ## 5. Smallest version
-- **The box:** the drop and the Lời Bác card. It is the same box for everyone. Bộ Nhà adds a spare drop.
-  - **The card** (54 × 85.6 mm): the front is an ink picture of a water jar (lu nước) with a coconut-shell ladle under old eaves, with a small brush "LẮNG" (the temporary wordmark). The back has the 4-line poem, "Chủ tịch Hồ Chí Minh · 1951" and one seal. No App Store line, no 21-day pledge: the 21-day goal lives in the app. The picture is AI-made for now and labelled "Ảnh minh họa" in photos; a commissioned picture can replace it in January.
+- **The box:** the drop and the Lời Bác card, **both Lắng keys**: the drop stays on the desk, the card (with an NFC chip) is the spare, kept away from the desk (a drawer, or with someone at home). Carrying it everywhere would make unlocking too easy, so the app says so. It is the same box for everyone; in "Cho con" the parent keeps both. A spare drop replaces a lost key.
+  - **The card** (54 × 85.6 mm, PVC with an NTAG213 inlay): the front is an ink picture of a water jar (lu nước) with a coconut-shell ladle under old eaves, with a small brush "LẮNG" (the temporary wordmark). The back has the 4-line poem, "Chủ tịch Hồ Chí Minh · 1951" and one seal. No App Store line, no 21-day pledge: the 21-day goal lives in the app. The picture is AI-made for now and labelled "Ảnh minh họa" in photos; a commissioned picture can replace it in January.
   - **The drop:** **one solid block**, a stock rounded-square NFC tag, ~45 × 45 mm, 5–10 mm thick, NTAG213, in stone colour, with no seam and nothing to assemble. The face follows the owner's reference board: the drop, its ripple, and one wide, soft **S-wave** that wraps the right end of the brush "LẮNG", sweeps under it and runs off the edge. The S stands for Vietnam's S-shaped land (*dải đất hình chữ S*). All in raised UV print; the wave is a soft height gradient (2.5D texture UV print from a greyscale height map), so real samples will be shallower than the photos. The photos are retouched from that AI board, so the main and front views look thicker than the real tag; the side view is slimmed to ~10 mm. No QR, no light, no port, no mould.
 - **iPhone only** (iOS 16+; the spike may raise the minimum), with every Must feature.
 - **Screens:** 11 of our own, plus the share image.
@@ -95,6 +95,8 @@ Today they use:
 - Subscriptions or in-app purchases.
 - More than one block list, allow-only lists, or modes.
 - QR codes on the drop or the card.
+- Pairing NFC tags that aren't Lắng keys (stickers, bus or hotel cards).
+- A linked parent or teacher account that sets up or blocks another phone remotely (reviewed at the Phase 3 gate: needs a server and sends children's data off the phone; the parent's keys do this job).
 - Communities, groups, leaderboards, chat or feeds, including the invite-only Nhóm bạn (cut in round 6). Sharing is the 9:16 image only.
 - Ads, selling or sharing user data.
 - Lucky draws or prize draws (registration needed). Only guaranteed rewards.
@@ -115,7 +117,7 @@ Today they use:
   - **Nhóm bạn and Decree 147/2024:** cut from v1 (round 6). A feature where users share information with each other is very likely a social network, which needs a legal entity, a notification, phone verification and a server in Vietnam; a hộ kinh doanh can't meet that ([L13](launch-steps.md)).
 - **Children:** children's data stays on the device.
 - **Privacy:** VN personal data law in force since 2026-01-01. The app sends nothing off the phone. The pre-order form collects name, phone and address with a separate consent tick ([L5](launch-steps.md)).
-- **Copying:** anyone can pair a sticker. Our edge is brand, design, Vietnamese UX and distribution.
+- **Copying:** only Lắng keys pair, so a sticker doesn't work. Someone with a special clone chip can still copy one key's ID (Brick has the same limit); the registered word mark is our tool against copies sold on Shopee. Our edge is brand, design, Vietnamese UX and distribution.
 - **Tết (6 Feb 2027):** factories and print shops close. Order the drops on "go", print by ~01-28, promise delivery late February. See [launch-plan.md](launch-plan.md).
 - **Hardware:** the user sources the pebble and the card in January from samples; NFC must read through the pebble's thickness (test T1).
 - **Test devices:** the user's iPhone 13 on iOS 18. Test on more iPhones before the batch.
@@ -123,10 +125,9 @@ Today they use:
 ## 9. Price and budget
 - **Prices:**
   - Hộp Lắng: **199,000** (early 179,000).
-  - Bộ Nhà, box + spare drop: **249,000** (early 229,000).
-  - Spare drop: 79,000.
+  - Spare drop (replaces a lost key): 79,000.
   - Class order: 169,000 each for 10 or more.
   - Deposit: 50,000, refundable.
-- **Budget:** **20M VND** total: ~5M online in December, ~11.6M for 300 boxes in January (only on "go"), 3M launch marketing.
+- **Budget:** **20M VND** total: ~5M online in December, ~12.8M for 300 boxes in January (only on "go"; the card's chip adds ~1.2M), 1.8M launch marketing ([cost model](research/cost-model.md)).
 - **Running cost:** ~3.8M a year (Apple, domain, builds). We keep the app working at least 3 years after the last box sold; 199k covers that even if only the first 300 sell.
 - **Detail:** [research/cost-model.md](research/cost-model.md); tasks and dates in [launch-plan.md](launch-plan.md).

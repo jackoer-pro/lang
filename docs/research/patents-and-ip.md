@@ -28,7 +28,7 @@ Enforcement: Brick reportedly sent Norma a patent threat in Aug 2025 ([X post](h
 - Even if filed, a VN patent takes years to grant and must survive the same prior art.
 
 ## Our design rules (cheap insurance for a later US entry)
-- The tag holds only a random ID. No settings, no "security tag" authentication scheme on the tag.
+- The key holds only its factory chip ID. No settings and nothing written on it. *(Phase 3 gate, Q54: the app now pairs only chip IDs on Lắng's list. Nothing is stored on the key, but checking the ID against a list is closer to the "authenticates … with a security tag" wording in US 12,317,086. Ask the US attorney about it before any US sale; the US patent doesn't apply in Vietnam.)*
 - All block rules live in the app.
 - No second paired device, and no device that carries temporary unlock settings.
 - Before any US/AU sale: freedom-to-operate opinion from a US patent attorney (rough $2k–10k).

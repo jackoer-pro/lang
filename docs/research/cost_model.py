@@ -2,10 +2,11 @@
 k=1000; M=1_000_000
 # --- 20M plan ---
 phaseA = {'Apple Developer':2_299_000,'Trademark VNeID':1_190_000,'.vn domain':500_000,'Samples, 2 suppliers + shipping':1_000_000}
-unit300 = dict(drop=22*k, inbound=3.5*k, card=6*k, box_stock_plus_sticker=3*k, mailer=2*k)
-h300 = sum(unit300.values()); h500 = 31.5*k
+# card = PVC 6k + NTAG213 inlay ~4k (the spare key, Q55): an estimate until print-shop quotes arrive
+unit300 = dict(drop=22*k, inbound=3.5*k, card=10*k, box_stock_plus_sticker=3*k, mailer=2*k)
+h300 = sum(unit300.values()); h500 = 35.5*k
 phaseB = {'Hộ kinh doanh':100_000,'Card proofs':500_000,'300 boxes':300*h300}
-phaseC = {'Marketing (boosts + 1 creator)':3_000_000}
+phaseC = {'Marketing (boosts + 1 creator)':1_800_000}   # was 3.0M; 1.2M moved to the card chips (Q55)
 for n,p in (('A',phaseA),('B',phaseB),('C',phaseC)): print(n, sum(p.values())/M)
 tot = sum(phaseA.values())+sum(phaseB.values())+sum(phaseC.values()); print('total', tot/M, 'reserve', (20*M-tot)/M, 'h300', h300)
 # --- per-box contribution ---
@@ -18,7 +19,7 @@ oneoff = 1_190_000+1_000_000+500_000+100_000
 mkt = 3*M
 print('running/yr', running/M, 'oneoff', oneoff/M)
 print('3-yr software reserve per box if only 300 sold:', round(3*running/300/k,1),'k')
-for P in (149,179,199,249):
+for P in (149,179,199):
   P*=k; row=[]
   for vol in (300,600,1200):
     prof=0
