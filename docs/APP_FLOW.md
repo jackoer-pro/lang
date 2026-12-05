@@ -13,7 +13,7 @@ Lắng v1, iPhone only. Built from the [PRD](PRD.md) §4–5, the [grill](grill/
 | Setup 4 · Block list (`App-Setup-4`) | `/setup/list` | Setup | Pick apps, categories and websites in Apple's picker; daily goal shown (2 giờ) |
 | Setup 5 · Mã bố mẹ (`App-Setup-5-Con`) | `/setup/passcode` | Setup, Cho con only | The parent makes a 4-digit **Mã bố mẹ** for Lắng, then sets the same digits as the Apple Screen Time passcode (guide) |
 | **Lắng** tab (`App-Lang-idle`, `App-Lang-blocked`, `Nha-Lang-blocked`) | `/lang` | After setup | Idle: block list row, length, "Lắng lại", one status line. Blocked: elapsed or remaining time, how to open |
-| **Tiến bộ** tab (`App-TienBo`) | `/tien-bo` | After setup | Tuần / Tháng, today vs goal, 7-day chart, totals, best streak, Lòng bền x/21, "Chia sẻ" |
+| **Tiến bộ** tab (`App-TienBo`) | `/tien-bo` | After setup | Tuần / Tháng, today vs goal, 7-day chart, totals, best streak, Lòng bền x/21 (after 21 the number keeps counting and the circles stay full), "Chia sẻ" |
 | **Lịch** tab (`App-Lich`) | `/lich` | After setup | Up to 3 schedules with on/off switches, the next start, "Thêm lịch" |
 | **Cài đặt** tab (`App-CaiDat`, `Nha-CaiDat`) | `/cai-dat` | After setup | Lắng keys (drop, card), Mã bố mẹ (Nhà), daily goal, Tôi / Con, emergency count, help guides, Zalo support |
 | Schedule editor, sheet (`App-Lich-edit`) | `/lich/[id]` | From Lịch | Name, days, start, end; Lưu, Hủy, Xóa lịch |
@@ -66,7 +66,7 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 
 ### Settings and help
 - **Chìa Lắng:** lists "Giọt nước" and "Thẻ Lời Bác". "Ghép thẻ Lời Bác" (or a replacement drop) → NFC sheet → paired. Most 2 keys; removing one follows rule 4.
-- **Mục tiêu mỗi ngày:** pick hours; Tiến bộ and the status line use it.
+- **Mục tiêu mỗi ngày:** 1 to 8 giờ, whole hours (default 2). Tiến bộ and the status line use it; changing it never rewrites past days.
 - **Khóa chặt hơn:** steps to set a Screen Time passcode (locks Lắng's access on iOS 26.4+).
 - **Gỡ chặn hoàn toàn:** steps for a block that stays after deleting the app.
 - **Mất chìa:** the steps in "Lost keys" below.
@@ -88,13 +88,13 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 | --- | --- | --- |
 | Setup 1 | Cho tôi / Cho con | Sets Tôi or Nhà mode; Cho con adds Setup 5 |
 | Setup 2 | Screen Time allowed / denied | Denied: stay, explain, "Thử lại". Lắng can't work without it |
-| Any scan | A paired key / a Lắng key not paired here / not a Lắng key / cancelled | Not paired: "Chìa này chưa được ghép với máy". Not on Lắng's list: "Đây không phải chìa Lắng. Nếu bạn vừa mua giọt hoặc thẻ Lắng mới, hãy cập nhật ứng dụng." Nothing changes in either case. Cancelled: back, nothing changes |
+| Any scan | A paired key / a Lắng key not paired here / not a Lắng key / cancelled | Not paired: "Chìa này chưa được ghép với máy". Not on Lắng's list: "Đây không phải chìa Lắng. Nếu bạn vừa mua giọt hoặc thẻ Lắng mới, hãy cập nhật ứng dụng." Nothing changes in either case. Pairing a key that is already paired: "Chìa này đã được ghép rồi". Cancelled: back, nothing changes |
 | Lắng tab | Idle / blocked by a session / blocked by a schedule | Different status text and buttons (boards `idle`, `blocked`, `Nha-blocked`) |
 | Block list, schedules, keys | A block is on | Read-only, with "Chỉ sửa được khi không đang lắng" (rules 2, 4) |
 | "Thêm lịch" | 3 schedules exist | Hidden; "Tối đa 3 lịch" stays |
 | "Mở khẩn cấp" | Tôi with ≥ 1 left / 0 left / Nhà | Shown / disabled with the refill date / not shown |
 | Any change in Nhà | A parent's key, the Mã bố mẹ, or neither | Key or code first; an unknown tag or a wrong code changes nothing |
-| Mã bố mẹ | Right / wrong | Wrong 5 times: wait 1 minute, then 5, 15 and 60 ("Thử lại sau 5 phút"). A parent's key still works meanwhile |
+| Mã bố mẹ | Right / wrong | Wrong: "Sai mã" and the boxes clear. Wrong 5 times: wait 1 minute, then 5, 15 and 60 ("Thử lại sau 5 phút"). A parent's key still works meanwhile |
 | Screen Time access | Switched off in iOS Settings | Next open: a banner to allow it again. If a block was on, it counts as one emergency unlock and the Lòng bền streak ends |
 | Khóa chặt hơn | iOS ≥ 26.4 or older | Older: the guide's first step is "update iOS" |
 | Device | Has NFC (iPhone) / none (iPad) | No NFC: Setup 3 says Lắng needs an iPhone, and stops |
@@ -106,7 +106,7 @@ Everything runs on the phone, so there is no loading or offline state except whe
 | --- | --- | --- | --- | --- |
 | Lắng tab | Block list empty: "Lắng lại" disabled, "Chọn ứng dụng trước" | – | No Screen Time access: banner + "Cho phép lại" | Works |
 | Tiến bộ | First day: zeros and "Lắng lần đầu để thấy tiến bộ" | – | – | Works |
-| Lịch | "Chưa có lịch" + "Thêm lịch" | – | Start = end: "Giờ kết thúc phải khác giờ bắt đầu". No day picked, or overlaps another schedule (rule 5): Lưu disabled | Works |
+| Lịch | "Chưa có lịch" + "Thêm lịch" | – | Start = end: "Giờ kết thúc phải khác giờ bắt đầu". Shorter than 15 minutes (Apple's minimum): "Lịch cần dài ít nhất 15 phút". No day picked, or overlaps another schedule (rule 5): Lưu disabled | Works |
 | Cài đặt | One key: "Ghép thẻ Lời Bác" shown | – | A third key: "Tối đa 2 chìa" | "Hỗ trợ qua Zalo" needs Zalo and internet; the device line can still be copied |
 | NFC sheet | – | iOS's sheet, about 60 s | Unknown tag, read failed: retry in the sheet | Works |
 | Block screen | – | – | Notifications off: "Mở Lắng" can't open the app; the Lắng tab shows "Bật thông báo để mở từ màn hình chặn" | Works |
