@@ -25,6 +25,8 @@ Lắng v1, iPhone only. Built from the [PRD](PRD.md) §4–5, the [grill](grill/
 
 The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps inside Cài đặt, not separate screens.
 
+**Development only:** `/dev/gallery` shows every component and state from FRONTEND_GUIDELINES, for screenshots in the web preview. It is left out of iPhone builds (approved with the plan, 2026-12-05).
+
 ## Main paths
 
 ### First use, for me (Cho tôi)
@@ -80,7 +82,7 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 ### Lost keys (no remote unlock: there is no server)
 - **One key lost:** the other key (drop or card) still works. Remove the lost one in Cài đặt when nothing is blocked.
 - **Tôi, both lost:** "Mở khẩn cấp" (5 minutes) frees the phone. With none left, switching Lắng off in iOS Settings frees it and ends the Lòng bền streak. Then buy a new box and pair its keys.
-- **Cho con, both lost:** the parent types the Mã bố mẹ. Code forgotten too: the Apple Screen Time passcode lets the parent switch Lắng off, then set Lắng up again.
+- **Cho con, both lost:** the parent types the Mã bố mẹ. Code forgotten, or switched off after 5 wrong tries: the Apple Screen Time passcode lets the parent switch Lắng off, then set Lắng up again.
 - **Support (Zalo):** sends these steps as a ready message and helps pair the new keys. It can't unlock a phone from far away.
 
 ## Decision points
@@ -94,7 +96,7 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 | "Thêm lịch" | 3 schedules exist | Hidden; "Tối đa 3 lịch" stays |
 | "Mở khẩn cấp" | Tôi with ≥ 1 left / 0 left / Nhà | Shown / disabled with the refill date / not shown |
 | Any change in Nhà | A parent's key, the Mã bố mẹ, or neither | Key or code first; an unknown tag or a wrong code changes nothing |
-| Mã bố mẹ | Right / wrong | Wrong: "Sai mã" and the boxes clear. Wrong 5 times: wait 1 minute, then 5, 15 and 60 ("Thử lại sau 5 phút"). A parent's key still works meanwhile |
+| Mã bố mẹ | Right / wrong / switched off | Wrong: "Sai mã. Còn 4 lần thử" (3, 2, 1) and the boxes clear. **5 wrong in a row switch the code off:** "Sai 5 lần nên mã đã khóa. Bố mẹ chạm giọt nước hoặc thẻ để mở lại." A parent's key still works and switches the code back on; a right code resets the count. No waits, so changing the clock changes nothing |
 | Screen Time access | Switched off in iOS Settings | Next open: a banner to allow it again. If a block was on, it counts as one emergency unlock and the Lòng bền streak ends |
 | Khóa chặt hơn | iOS ≥ 26.4 or older | Older: the guide's first step is "update iOS" |
 | Device | Has NFC (iPhone) / none (iPad) | No NFC: Setup 3 says Lắng needs an iPhone, and stops |

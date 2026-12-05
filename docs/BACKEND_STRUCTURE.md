@@ -48,7 +48,7 @@ SQLite, migrated with `PRAGMA user_version`. Times are Unix milliseconds. A "day
 
 **The Keychain** holds two items, readable only while the phone is unlocked and never copied to another device:
 - `parentCode`: `v1:<16-byte salt hex>:<SHA-256(salt + code) hex>`.
-- `parentCodeTries`: `{ wrong, lockedUntil, lastSeen }`. Waits after 5 wrong tries: 1, 5, 15, then 60 minutes for each further wrong try. A right code or a parent's key resets it.
+- `parentCodeTries`: `{ wrong }`, 0–5. At 5 the code is switched off: only a parent's key works, and it resets the count; a right code before then resets it too. Nothing depends on the clock (grill Q62).
 
 **Keychain items survive deleting the app on iOS**, so a first open with no `lang.db` deletes them before Setup 1.
 
@@ -99,7 +99,7 @@ Enforced in `store.ts` before anything is saved. The screens show the message.
 | Overlap | Not overlapping another enabled schedule on any day, overnight included (rule 5) | "Trùng giờ với lịch …", Lưu disabled |
 | Number of schedules | At most 3 | "Thêm lịch" hidden |
 | Session length | `null`, 30, 60 or 120 minutes; not `null` in Nhà | – |
-| Mã bố mẹ | Exactly 4 digits, typed the same twice | The boxes clear |
+| Mã bố mẹ | Exactly 4 digits, typed the same twice; at most 5 wrong tries in a row | The boxes clear; after 5, the code is off until a parent's key |
 | Key | Its hash is on the list; at most 2 keys | "Đây không phải chìa Lắng…" / "Tối đa 2 chìa" |
 | Goal | 1–8 hours, whole hours | – |
 
@@ -118,6 +118,6 @@ Enforced in `store.ts` before anything is saved. The screens show the message.
 ## Security
 `docs/security/threat-model.md` comes from the security-baseline step, offered at this gate. Known now:
 - **A clone chip** with a writable ID can copy one key ([ADR 0002](adr/0002-only-lang-keys-pair.md)).
-- **The 4-digit code has 10,000 values.** The hash only keeps the digits out of plain sight; the waits are what slow guessing. A child who moves the phone's clock forward can shorten the waits. A clock moved backwards keeps the wait (`lastSeen`).
+- **The 4-digit code has 10,000 values.** The hash only keeps the digits out of plain sight; the cap of 5 wrong tries is what stops guessing (at most a 5 in 10,000 chance). It doesn't use the clock, so changing the time doesn't help.
 - **Escape by design:** deleting Lắng, or switching off its Screen Time access, ends a block. Strict mode blocks deleting during a block, and on iOS 26.4+ a Screen Time passcode locks the switch.
-- **Nothing leaves the phone**, so there is no server to breach. The abuse tests in `tests/security/` cover the key list, the code waits and the Nhà permissions.
+- **Nothing leaves the phone**, so there is no server to breach. The abuse tests in `tests/security/` cover the key list, the code cap and the Nhà permissions.

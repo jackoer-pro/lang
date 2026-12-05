@@ -1,0 +1,164 @@
+# Implementation plan
+
+**Approved by the user 2026-12-05.** Thin steps that each work end to end, in build order, from 2026-12-06 to the pilot boxes shipping in late February 2027. Dates follow the [launch plan](launch-plan.md) and [launch steps](launch-steps.md) (B1–B10, tests T1–T11).
+
+- **Who:** "Me" is Claude in a cloud session: code, tests, web previews, docs. "You" is the owner: the Apple account, the iPhone, installing builds, hardware.
+- **Every step:** read only the sections it names (CLAUDE.md), build test-first, then verify each expected result with evidence (`expect`). Tick the step and add a line to `flow-log.md`.
+- **Standing results for every step:** CI's `security` and `app` jobs pass; `npm run typecheck`, `npm run lint` and `npm test` pass; no new dependency outside TECH_STACK; web previews of changed screens at 375, 390 and 430 wide.
+
+## Step 1: Walking skeleton
+- **When / who:** 12-06 → 12-07 · Me
+- **Depends on:** nothing
+- **Uses:** TECH_STACK (Choices, Rules, Scripts), APP_FLOW (Screens: routes), FRONTEND_GUIDELINES (Tokens)
+- **Builds:**
+  - The Expo SDK 58 app at the exact versions, without the template packages we drop.
+  - `expo-router` routes for every screen as placeholders, the 4 tabs, `src/ui/tokens.ts` and the fonts.
+  - `src/native/blocking.ts` and `src/native/keys.ts` with web stubs.
+  - An `app` CI job, and Dependabot for npm.
+- **Expected results:**
+
+| # | Given / when | Then I see | Check by | Status |
+| --- | --- | --- | --- | --- |
+| 1 | `npm ci` on a clean checkout | Installs; `npx expo install --check` reports nothing to fix | Command output | ☐ |
+| 2 | `npm run web`, open `/lang` at 390 × 844 | The Lắng tab placeholder with the 4-tab bar in Lora and Be Vietnam Pro | Playwright screenshot | ☐ |
+| 3 | A push | CI `app` (typecheck, lint, jest) and `security` pass; `repo-hygiene` runs its npm test instead of skipping it | CI run, test output | ☐ |
+| 4 | `package.json` | Every version exact and listed in TECH_STACK | `repo-hygiene.test.mjs` | ☐ |
+
+- **Status:** ☐
+
+## Step 2: iPhone spike (the go / stop for the app)
+- **When / who:** 12-07 → 12-14 · You: Apple account, the portal and installing. Me: config, the patch, guides
+- **Depends on:** Step 1. Apple Developer enrolment (B1) and the 4 bundle IDs plus the App Group (B2)
+- **Uses:** ADR 0001, TECH_STACK (The spike settles), research/ios-build-facts.md, launch-steps B3 and T3–T5
+- **Builds:**
+  - A step-by-step signing guide (a wizard script) that keeps every certificate on your laptop.
+  - The EAS `development` profile with local credentials.
+  - `react-native-device-activity` with the strict-mode patch, and `react-native-nfc-manager`.
+  - One test screen: read a key, start a block, end it, set one schedule.
+- **Expected results:**
+
+| # | Given / when | Then I see | Check by | Status |
+| --- | --- | --- | --- | --- |
+| 1 | You run `npm run build:dev` and install it on the iPhone 13 | The app opens; the Screen Time prompt appears and is allowed | Your screen recording | ☐ |
+| 2 | Hold a test coin, then the sample card | The chip ID is shown within 2 s, 19 of 20 times each | Recording + tally | ☐ |
+| 3 | Start a 30-minute block from the test screen, close Lắng, open a blocked app | The custom shield; "Mở Lắng" posts a notification that opens the scan | Recording (T3, T7) | ☐ |
+| 4 | During the block, try to delete Lắng | Refused (strict mode); allowed again after the block ends | Recording (T5) | ☐ |
+| 5 | A schedule 2 minutes ahead, then one overnight (22:00 → 06:00), with the phone locked | Each starts and ends within ±1 minute | Recording with the clock (T4) | ☐ |
+| 6 | 3 schedules on chosen days plus a timed session | All are accepted, under Apple's 20-activity limit | Log output | ☐ |
+
+- **If it fails:** try `expo-app-blocker` the same week. If both fail, the plan B in ADR 0001 (our own Swift module) or a **stop** (PRD §3).
+- **When it passes:** ADR 0001 gets a line saying which library won; TECH_STACK drops the other.
+- **Status:** ☐
+
+## Step S1: Pre-order site (in parallel with Step 2)
+- **When / who:** 12-08 → 12-14 · Me; you check, file the e-commerce notification and set up the Form and the bank
+- **Depends on:** **the price decision** (cost model, price options); the hộ kinh doanh certificate (L2) for the tax code
+- **Uses:** launch-steps L4–L5 (legal pages, 12 items, consent), launch-plan December rows, security README (CSP)
+- **Expected results:**
+
+| # | Given / when | Then I see | Check by | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Before the notification is confirmed | "Báo tôi khi mở đặt trước" only, no deposit | Playwright screenshot | ☐ |
+| 2 | After it is confirmed | Prices, the Google Form with an unticked consent box, VietQR with the account holder's name to check | Screenshot at 375 and 1440 | ☐ |
+| 3 | The terms page | All 12 items of Art. 37(1), downloadable | Checklist against launch-steps | ☐ |
+| 4 | `site-headers.test.mjs` | Passes with the new pages and hosts | Test output | ☐ |
+
+- **Status:** ☐
+
+## Step 3: On-phone data and rules
+- **When / who:** 12-15 → 12-19 · Me, plus **you write one function** (below)
+- **Depends on:** Step 1
+- **Uses:** BACKEND_STRUCTURE (Data model, Derived, Validation, Auth and permissions), APP_FLOW (rules 1–5)
+- **Builds:** `lang.db` migrations and `store.ts`: focus time per day, goal history, Lòng bền, best streak, emergency refills, schedule validation, the permission table.
+- **Your part:** `schedulesOverlap(a, b)`, about 5–10 lines. Two schedules with day masks and start and end minutes, where an overnight one crosses into the next day (Sunday into Monday). It is the trickiest rule.
+- **Expected results:**
+
+| # | Given / when | Then I see | Check by | Status |
+| --- | --- | --- | --- | --- |
+| 1 | A session 23:30 → 00:30 inside a schedule | 30 minutes on each day, nothing counted twice | `store.test.ts › focus time` | ☐ |
+| 2 | Goal changed from 2 to 3 hours today | Yesterday still judged at 2 hours | `store.test.ts › goal history` | ☐ |
+| 3 | An emergency unlock today / Screen Time switched off | Streak kept / streak ended and one unlock used | `store.test.ts › streak` | ☐ |
+| 4 | 3 unlocks used on day 1, 10, 20 | 0 left; 1 back on day 29 | `store.test.ts › emergency` | ☐ |
+| 5 | CN 22:00 → 06:00 against T2 05:00 → 07:00 | Overlap; Lưu disabled with "Trùng giờ với lịch …" | `store.test.ts › overlap` | ☐ |
+| 6 | Each Nhà action without a key or code | Refused by `store.ts` | `tests/security/permissions.test.ts` | ☐ |
+
+- **Status:** ☐
+
+## Step 4: Lắng keys
+- **When / who:** 12-20 → 12-21 · Me
+- **Depends on:** Step 3
+- **Uses:** ADR 0002, BACKEND_STRUCTURE (The key list, API: `keys.ts`), APP_FLOW (Any scan)
+- **Expected results:**
+
+| # | Given / when | Then I see | Check by | Status |
+| --- | --- | --- | --- | --- |
+| 1 | `npm run keys -- coins.csv dev` with a bad and a repeated UID | Both rejected; the rest hashed into JSON | Script test | ☐ |
+| 2 | A sticker's UID / a test coin in a production build / a 3rd key | `not-lang` / `not-lang` / `max-keys` | `tests/security/keys.test.ts` | ☐ |
+| 3 | Pairing a paired key; removing the last key | "Chìa này đã được ghép rồi"; refused | `keys.test.ts` | ☐ |
+
+- **Status:** ☐
+
+## Step 5: Mã bố mẹ
+- **When / who:** 12-22 · Me
+- **Depends on:** Step 3
+- **Uses:** BACKEND_STRUCTURE (Keychain), APP_FLOW (Mã bố mẹ row, grill Q62), threat model risk 1
+- **Expected results:**
+
+| # | Given / when | Then I see | Check by | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Wrong code 1–4 times | "Sai mã. Còn 4 / 3 / 2 / 1 lần thử" | `tests/security/parent-code.test.ts` | ☐ |
+| 2 | A 5th wrong code, then the right code; then the clock moved or Lắng restarted | Still switched off; only a parent's key switches it back on | `parent-code.test.ts` | ☐ |
+| 3 | First open with no `lang.db` but old Keychain items | The items are deleted before Setup 1 | `parent-code.test.ts` | ☐ |
+
+- **Status:** ☐
+
+## Step 6: Components
+- **When / who:** 12-23 → 12-27 · Me
+- **Depends on:** Step 1
+- **Uses:** FRONTEND_GUIDELINES (all), the boards
+- **Expected results:**
+
+| # | Given / when | Then I see | Check by | Status |
+| --- | --- | --- | --- | --- |
+| 1 | A component gallery at `/dev/gallery` (a development-only route, left out of iPhone builds; see APP_FLOW) | Every component and state from the table | Screenshots at 390 | ☐ |
+| 2 | Every text and background token pair used | Contrast ≥ 4.5:1 (bars ≥ 3:1) | `tokens.test.ts` | ☐ |
+| 3 | Font scale 1.35 | Rows grow; no text cut | Screen test | ☐ |
+
+- **Status:** ☐
+
+## Steps 7–12: The screens
+Each step lists the APP_FLOW section, the boards and the tests it must pass. Each runs in this order: web preview against the boards at 375, 390 and 430; screen tests; then **you** check the matching T-tests on the iPhone with a new development build.
+
+| Step | When | Screens and paths | Uses | Extra expected results |
+| --- | --- | --- | --- | --- |
+| 7 Setup | 12-28 → 01-03 | Setup 1–5, Cho tôi and Cho con | APP_FLOW First use; boards App-Setup-* | Denied Screen Time stays on Setup 2 with "Thử lại"; iPad stops at Setup 3; T2 |
+| 8 Lắng tab and sessions | 01-04 → 01-09 | Idle, blocked, the block screen, the "Mở Lắng" notification | APP_FLOW Start / End a session, rule 3 | `tests/security/deep-link.test.ts`: a `lang://` link only opens the scan; T3, T7 |
+| 9 Lịch | 01-10 → 01-13 | List, editor sheet, on/off, read-only during a block | APP_FLOW Schedules, rules 2 and 5 | "Lịch cần dài ít nhất 15 phút"; T4 again with the real screens |
+| 10 Emergency and strict mode | 01-14 → 01-16 | Countdown sheet; strict mode on every block; Screen Time switched off | APP_FLOW Emergency, decision rows | T5, T6 |
+| 11 Tiến bộ and sharing | 01-17 → 01-20 | Tuần / Tháng, chart (`bar` token), Lòng bền, share image | APP_FLOW See progress; FRONTEND 7-day chart | 21 simulated days reach 21/21; the image is 1080 × 1920; T9, T10 |
+| 12 Cài đặt, Nhà, help | 01-21 → 01-24 | Keys, goal, Tôi / Con, Mã bố mẹ, 3 guides, "Mất chìa", Zalo, device line | APP_FLOW Settings, Nhà, Lost keys | Every Nhà change asks for a key or the code; T8 |
+
+## Step 13: Privacy and polish, then the feature freeze
+- **When / who:** 01-24 → 01-25 · Me
+- **Expected results:**
+
+| # | Given / when | Then I see | Check by | Status |
+| --- | --- | --- | --- | --- |
+| 1 | The app's source | No `fetch`, `XMLHttpRequest` or WebSocket; only the Zalo link and the share sheet leave the app | `tests/security/no-network.test.ts` | ☐ |
+| 2 | VoiceOver through every screen | Every control has a Vietnamese label | Your recording + label test | ☐ |
+| 3 | All 15 boards vs the built screens | Same layout and words, or the board is updated | Side-by-side screenshots | ☐ |
+| 4 | The security audit | Clean, or findings fixed or accepted | `security-baseline` audit table | ☐ |
+
+- **Status:** ☐
+
+## Step 14: TestFlight
+- **When / who:** 01-25 → 01-31 · You, with 10–20 testers on different iPhones. Me: fixes only
+- **Depends on:** Apple's Family Controls **Distribution** approval for all 4 bundle IDs (asked for on 12-07). **This is the critical path:** without it there is no TestFlight and no App Store.
+- **Expected results:** T1–T11 from launch-steps pass on at least 4 iPhone models and iOS 17, 18 and 26. ☐
+
+## Step 15: App Store and the pilot key list
+- **When / who:** submit ~02-01, release ~02-10 · You submit; I prepare the text, screenshots and the review video script (B8)
+- **Expected results:**
+  1. Live in the VN App Store before the first box ships. ☐
+  2. The pilot batch's chip IDs, read at packing, are in an update that is live before shipping. Every packed drop and card shows "paired" on a release build. ☐
+- **Status:** ☐

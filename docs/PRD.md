@@ -36,7 +36,7 @@ Today they use:
 - **Go:** ≥ 20 refundable pre-order deposits (50k VND each) from people outside friends and family. Then make the pilot of about 50 boxes.
 - **Pivot if:** 8–19 deposits by 2027-01-12. Re-test one new angle for 2 more weeks.
 - **Stop if:** < 8 deposits by 2027-01-12, or the iPhone technical spike fails.
-- **After launch:** the ~50 pilot boxes sold by 2027-03-31, with feedback from at least 20 buyers. Then decide batch 2 (100–300 boxes) with the ~8M kept back ([cost model](research/cost-model.md)).
+- **After launch:** the ~50 pilot boxes sold by 2027-03-31, with feedback from at least 20 buyers. Then decide batch 2 (100–300 boxes) with the ~7.4M kept back ([cost model](research/cost-model.md)).
 
 ## 4. Features
 | Feature | Priority | Done when |
@@ -49,7 +49,7 @@ Today they use:
 | Emergency unlock | Must | A 5-minute countdown, then everything unlocks; 3 per 4 weeks, refilled automatically; none in Nhà |
 | Strict mode | Must | During every block the app can't be deleted (no setting). Switching off Lắng's Screen Time access counts as an emergency unlock and ends the streak |
 | Tiến bộ tab | Must | Today against one daily goal, a 7-day chart with the goal line, total hours, best streak, and a streak towards 21 days ("Lòng bền"). The Lắng tab shows only one status line |
-| Nhà mode | Must | Chosen at setup ("Cho con"): no emergency unlocks; ending a block early or changing the list, schedules or settings needs a parent's key or the **Mã bố mẹ** (4 digits, made on Setup 5; 5 wrong tries mean a wait); a guide to set the same digits as the Apple Screen Time passcode |
+| Nhà mode | Must | Chosen at setup ("Cho con"): no emergency unlocks; ending a block early or changing the list, schedules or settings needs a parent's key or the **Mã bố mẹ** (4 digits, made on Setup 5; 5 wrong tries in a row switch the code off until a parent's key is used); a guide to set the same digits as the Apple Screen Time passcode |
 | Help screens | Must | "Khóa chặt hơn" (Screen Time passcode), "Gỡ chặn hoàn toàn" (stuck blocks), "Mất chìa" (what to do without a key), "Hỗ trợ" (Zalo OA, with iPhone model, iOS and app version to copy) |
 | Vietnamese UI, on-device only | Must | No account; all data stays on the phone |
 | Share image | Should | "Chia sẻ" on the streak makes a 9:16 image (brush wordmark, streak, 21 circles) for Zalo, Facebook and TikTok |
@@ -128,9 +128,9 @@ Today they use:
 
 ## 9. Price and budget
 - **Prices:**
-  - Hộp Lắng: **199,000** (early 179,000).
-  - Class order: 169,000 each for 10 or more.
+  - Hộp Lắng: **249,000** (early 199,000 for depositors), decided 2026-12-05 (grill Q63).
+  - Class order: 199,000 each for 10 or more.
   - Deposit: 50,000, refundable.
-- **Budget:** **20M VND** at most. The pilot spends ~11.9M: ~5M online in December, ~5.5M for about 50 boxes in January (only on "go", including an allowance if the supplier's minimum is 100 drops), 1.5M for boosts and thank-you gifts. About 8M is kept for batch 2 ([cost model](research/cost-model.md)).
+- **Budget:** **20M VND** at most. The pilot spends ~12.6M: ~5.1M online in December, ~5.9M in January for about 50 boxes and the calligraphy (only on "go", including an allowance if the supplier's minimum is 100 drops), ~1.6M for boosts, thank-you gifts and posting the gift boxes. About 7.4M is kept for batch 2 ([cost model](research/cost-model.md)).
 - **Running cost:** ~3.8M a year (Apple, domain, builds). We keep the app working at least 3 years after the last box sold. If only the pilot ever sells, that promise costs about 7.6M more.
 - **Detail:** [research/cost-model.md](research/cost-model.md); tasks and dates in [launch-plan.md](launch-plan.md).

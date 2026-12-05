@@ -23,7 +23,7 @@ NFC reads · the `lang://` link (any app or web page can open it) · taps on the
 ## Top risks
 | # | Risk | OWASP | Defence | Check |
 | --- | --- | --- | --- | --- |
-| 1 | **The clock is moved forward to skip the Mã bố mẹ waits**, then all 10,000 codes are tried | M3 | Waits per BACKEND_STRUCTURE; a clock moved back keeps the wait. **Proposed (needs the user's OK): after 10 wrong tries in a row the code stops working until a parent's key is used**, so guessing has at most a 0.1% chance | `parent-code.test.ts` |
+| 1 | **The Mã bố mẹ is guessed** (with waits, moving the clock forward would have skipped them) | M3 | **Decided (grill Q62): 5 wrong tries in a row switch the code off until a parent's key is used.** No waits and no clock, so guessing has at most a 5 in 10,000 chance. The count is kept in the Keychain, so restarting Lắng doesn't reset it | `parent-code.test.ts` |
 | 2 | A tag that isn't a Lắng key pairs or unlocks | M3 | Hashed chip-ID list; test coins only in development builds. A clone chip copying one real ID is accepted ([ADR 0002](../adr/0002-only-lang-keys-pair.md)) | `keys.test.ts` |
 | 3 | A `lang://` link from a web page or another app ends a block or skips the code | M4 | A link can only open the scan sheet. Nothing in a URL is trusted | `deep-link.test.ts` |
 | 4 | The child edits the list or schedules, starts "Đến khi chạm", or uses an emergency unlock in Nhà | M3 | The permission table in BACKEND_STRUCTURE, checked in `store.ts`, not only hidden in the UI | `permissions.test.ts` |

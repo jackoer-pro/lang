@@ -63,7 +63,7 @@ Touch screens have no hover: "pressed" replaces it, and "focus" means VoiceOver 
 | **Segmented control**: `banner` track, the selected chip on `bg` with the shadow | selected · unselected · disabled during a block | Session length, Tuần / Tháng |
 | **Switch**: iOS style, `ink` when on | on · off · disabled during a block | Each schedule in Lịch |
 | **Text input**: `surface`, 1px `border`, radius 12, 50 tall, 13/600 label above | default · focused (`ink` border) · error (message below in `text`, Lưu disabled) | Schedule name |
-| **Code boxes**: 4 boxes, a number keypad, digits hidden after typing | empty · typing · done ("Đã tạo" with a tick) · wrong ("Sai mã", the boxes clear) · waiting ("Thử lại sau 5 phút") | Setup 5, Nhà unlock, Cài đặt |
+| **Code boxes**: 4 boxes, a number keypad, digits hidden after typing | empty · typing · done ("Đã tạo" with a tick) · wrong ("Sai mã. Còn 4 lần thử", the boxes clear) · switched off after 5 wrong ("Sai 5 lần nên mã đã khóa…", keypad disabled) | Setup 5, Nhà unlock, Cài đặt |
 | **Tab bar**: `surface`, top `border`, 24px line icons (stroke 1.8), 12px labels | active (`ink`, 600) · inactive (`muted`, 500) | The 4 tabs |
 | **Step dots** | current · done · to do | Setup 1–5 |
 | **Drop and ripple** (SVG) | still · ripple (on a read; off with Reduce Motion) | Lắng tab, Setup 3 |
