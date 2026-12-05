@@ -1,10 +1,17 @@
 """Build the Lắng Lời Bác card: two SVG faces (text outlined) and the print HTML.
 
+Round 6 (2026-12-04): front = a woodcut-style picture of old Vietnam (a water jar in a village
+courtyard) with a small brush "Lắng"; back = the poem, the credit and one hand-pressed red seal.
+Red appears only in that seal. The picture is card-picture.png next to this file's output.
+
 Units are millimetres. The card is portrait CR80: 54 x 85.6 mm trim, 3 mm bleed,
 so each face is 60 x 91.6 mm and the trim box starts at (3, 3).
 Usage: python3 -I build.py <fonts_dir> <out_dir>
 """
 import json
+import math
+import random
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -15,12 +22,15 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 FONTS_DIR, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+PICTURE = "card-picture.png"  # design/print/card-picture.png, copied next to the output SVGs
 OUT.mkdir(parents=True, exist_ok=True)
 
-PAPER, INK, MUTED, RED = "#F4F0E6", "#1F2A2E", "#5B6469", "#A8322D"
+# Stone palette (2026-12-04): off-white stone card, charcoal, warm grey; đỏ son only in the seal.
+PAPER, INK, MUTED, RED = "#F4EFE7", "#2B2926", "#68625B", "#A8322D"
+TONE = "#C9BFB1"  # tone-on-tone ripple lines, like the pebble's pressed relief
 BLEED, TRIM_W, TRIM_H = 3.0, 54.0, 85.6
 W, H = TRIM_W + 2 * BLEED, TRIM_H + 2 * BLEED
-SAFE = (8.5, 51.5)  # text must stay inside the red border with 2.5 mm air
+SAFE = (8.5, 51.5)  # text stays 5.5 mm inside the trim (no frame since the stone restyle)
 MIN_PT = 7.0
 MM_PER_PT = 25.4 / 72
 
@@ -80,73 +90,89 @@ def pt(p):
     return p * MM_PER_PT
 
 
-SCENE = """<g transform="translate(9.5 15) scale(0.15769)">
-<circle cx="226" cy="30" r="12" fill="#A8322D"/>
-<path d="M38 112 L32 30 M50 112 L56 24 M62 112 L70 40" fill="none" stroke="#3F6E5E" stroke-width="3" stroke-linecap="round"/>
-<path d="M32 42 L18 36 L30 46 Z M33 60 L19 56 L31 64 Z M56 34 L70 28 L58 40 Z M57 56 L72 52 L59 61 Z M69 48 L82 44 L71 53 Z M34 78 L21 75 L33 82 Z" fill="#3F6E5E"/>
-<path d="M32 70 H38 M32 92 H38 M50 66 H56 M51 90 H57 M64 74 H70 M65 96 H71" fill="none" stroke="#F4F0E6" stroke-width="1.6"/>
-<rect x="110" y="72" width="80" height="34" fill="#EFE8D8" stroke="#5B6469" stroke-width="1.6"/>
-<path d="M96 74 L150 40 L204 74 Z" fill="#C9A86A" stroke="#9C7440" stroke-width="1.6"/>
-<path d="M108 66 L150 46 L192 66" fill="none" stroke="#9C7440" stroke-width="1.6" opacity="0.7"/>
-<rect x="142" y="84" width="16" height="22" fill="#5B6469"/>
-<path d="M0 112 H260" fill="none" stroke="#2B4C7E" stroke-width="1.6" opacity="0.4"/>
-<ellipse cx="62" cy="128" rx="28" ry="7" fill="#82AC6C"/>
-<ellipse cx="202" cy="132" rx="32" ry="8" fill="#6F9A5B"/>
-<path d="M120 104 C126 111 126 119 120 126 C114 119 114 111 120 104 Z" fill="#E7A9B4"/>
-<path d="M120 126 C113 126 108 121 106 115 C113 115 118 120 120 126 Z" fill="#D98E9C"/>
-<path d="M120 126 C127 126 132 121 134 115 C127 115 122 120 120 126 Z" fill="#D98E9C"/>
-<path d="M232 110 C236 115 236 120 232 124 C228 120 228 115 232 110 Z" fill="#E7A9B4"/>
-<path d="M0 144 Q20 140 40 144 T80 144 T120 144 T160 144 T200 144 T240 144 T260 144" fill="none" stroke="#2B4C7E" stroke-width="1.6" opacity="0.5"/>
-</g>"""
+def pressed_seal(cx, cy, size, seed=1951):
+    """A square đỏ son seal that looks hand-pressed: a wobbly edge, a few bites where the ink
+    missed, paper specks, and the Lắng motif (drop, ripple, one settling stroke) cut in paper colour.
+    Pure vector, the same every build (fixed seed)."""
+    rnd = random.Random(seed)
+    h = size / 2
+    r = size * 0.09  # corner radius
+    phases = [rnd.uniform(0, 2 * math.pi) for _ in range(4)]
+    pts = []
+    n = 220
+    for i in range(n):  # walk the rounded square's outline
+        t = i / n * 4
+        side, f = int(t), t - int(t)
+        a = -h + r + f * (size - 2 * r)
+        x, y, nx, ny = [(a, -h, 0, -1), (h, a, 1, 0), (-a, h, 0, 1), (-h, -a, -1, 0)][side]
+        wob = sum(0.045 * size / 10 * math.sin((k + 2) * 2 * math.pi * i / n + phases[k]) for k in range(4))
+        wob += rnd.uniform(-0.03, 0.03)
+        pts.append((cx + x + nx * wob, cy + y + ny * wob))
+    edge = "M" + " L".join(f"{num(x)} {num(y)}" for x, y in pts) + " Z"
+    parts = [f'<path d="{edge}" fill="{RED}"/>']
+    # bites: shallow paper-coloured notches along the edge, where the stamp did not touch
+    for _ in range(7):
+        i = rnd.randrange(n)
+        x, y = pts[i]
+        parts.append(f'<ellipse cx="{num(x)}" cy="{num(y)}" rx="{num(rnd.uniform(0.12, 0.32))}" '
+                     f'ry="{num(rnd.uniform(0.06, 0.14))}" transform="rotate({rnd.randint(0, 179)} {num(x)} {num(y)})" fill="{PAPER}"/>')
+    # uneven ink: paper specks, denser near the edge
+    for _ in range(140):
+        edge_bias = rnd.random() ** 0.5
+        x = cx + rnd.choice((-1, 1)) * h * edge_bias * rnd.uniform(0.2, 0.98)
+        y = cy + rnd.uniform(-h, h) * 0.98
+        if rnd.random() < 0.5:
+            x, y = cx + (y - cy), cy + (x - cx)
+        parts.append(f'<circle cx="{num(x)}" cy="{num(y)}" r="{num(rnd.uniform(0.02, 0.07))}" fill="{PAPER}" '
+                     f'opacity="{rnd.uniform(0.5, 1):.2f}"/>')
+    # the motif cut in paper colour, simplified for 7 mm: the drop, one open ripple, the settling stroke
+    k = size * 0.8 / 100
+    ox, oy = cx - 50 * k, cy - 50 * k
+    motif = ('<path d="M50 8 C50 8 42.5 18.5 42.5 23.5 A7.5 7.5 0 0 0 57.5 23.5 C57.5 18.5 50 8 50 8 Z"/>'
+             '<path d="M50 50 C36 50 24 46.6 24 42 C24 37.4 36 34 50 34 C64 34 76 37.4 76 42 '
+             'C76 47 80 52 84 58 C90 67 88 79 75 85 C64 90 46 91 30 91 L14 91"/>')
+    parts.append(f'<g transform="translate({num(ox)} {num(oy)}) scale({k:.5f})" fill="none" stroke="{PAPER}" '
+                 f'stroke-width="{num(0.3 / k)}" stroke-linecap="round" stroke-linejoin="round">{motif}</g>')
+    return "<g>" + "".join(parts) + "</g>"
 
-SEAL = f"""<g transform="translate(42.9 73.4)">
-<rect width="7.6" height="7.6" rx="0.5" fill="{RED}"/>
-<g transform="scale(0.19)"><path d="M20 8 C20 8 12 18 12 23 A8 8 0 0 0 28 23 C28 18 20 8 20 8 Z" fill="none" stroke="{PAPER}" stroke-width="1.8"/>
-<path d="M15 25 Q17.5 23.5 20 25 T25 25" fill="none" stroke="{PAPER}" stroke-width="1.5" stroke-linecap="round"/></g>
-</g>"""
 
-FRAME = (f'<rect width="{num(W)}" height="{num(H)}" fill="{PAPER}"/>'
-         f'<rect x="6" y="6" width="48" height="79.6" rx="1.6" fill="none" stroke="{RED}" stroke-width="0.3"/>')
+FRAME = f'<rect width="{num(W)}" height="{num(H)}" fill="{PAPER}"/>'
+
+# The temporary brush wordmark (design/brand), already outlined; its baseline is y=0 in font units.
+_brush = (Path(__file__).resolve().parents[2] / "brand" / "lang-brush-temp.svg").read_text(encoding="utf-8")
+BRUSH_VB = [float(v) for v in re.search(r'viewBox="([^"]+)"', _brush).group(1).split()]
+BRUSH_D = re.search(r' d="([^"]+)"', _brush).group(1)
+
+
+def brush(x_right, baseline, height, side="back", fill=None):
+    """The brush "Lắng", right-aligned at x_right, `height` mm from its top to the bottom of the g."""
+    k = height / BRUSH_VB[3]
+    x0 = x_right - (BRUSH_VB[0] + BRUSH_VB[2]) * k
+    LOG.append({"side": side, "text": "[brush Lắng]", "pt": 99, "x0": round(x0 + BRUSH_VB[0] * k, 2), "x1": round(x_right, 2),
+                "top": round(baseline + BRUSH_VB[1] * k, 2), "bottom": round(baseline + (BRUSH_VB[1] + BRUSH_VB[3]) * k, 2)})
+    return f'<path fill="{fill or INK}" transform="translate({num(x0)} {num(baseline)}) scale({k:.6f})" d="{BRUSH_D}"><title>Lắng</title></path>'
+
+
+BRUSH_H, BRUSH_RIGHT, BRUSH_TOP = 6.2, 25.0, 10.6  # the quiet paper in the picture's top-left
 
 
 def front():
-    parts = [FRAME, SCENE]
-    parts.append(text("sans-b", "Lời Bác dạy", 30, 12.4, pt(7.4), RED, "middle", "front")[0])
-    poem = ["Không có việc gì khó", "Chỉ sợ lòng không bền", "Đào núi và lấp biển", "Quyết chí ắt làm nên."]
-    for i, line in enumerate(poem):
-        parts.append(text("serif-i", line, 30, 49.4 + i * 5.2, pt(9.5), INK, "middle", "front")[0])
-    parts.append(f'<path d="M27 69.0 H33" stroke="{RED}" stroke-width="0.3"/>')
-    parts.append(text("sans-m", "Chủ tịch Hồ Chí Minh", 9.5, 77.4, pt(7.1), MUTED, side="front")[0])
-    parts.append(text("sans", "1951", 9.5, 81.0, pt(7.1), MUTED, side="front")[0])
-    parts.append(SEAL)
+    # The picture fills the card (bleed included); a small brush "Lắng" sits in the quiet paper at the top.
+    parts = [FRAME, f'<image href="{PICTURE}" x="0" y="0" width="{num(W)}" height="{num(H)}" '
+                    f'preserveAspectRatio="xMidYMid slice"/>']
+    parts.append(brush(BRUSH_RIGHT, BRUSH_TOP - BRUSH_VB[1] * BRUSH_H / BRUSH_VB[3], BRUSH_H, side="front"))
     return parts
 
 
 def back():
+    # Only the poem, the credit and the seal: quiet, centred, lots of paper.
     parts = [FRAME]
-    parts.append(text("serif-b", "Lòng bền 21 ngày", 9.5, 14.6, pt(11.5), INK, side="back")[0])
-    parts.append(text("serif-i", "Chỉ sợ lòng không bền.", 9.5, 19.6, pt(7.4), RED, side="back")[0])
-    parts.append(text("sans", "Việc khó của tôi", 9.5, 26.4, pt(7.4), INK, side="back")[0])
-    parts.append(f'<path d="M9.5 31.8 H50.5" stroke="{MUTED}" stroke-width="0.2"/>')
-    p, x1 = text("sans", "Mỗi ngày lắng lại", 9.5, 37.8, pt(7.4), INK, side="back")
-    parts.append(p)
-    parts.append(f'<path d="M{num(x1 + 1.2)} 38.2 H{num(x1 + 8.4)}" stroke="{MUTED}" stroke-width="0.2"/>')
-    parts.append(text("sans", "giờ", x1 + 9.6, 37.8, pt(7.4), INK, side="back")[0])
-    step = (50.5 - 9.5 - 4.2) / 6
-    for row in range(3):
-        for col in range(7):
-            parts.append(f'<circle cx="{num(11.6 + col * step)}" cy="{num(43.6 + row * 6)}" r="2.1" '
-                         f'fill="none" stroke="{RED}" stroke-width="0.3"/>')
-    parts.append(text("sans", "Giữ lời mỗi ngày, tô một vòng.", 9.5, 62.2, pt(7.1), MUTED, side="back")[0])
-    p, x1 = text("sans", "Ký tên", 9.5, 67.8, pt(7.4), INK, side="back")
-    parts.append(p)
-    parts.append(f'<path d="M{num(x1 + 1.5)} 68.1 H50.5" stroke="{MUTED}" stroke-width="0.2"/>')
-    parts.append(f'<rect x="9.5" y="70.4" width="12" height="12" rx="0.6" fill="none" stroke="{MUTED}" '
-                 f'stroke-width="0.2" stroke-dasharray="0.8 0.6"/>')
-    parts.append(text("sans-b", "QR", 15.5, 77.4, pt(7.1), MUTED, "middle", "back")[0])
-    parts.append(text("sans-m", "Quét để tải Lắng.", 23.0, 73.6, pt(7.1), INK, side="back")[0])
-    parts.append(text("sans", "Máy không có NFC?", 23.0, 77.2, pt(7.1), MUTED, side="back")[0])
-    parts.append(text("sans", "Quét mã sau giọt nước.", 23.0, 80.8, pt(7.1), MUTED, side="back")[0])
+    poem = ["Không có việc gì khó", "Chỉ sợ lòng không bền", "Đào núi và lấp biển", "Quyết chí ắt làm nên."]
+    for i, line in enumerate(poem):
+        parts.append(text("serif-i", line, 30, 30.6 + i * 6.4, pt(10.2), INK, "middle", "back")[0])
+    parts.append(f'<path d="M24 57.2 H36" stroke="{TONE}" stroke-width="0.25" stroke-linecap="round"/>')
+    parts.append(text("sans", "Chủ tịch Hồ Chí Minh · 1951", 30, 63.4, pt(7.2), MUTED, "middle", "back")[0])
+    parts.append(pressed_seal(30, 75.6, 7.4))
     return parts
 
 
@@ -156,6 +182,8 @@ def svg(parts, px):
             + "".join(parts) + "</svg>")
 
 
+import shutil
+shutil.copy(Path(__file__).resolve().parents[1] / PICTURE, OUT / PICTURE)
 faces = {"front": front(), "back": back()}
 for side, parts in faces.items():
     (OUT / f"card-{side}.svg").write_text(svg(parts, px=True), encoding="utf-8")
