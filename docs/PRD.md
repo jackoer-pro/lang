@@ -12,6 +12,7 @@ Status: **Approved 2026-12-03** (end of Phase 2).
 - Updated 2026-12-04 (design pass, [round 4](grill/2026-12-03-v1-plan.md#round-4-2026-12-04-the-design-pass)): the name is Lắng only, a brush-calligraphy wordmark, a 4th tab (Tiến bộ) and invite-only Nhóm bạn.
 - Updated 2026-12-04 ([round 6](grill/2026-12-03-v1-plan.md#round-6-2026-12-04-one-line-a-quiet-card-and-nhóm-bạn-cut)): **Nhóm bạn cut from v1**, so there is no server; the drop's motif is one connected line; red appears once, as the seal on the card; the card is a picture and the poem; a calm story site.
 - Updated 2026-12-05 (Phase 3 gate, [grill Q54–Q61](grill/2026-12-03-v1-plan.md#phase-3-gate-2026-12-05-keys-and-one-box)): only Lắng keys pair; the card is the spare key in one box for everyone; a **pilot of about 50 boxes**; a 4-digit **Mã bố mẹ** for parents; no spare drop for sale; the site stays on Cloudflare Pages with no database.
+- Updated 2026-12-06 ([grill Q64–Q65](grill/2026-12-03-v1-plan.md#pilot-parent-code-and-hosting-2026-12-05)): **drops only**, up to 2 per phone (the card leaves the box and the app); bundle ID `vn.lang.app`.
 - Updated 2026-12-04 ([round 5](grill/2026-12-03-v1-plan.md#round-5-2026-12-04-a-real-look-and-the-launch-steps)): the drop is a printed stone pebble, one stone palette, real-looking photos and a site hero; legal, build and test steps in [launch-steps.md](launch-steps.md).
 
 Design concepts: [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci) (current look in the top row, "Bản hiện tại · màu đá"), [Lắng 3D](https://claude.ai/artifact/4Xzs7kqf6KffLvu7ac74fm) (older teardrop and jade look). Pre-order site: [`site/`](../site/index.html).
@@ -27,7 +28,7 @@ Today they use:
 
 ## 2. Users
 - **Học (students):** students of every level who block their own phone. First priority.
-- **Nhà (families):** parents who set schedules on their child's own iPhone. The parent keeps the drop and the card and makes a 4-digit **Mã bố mẹ**, so only the parent can end a block early.
+- **Nhà (families):** parents who set schedules on their child's own iPhone. The parent keeps the drop and makes a 4-digit **Mã bố mẹ**, so only the parent can end a block early.
 - **Teachers:** buy class sets and run the 21-day challenge. They don't control students' phones: each phone belongs to a family, and setting one up needs it in hand.
 - **Not for (this version):** companies managing staff devices; remote control from another phone; kids on iPads (no NFC).
 
@@ -41,7 +42,7 @@ Today they use:
 ## 4. Features
 | Feature | Priority | Done when |
 | --- | --- | --- |
-| Pair a Lắng key | Must | Holding a Lắng drop or the Lời Bác card to the phone pairs it; up to 2 per phone (drop + card). Only keys whose chip ID is on Lắng's list pair; any other tag shows "Đây không phải chìa Lắng" ([ADR 0002](adr/0002-only-lang-keys-pair.md)) |
+| Pair a Lắng key | Must | Holding a Lắng drop to the phone pairs it; up to 2 per phone (the second is a replacement drop, grill Q64). Only keys whose chip ID is on Lắng's list pair; any other tag shows "Đây không phải chìa Lắng" ([ADR 0002](adr/0002-only-lang-keys-pair.md)) |
 | One block list | Must | Apps, categories and websites picked in Apple's picker; used by sessions and schedules; editable only when nothing is blocked |
 | Start and stop by tap | Must | "Lắng lại", choose a length (until tapped / 30m / 1h / 2h), hold the drop; a tap on a paired drop ends it |
 | Schedules | Must | Up to 3, each with days, start and end (overnight allowed); a schedule ends at its end time; a tap ends only today's run |
@@ -64,10 +65,10 @@ Today they use:
 | Mac and Windows app | Later | Laptops have no NFC and the drop has no QR, so the unlock method is still to be decided |
 
 ## 5. Smallest version
-- **The box:** the drop and the Lời Bác card, **both Lắng keys**: the drop stays on the desk, the card (with an NFC chip) is the spare, kept away from the desk (a drawer, or with someone at home). Carrying it everywhere would make unlocking too easy, so the app says so. It is the same box for everyone; in "Cho con" the parent keeps both. There is no spare drop for sale: lose one key and the other still works; lose both and buy a new box.
-  - **The card** (54 × 85.6 mm, PVC with an NTAG213 inlay): the front is an ink picture of a water jar (lu nước) with a coconut-shell ladle under old eaves, with a small brush "LẮNG" (the temporary wordmark). The back has the 4-line poem, "Chủ tịch Hồ Chí Minh · 1951" and one seal. No App Store line, no 21-day pledge: the 21-day goal lives in the app. The picture is AI-made for now and labelled "Ảnh minh họa" in photos; a commissioned picture can replace it in January.
+- **The box:** **the drop, the only Lắng key** (grill Q64, 2026-12-06: the card is gone). It stays on the desk. It is the same box for everyone; in "Cho con" the parent keeps it. A replacement drop is sold separately and pairs as a second key (up to 2 per phone). Whether a printed poem slip goes in the box is still open.
+  - ~~**The card**~~ (removed 2026-12-06, kept for the record) (54 × 85.6 mm, PVC with an NTAG213 inlay): the front is an ink picture of a water jar (lu nước) with a coconut-shell ladle under old eaves, with a small brush "LẮNG" (the temporary wordmark). The back has the 4-line poem, "Chủ tịch Hồ Chí Minh · 1951" and one seal. No App Store line, no 21-day pledge: the 21-day goal lives in the app. The picture is AI-made for now and labelled "Ảnh minh họa" in photos; a commissioned picture can replace it in January.
   - **The drop:** **one solid block**, a stock rounded-square NFC tag, ~45 × 45 mm, 5–10 mm thick, NTAG213, in stone colour, with no seam and nothing to assemble. The face follows the owner's reference board: the drop, its ripple, and one wide, soft **S-wave** that wraps the right end of the brush "LẮNG", sweeps under it and runs off the edge. The S stands for Vietnam's S-shaped land (*dải đất hình chữ S*). All in raised UV print; the wave is a soft height gradient (2.5D texture UV print from a greyscale height map), so real samples will be shallower than the photos. The photos are retouched from that AI board, so the main and front views look thicker than the real tag; the side view is slimmed to ~10 mm. No QR, no light, no port, no mould.
-- **iPhone only** (iOS 16+; the spike may raise the minimum), with every Must feature.
+- **iPhone only** (iOS 16.4+, Expo SDK 58's minimum; the spike may raise it), with every Must feature.
 - **Screens:** 11 of our own, plus the share image.
   - Setup: 4 screens, 5 for "Cho con".
   - 4 tabs: **Lắng · Tiến bộ · Lịch · Cài đặt**.
@@ -122,7 +123,7 @@ Today they use:
 - **Privacy:** VN personal data law in force since 2026-01-01. The app sends nothing off the phone. The pre-order form collects name, phone and address with a separate consent tick ([L5](launch-steps.md)).
 - **Copying:** only Lắng keys pair, so a sticker doesn't work. Someone with a special clone chip can still copy one key's ID (Brick has the same limit); the registered word mark is our tool against copies sold on Shopee. Our edge is brand, design, Vietnamese UX and distribution.
 - **Tết (6 Feb 2027):** factories and print shops close. Order the drops on "go", print by ~01-28, promise delivery late February. See [launch-plan.md](launch-plan.md).
-- **Hardware:** the user sources the pebble and the card in January from samples; NFC must read through the pebble's thickness (test T1).
+- **Hardware:** the user sources the drop in January from samples (and, with option A, the printed poem slip); NFC must read through the drop's thickness (test T1).
 - **Small batch:** at ~50 boxes each costs ~66k instead of ~40k, and a drop supplier may insist on 100 pieces. The pilot loses about 4.6M in cash by design: it buys feedback and videos.
 - **Test devices:** the user's iPhone 13 on iOS 18. Test on more iPhones before the batch.
 

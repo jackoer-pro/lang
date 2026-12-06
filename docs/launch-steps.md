@@ -60,7 +60,7 @@ Checked 2026-12-04. Dates fit the [launch plan](launch-plan.md); prices come fro
 | # | By | Step | VND | Notes |
 | --- | --- | --- | --- | --- |
 | B1 | 12-07 | Enrol in the Apple Developer Program as an individual | 2,299,000 | Already in the plan |
-| B2 | 12-07 | Register **4 bundle IDs** (the app, ActivityMonitor, ShieldAction, ShieldConfiguration) and one App Group. Capabilities: Family Controls on all 4, NFC Tag Reading on the app, App Groups on all 4. **File the 4 Family Controls (Distribution) requests** the same day | 0 | Approval can take weeks, and TestFlight can't start without it ([Apple](https://developer.apple.com/documentation/familycontrols/requesting-the-family-controls-entitlement)) |
+| B2 | 12-07 | Register **4 bundle IDs**: `vn.lang.app`, `vn.lang.app.ActivityMonitorExtension`, `vn.lang.app.ShieldAction`, `vn.lang.app.ShieldConfiguration` (grill Q65; checked in the step 2 prebuild), and the App Group `group.vn.lang.app`. Step by step: `scripts/signing-guide.sh`. Capabilities: Family Controls on all 4, NFC Tag Reading on the app, App Groups on all 4. **File the 4 Family Controls (Distribution) requests** the same day | 0 | Approval can take weeks, and TestFlight can't start without it ([Apple](https://developer.apple.com/documentation/familycontrols/requesting-the-family-controls-entitlement)) |
 | B3 | 12-07 → 12-14 | **iPhone spike** with the 12 coins on your iPhone 13 / iOS 18. The coins' chip IDs go on a **development-only key list** that the App Store build never contains (Q54). Development builds: EAS development profile with local credentials (eas-cli ≥ 18.6.0), Codemagic as backup. Try `react-native-device-activity` first, `expo-app-blocker` as fallback (order swapped at the Phase 3 gate, [ADR 0001](adr/0001-expo-with-a-screen-time-library.md)), plus `react-native-nfc-manager` and the strict-mode patch | 0 (EAS free tier; Starter ~500k/month only if the free queue is too slow) | Passes when the spike checks below pass. A fail is a **stop** (PRD §3) |
 | B4 | 12-15 → 12-31 | Phase 3 docs: APP_FLOW, TECH_STACK, FRONTEND_GUIDELINES, BACKEND_STRUCTURE, IMPLEMENTATION_PLAN (the PRD is done) | 0 | With Nhóm bạn out, there is no backend: BACKEND_STRUCTURE becomes "none, all on device" |
 | B5 | 01-02 → 01-25 | Build in plan order: setup → block and unblock → schedules → block screen → emergency → Tiến bộ → Nhà → help screens → share image | 0 | Each step uses the expect checklist |
@@ -83,7 +83,7 @@ Checked 2026-12-04. Dates fit the [launch plan](launch-plan.md); prices come fro
 | A 16 or 17 | Newest models |
 | One Pro Max | Largest screen |
 
-**iOS versions:** 16 (the PRD minimum; the spike may raise it), 17, 18, 26 and 27 (current since [14/09/2026](https://9to5mac.com/2026/09/09/apple-confirms-ios-27-release-date-september-14/)).
+**iOS versions:** 16.4 (the PRD minimum, set by Expo SDK 58; the spike may raise it), 17, 18, 26 and 27 (current since [14/09/2026](https://9to5mac.com/2026/09/09/apple-confirms-ios-27-release-date-september-14/)).
 
 | ID | Area | Test | Passes when |
 | --- | --- | --- | --- |

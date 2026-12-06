@@ -81,7 +81,7 @@ Touch screens have no hover: "pressed" replaces it, and "focus" means VoiceOver 
 ## Words
 - **Vietnamese only**, calm and short. Say "bạn" in Cho tôi. In Nhà, the screens the child sees say "con", and the parent's steps say "bố mẹ".
 - **Buttons are verbs** saying what happens: "Lắng lại", "Cho phép", "Ghép giọt nước", "Lưu", "Xóa lịch", "Sao chép", "Thử lại", never "OK".
-- **Errors say what happened and what to do**, without blame: "Đây không phải chìa Lắng. Nếu bạn vừa mua giọt hoặc thẻ Lắng mới, hãy cập nhật ứng dụng."
+- **Errors say what happened and what to do**, without blame: "Đây không phải chìa Lắng. Nếu bạn vừa mua giọt Lắng mới, hãy cập nhật ứng dụng."
 - **No guilt, streak panic or exclamation marks.** A missed day is a plain fact ("chưa đạt"), never blame ("thất bại").
 - **Time:** 24-hour ("21:30"), days T2 … CN, lengths "30 phút", "2 giờ", and "1g12" only in the chart.
 - **Quotes** are credited: proverbs and folk verse, or Bác Hồ's words as credited text. Never a portrait (PRD §7).

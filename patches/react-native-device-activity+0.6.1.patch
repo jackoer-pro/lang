@@ -1,0 +1,30 @@
+diff --git a/node_modules/react-native-device-activity/config-plugin/createExpoTargetConfig.js b/node_modules/react-native-device-activity/config-plugin/createExpoTargetConfig.js
+index cc5542b..c51df2b 100644
+--- a/node_modules/react-native-device-activity/config-plugin/createExpoTargetConfig.js
++++ b/node_modules/react-native-device-activity/config-plugin/createExpoTargetConfig.js
+@@ -12,6 +12,9 @@ const createConfig = (targetType) => {
+ 
+     return {
+       type: targetType,
++      // Lắng patch: the extensions follow the app's minimum (Expo SDK 58: iOS 16.4) instead of
++      // the target plugin's default of 18.0, which would leave blocking dead on iOS 16–17.
++      deploymentTarget: "16.4",
+       entitlements: {
+         "com.apple.developer.family-controls": true,
+         "com.apple.security.application-groups": [appGroup],
+diff --git a/node_modules/react-native-device-activity/ios/Shared.swift b/node_modules/react-native-device-activity/ios/Shared.swift
+index 4839430..51ba394 100644
+--- a/node_modules/react-native-device-activity/ios/Shared.swift
++++ b/node_modules/react-native-device-activity/ios/Shared.swift
+@@ -1440,6 +1440,11 @@ func updateBlock(triggeredBy: String) {
+     currentBlocklist: currentBlocklist,
+     currentWhitelist: currentWhitelist
+   )
++
++  // Lắng patch (strict mode, docs/TECH_STACK.md): Lắng can't be deleted while anything is
++  // shielded. Every block, unblock and reset passes through here, in the app and in the
++  // extensions (they get a copy of this file), so the two always change together.
++  store.application.denyAppRemoval = isShieldActive() ? true : nil
+ }
+ 
+ @available(iOS 15.0, *)

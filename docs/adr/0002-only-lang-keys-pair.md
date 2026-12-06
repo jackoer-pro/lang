@@ -1,6 +1,6 @@
 # Only Lắng keys pair
 
-The app pairs a key only if its factory chip ID is on a list of Lắng keys shipped in the app. We read every drop's and card's ID during the packing read test and add each batch in an app update before it ships, so stickers, bus cards and other NFC tags are refused ("Đây không phải chìa Lắng"). Nothing is written on the keys and there is no server.
+The app pairs a key only if its factory chip ID is on a list of Lắng keys shipped in the app. We read every drop's ID during the packing read test (drops are the only keys since grill Q64) and add each batch in an app update before it ships, so stickers, bus cards and other NFC tags are refused ("Đây không phải chìa Lắng"). Nothing is written on the keys and there is no server.
 
 ## Considered Options
 - **Any NFC tag pairs** (the v1 plan until 2026-12-05): no supply-chain step, but a 5k sticker replaces the box and App Review needs no key. The user: "prevent any tag to access it".
