@@ -19,12 +19,13 @@
 
 | # | Given / when | Then I see | Check by | Status |
 | --- | --- | --- | --- | --- |
-| 1 | `npm ci` on a clean checkout | Installs; `npx expo install --check` reports nothing to fix | Command output | ☐ |
-| 2 | `npm run web`, open `/lang` at 390 × 844 | The Lắng tab placeholder with the 4-tab bar in Lora and Be Vietnam Pro | Playwright screenshot | ☐ |
-| 3 | A push | CI `app` (typecheck, lint, jest) and `security` pass; `repo-hygiene` runs its npm test instead of skipping it | CI run, test output | ☐ |
-| 4 | `package.json` | Every version exact and listed in TECH_STACK | `repo-hygiene.test.mjs` | ☐ |
+| 1 | `npm ci` on a clean checkout | Installs; `npx expo install --check` reports nothing to fix | Command output | ✅ A clean copy of the staged files: "added 1369 packages", "Dependencies are up to date"; `npm audit --audit-level=high` exit 0 (22 moderate, all inside Expo and Jest tooling) |
+| 2 | `npm run web`, open `/lang` at 390 × 844 | The Lắng tab placeholder with the 4-tab bar in Lora and Be Vietnam Pro | Playwright screenshot | ✅ Title in `Lora_600SemiBold` 30px; tabs in Be Vietnam Pro, Lắng selected; tab bar 58 tall on `surface`, matching the board's icons and weights side by side. 7 routes at 390 × 844 and 2 at 375 × 667 and 430 × 932: no sideways scroll, 0 console errors |
+| 3 | A push | CI `app` (typecheck, lint, jest) and `security` pass; `repo-hygiene` runs its npm test instead of skipping it | CI run, test output | ⚠ Every CI step passes locally: typecheck and lint exit 0, jest 22 of 22, security tests 13 pass and **0 skipped**, gitleaks "no leaks found", Semgrep "291 rules on 88 files: 0 findings". The GitHub run needs a push, and this session can't read Actions results |
+| 4 | `package.json` | Every version exact and listed in TECH_STACK | `repo-hygiene.test.mjs` | ✅ The npm test passes (exact versions, lockfile tracked, Dependabot npm). `@types/react` 19.3.3 was missing from TECH_STACK and is now in the TypeScript row |
 
-- **Status:** ☐
+- **Learned:** Expo SDK 58 refuses an iOS target below **16.4**, so the minimum is 16.4, not 16.0 (TECH_STACK, PRD and launch-steps updated; every iPhone on iOS 16 can update to 16.7). The tabs and the two sheets sit in a `(main)` group so the sheets open over the tabs while setup stays separate; URLs are unchanged.
+- **Status:** ✅ 2026-12-05, except the first GitHub CI run (row 3), which needs a push
 
 ## Step 2: iPhone spike (the go / stop for the app)
 - **When / who:** 12-07 → 12-14 · You: Apple account, the portal and installing. Me: config, the patch, guides
@@ -40,7 +41,7 @@
 | # | Given / when | Then I see | Check by | Status |
 | --- | --- | --- | --- | --- |
 | 1 | You run `npm run build:dev` and install it on the iPhone 13 | The app opens; the Screen Time prompt appears and is allowed | Your screen recording | ☐ |
-| 2 | Hold a test coin, then the sample card | The chip ID is shown within 2 s, 19 of 20 times each | Recording + tally | ☐ |
+| 2 | Hold a test coin, then a sample drop ("Đọc chìa") | The chip ID is shown within 2 s, 19 of 20 times each | Recording + tally | ☐ |
 | 3 | Start a 30-minute block from the test screen, close Lắng, open a blocked app | The custom shield; "Mở Lắng" posts a notification that opens the scan | Recording (T3, T7) | ☐ |
 | 4 | During the block, try to delete Lắng | Refused (strict mode); allowed again after the block ends | Recording (T5) | ☐ |
 | 5 | A schedule 2 minutes ahead, then one overnight (22:00 → 06:00), with the phone locked | Each starts and ends within ±1 minute | Recording with the clock (T4) | ☐ |
@@ -48,7 +49,8 @@
 
 - **If it fails:** try `expo-app-blocker` the same week. If both fail, the plan B in ADR 0001 (our own Swift module) or a **stop** (PRD §3).
 - **When it passes:** ADR 0001 gets a line saying which library won; TECH_STACK drops the other.
-- **Status:** ☐
+- **Prep (12-06, in the cloud):** done and checked in [expect/2026-12-06-spike-prep](expect/2026-12-06-spike-prep.md): both libraries, the strict-mode patch, the entitlements (no push), `/dev/spike`, and `scripts/signing-guide.sh` for 12-07.
+- **Status:** ☐ (the 6 iPhone rows are yours, 12-07 → 12-14)
 
 ## Step S1: Pre-order site (in parallel with Step 2)
 - **When / who:** 12-08 → 12-14 · Me; you check, file the e-commerce notification and set up the Form and the bank

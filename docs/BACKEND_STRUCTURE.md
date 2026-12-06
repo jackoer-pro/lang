@@ -9,7 +9,7 @@
 | App Group `group.<bundle id>` (UserDefaults, through the Screen Time library) | The block list, shield text, active monitors, the extension's event log | The app and the 3 extensions |
 | The app bundle | The list of Lắng keys (hashed chip IDs) | The app |
 
-The bundle ID is chosen when the Apple account opens. It can't change after the Family Controls request.
+The bundle ID is **`vn.lang.app`** (grill Q65), the extensions `vn.lang.app.<target>`, the App Group `group.vn.lang.app`. It can't change after the Family Controls requests.
 
 ## Data model
 SQLite, migrated with `PRAGMA user_version`. Times are Unix milliseconds. A "day" is the phone's local calendar day.
@@ -18,8 +18,8 @@ SQLite, migrated with `PRAGMA user_version`. Times are Unix milliseconds. A "day
 | --- | --- | --- | --- | --- |
 | `keys` | `id` | integer | primary key | |
 | | `hash` | text | required, unique; 64 hex chars from the key list | |
-| | `kind` | text | `drop` or `card`, taken from the key list | |
-| | `name` | text | "Giọt nước" or "Thẻ Lời Bác" | |
+| | `kind` | text | `drop`, taken from the key list (the only kind since grill Q64) | |
+| | `name` | text | "Giọt nước", or "Giọt nước 2" for the second | |
 | | `paired_at` | integer | required | |
 | `schedules` | `id` | integer | primary key | |
 | | `name` | text | required, 1–30 characters after trimming | |
@@ -55,7 +55,7 @@ SQLite, migrated with `PRAGMA user_version`. Times are Unix milliseconds. A "day
 **The key list** is one JSON file per batch in `src/keys/batches/`, merged at build time:
 
 ```json
-{ "batch": "2027-01-pilot", "keys": [{ "h": "<64 hex>", "k": "drop" }, { "h": "<64 hex>", "k": "card" }] }
+{ "batch": "2027-01-pilot", "keys": [{ "h": "<64 hex>", "k": "drop" }, { "h": "<64 hex>", "k": "drop" }] }
 ```
 
 - `h` = SHA-256 of `"lang-keys-v1:" + UID`, with the UID as uppercase hex and no separators (14 characters for NTAG213).
@@ -63,13 +63,18 @@ SQLite, migrated with `PRAGMA user_version`. Times are Unix milliseconds. A "day
 - The 12 test coins are in `src/keys/dev.json`, added only to `development` builds ([ADR 0002](adr/0002-only-lang-keys-pair.md)).
 
 ## API
-**No HTTP API.** Screens never call Screen Time, NFC or SQLite directly. They go through three modules:
+**No HTTP API.** Screens never call Screen Time, NFC, notifications or SQLite directly. They go through four modules in `src/native/` (and `store.ts`). Each native module has an iPhone file (`.ios.ts`) and a web stub with the same names, so the web preview and tests run without the phone:
 
 | Module | Call | Returns |
 | --- | --- | --- |
 | `keys.ts` | `scan(purpose)`, where purpose is `pair`, `unlock` or `parent` | `paired`, `already-paired`, `not-paired`, `not-lang`, `cancelled` or `read-failed`, plus the key |
 | | `pair(key)`, `remove(id)` | Fails with `max-keys`, `last-key` or `blocked` |
-| `blocking.ts` | `authStatus()`, `pickList()`, `startSession(minutes or null)`, `endBlock(by)`, `syncSchedules()` | The library's result, mapped to our own types. `startSession` also turns on strict mode |
+| | `readChipDev()`, development builds only | The raw UID and its hash, for the iPhone test screen. `null` in release builds |
+| `blocking.ts` | `authStatus()`, `requestAuth()` | `approved`, `denied` or `not-determined` |
+| | `<ListPicker visible onClose>`, `listSummary()` | Apple's app picker as a sheet; the list's counts of apps, categories and websites (Apple never tells the app which ones) |
+| | `isBlocking()`, `startSession(minutes or null)`, `endBlock(by)` | The library's result, mapped to our own types. Any block also turns on strict mode (the patch) |
+| | `syncSchedules(schedules)`, `activeMonitors()` | Replaces every schedule monitor and returns how many it started: 1 for "every day", 1 per chosen day otherwise, at most 19 so the session's monitor fits Apple's 20 |
+| `notifications.ts` | `useTappedNotification()`, `requestPermission()` | The id of the notification that opened the app (the block screen's "Mở Lắng"), or `null`; `granted`, `denied` or `undetermined`. Local only, no push |
 | `store.ts` | Reads and writes for the tables above, plus `today()`, `week()`, `month()` and `streak()` | Plain objects |
 
 ## Auth and permissions

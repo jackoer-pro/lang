@@ -1,7 +1,7 @@
 # Weekly update PRs. A new version waits 7 days before it is proposed, so a
 # poisoned release is usually pulled before it reaches us.
-# The npm entry is added in the step that creates package.json
-# (tests/security/repo-hygiene.test.mjs fails until it is).
+# npm: Expo SDK upgrades are a planned step (TECH_STACK › Rules), so major updates and
+# react / react-native minors are ignored here; the rest come in one grouped PR.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -10,3 +10,22 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      npm:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "react-native"
+        update-types: ["version-update:semver-minor"]
