@@ -218,8 +218,9 @@ DRY_RUN=0
 
 bundle_for() { if [[ $1 == Lang ]]; then printf '%s' "$BUNDLE_APP"; else printf '%s.%s' "$BUNDLE_APP" "$1"; fi; }
 
-# Git Bash turns arguments that start with "/" into Windows paths; openssl's -subj needs them as is.
-ossl() { MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' openssl "$@"; }
+# Git Bash turns arguments that start with "/" into Windows paths. File paths need that (openssl
+# on Windows can't read /c/Users/…); -subj "/emailAddress=…/CN=…" must stay as is.
+ossl() { MSYS2_ARG_CONV_EXCL='/emailAddress=;/CN=' openssl "$@"; }
 
 valid_team()  { [[ $1 =~ ^[A-Z0-9]{10}$ ]]; }
 valid_udid()  { [[ $1 =~ ^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16}$ || $1 =~ ^[0-9A-Fa-f]{40}$ ]]; }
@@ -315,7 +316,8 @@ check_profile() {
   if [[ $target == Lang ]]; then
     grep -qF "<key>com.apple.developer.nfc.readersession.formats</key>" <<<"$flat" || { warn "NFC Tag Reading is missing: tick it on $bid, then make the profile again."; bad=1; }
   fi
-  grep -qiF "<string>$udid</string>" <<<"$flat" || { warn "Your iPhone isn't in it: tick the iPhone when making the profile."; bad=1; }
+  # -i without -F: Git for Windows' grep 3.0 aborts on -iF. A UDID is only hex and "-" (valid_udid).
+  grep -qi "<string>$udid</string>" <<<"$flat" || { warn "Your iPhone isn't in it: tick the iPhone when making the profile."; bad=1; }
   return $bad
 }
 

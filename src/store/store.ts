@@ -5,6 +5,7 @@ import type { BlockEndReason, SessionLength } from '@/native/blocking.types';
 import type { KeyChangeError, KeyKind, PairedKey } from '@/native/keys.types';
 
 import type { Bind, Db } from './db';
+import { codeInputProblem, createParentCode, type CodeInputError, type Vault } from './parent-code';
 import { spendCodeProof, type CodeProof } from './proofs';
 import {
   cleanName,
@@ -27,7 +28,7 @@ import {
   type Situation,
   type Span,
 } from './rules';
-import { migrate } from './schema';
+import { migrate, schemaVersion } from './schema';
 import { addDays, dayStart } from './time';
 
 /** A parent's (or, in Tôi, the owner's) say-so: a scanned key's hash, or a right Mã bố mẹ. */
@@ -110,8 +111,13 @@ const KEY_NAMES = ['Giọt nước', 'Giọt nước 2'] as const;
 
 export type Store = Awaited<ReturnType<typeof createStore>>;
 
-export async function createStore(db: Db, now: () => number = Date.now) {
+/** `vault` is the Keychain (keychain.ts on the phone) that keeps the Mã bố mẹ. */
+export async function createStore(db: Db, vault: Vault, now: () => number = Date.now) {
+  const code = createParentCode(vault);
   await db.execAsync('PRAGMA foreign_keys = ON');
+  // Keychain items outlive deleting the app on iOS, so a new lang.db clears them first. If that
+  // fails, lang.db stays unmade and the next open tries again.
+  if ((await schemaVersion(db)) === 0) await code.clear();
   await migrate(db);
 
   const all = <T>(sql: string, params: Bind[] = []) => db.getAllAsync<T>(sql, params);
@@ -212,7 +218,9 @@ export async function createStore(db: Db, now: () => number = Date.now) {
     if (!auth) return 'none';
     if ('key' in auth) {
       const hit = await first<{ ok: number }>('SELECT 1 AS ok FROM keys WHERE hash = ?', [String(auth.key)]);
-      return hit ? 'key' : 'none';
+      if (!hit) return 'none';
+      await code.reset(); // any parent's key switches the Mã bố mẹ back on (APP_FLOW › Mã bố mẹ)
+      return 'key';
     }
     return spendCodeProof(auth.code) ? 'code' : 'none';
   }
@@ -238,12 +246,33 @@ export async function createStore(db: Db, now: () => number = Date.now) {
       await run('UPDATE settings SET mode = ?, setup_done_at = ? WHERE id = 1', [mode, t]);
       await run('INSERT INTO goal_changes (changed_at, goal_min) VALUES (?, ?)', [t, FIRST_GOAL_MIN]);
     });
+    if (mode === 'toi') await code.clear(); // a code from going back from Setup 5
   }
 
   async function setMode(mode: Mode, auth?: Auth): Promise<Done | Refused> {
     const no = refusal('change-goal-or-mode', await situation(), await verify(auth));
     if (no) return refused(no);
     await run('UPDATE settings SET mode = ? WHERE id = 1', [mode]);
+    if (mode === 'toi') await code.clear(); // Tôi has no Mã bố mẹ; back in Con a new one is made
+    return { ok: true };
+  }
+
+  /**
+   * Setup 5, or Cài đặt in Nhà. Before setup is finished it can be made again freely; after that
+   * it needs Nhà, and changing an existing code needs a parent's key or the code.
+   */
+  async function setCode(digits: string, repeat: string, auth?: Auth): Promise<Done | Refused | { ok: false; error: CodeInputError }> {
+    const bad = codeInputProblem(digits, repeat);
+    if (bad) return { ok: false, error: bad };
+    const s = await settings();
+    if (s.setupDoneAt !== null) {
+      if (s.mode === 'toi') return refused('nha-only');
+      if ((await code.status()) !== 'not-set') {
+        const allowed = await permit('change-parent-code', auth);
+        if (!allowed.ok) return allowed;
+      }
+    }
+    await code.save(digits);
     return { ok: true };
   }
 
@@ -412,11 +441,14 @@ export async function createStore(db: Db, now: () => number = Date.now) {
     month: () => days(30),
     streak,
     checkSchedule,
+    codeStatus: code.status,
+    checkCode: code.check, // a right code returns a proof for one change: pass it as { code: proof }
     // writing, each checked against the rules first
     permit,
     finishSetup,
     setMode,
     setGoal,
+    setCode,
     saveSchedule,
     deleteSchedule,
     pairKey,

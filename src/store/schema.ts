@@ -56,9 +56,14 @@ const MIGRATIONS: readonly string[] = [V1];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
 
-export async function migrate(db: Db): Promise<void> {
+/** 0 for a lang.db that was just made (a new install), else the version it was migrated to. */
+export async function schemaVersion(db: Db): Promise<number> {
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version', []);
-  const from = row?.user_version ?? 0;
+  return row?.user_version ?? 0;
+}
+
+export async function migrate(db: Db): Promise<void> {
+  const from = await schemaVersion(db);
   if (from > SCHEMA_VERSION) {
     throw new Error(`lang.db is at version ${from}, newer than this app's ${SCHEMA_VERSION}`);
   }

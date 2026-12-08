@@ -3,6 +3,7 @@
 // Runs in Jest (it uses the store); `node --test` runs the .mjs files beside it.
 import { issueCodeProof, spendCodeProof, type CodeProof } from '../../src/store/proofs';
 import { createStore, type Auth, type Store } from '../../src/store/store';
+import { memoryVault } from '../../src/store/testing/memoryVault';
 import { nodeDb } from '../../src/store/testing/nodeDb';
 
 const KEY = 'b'.repeat(64);
@@ -11,7 +12,7 @@ const TABLES = ['keys', 'schedules', 'blocks', 'emergency_uses', 'goal_changes',
 async function nha({ blocking }: { blocking: boolean }) {
   const db = nodeDb();
   let t = new Date(2027, 0, 4, 8).getTime();
-  const store = await createStore(db, () => t);
+  const store = await createStore(db, memoryVault(), () => t);
   await store.finishSetup('nha');
   await db.runAsync(`INSERT INTO keys (hash, kind, name, paired_at) VALUES (?, 'drop', 'Giọt nước', ?)`, [KEY, t]);
   const saved = await store.saveSchedule(
@@ -87,7 +88,7 @@ test('Nhà: no emergency unlocks, not even with a parent nearby', async () => {
 
 test('Tôi: ending a block early needs a paired key; a code proof is not a key', async () => {
   const db = nodeDb();
-  const store = await createStore(db, () => new Date(2027, 0, 4, 9).getTime());
+  const store = await createStore(db, memoryVault(), () => new Date(2027, 0, 4, 9).getTime());
   await store.finishSetup('toi');
   await store.startSession(null);
   expect(await store.endEarly({ code: issueCodeProof() })).toEqual({ ok: false, error: 'needs-key' });
