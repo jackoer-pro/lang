@@ -1,8 +1,49 @@
 // Expo app config. Values come from docs/TECH_STACK.md and docs/FRONTEND_GUIDELINES.md.
 // APP_VARIANT is set per build profile in eas.json; "development" adds the test coins' key list.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
-const variant = process.env.APP_VARIANT === 'development' ? 'development' : 'production';
+// `npm start` on the laptop serves the development build, so it is development unless told
+// otherwise. An EAS build must say which it is: a production build never gets the test coins.
+if (process.env.EAS_BUILD && !process.env.APP_VARIANT) throw new Error('APP_VARIANT is not set for this EAS build');
+const variant = process.env.APP_VARIANT === 'production' ? 'production' : 'development';
+
+interface KeyBatch {
+  batch: string;
+  keys: { h: string; k: string }[];
+}
+
+/**
+ * Merges the key list's batch files (BACKEND_STRUCTURE › The key list). Throws on a bad entry or
+ * a key in two batches, so a bad file stops the build. It lives here because Expo's config
+ * loader can't import TypeScript files; src/keys/list.test.ts tests it.
+ */
+export function mergeKeyBatches(batches: readonly KeyBatch[]): { h: string; k: 'drop' }[] {
+  const from = new Map<string, string>();
+  for (const b of batches) {
+    if (!Array.isArray(b?.keys)) throw new Error(`Key batch "${b?.batch}" has no keys array`);
+    for (const e of b.keys) {
+      if (!/^[0-9a-f]{64}$/.test(String(e?.h)) || e?.k !== 'drop') throw new Error(`Bad entry in key batch "${b.batch}"`);
+      if (from.has(e.h)) throw new Error(`A key is in both "${from.get(e.h)}" and "${b.batch}"`);
+      from.set(e.h, b.batch);
+    }
+  }
+  return [...from.keys()].sort().map((h) => ({ h, k: 'drop' }));
+}
+
+/** Every batch in src/keys/batches/, plus the 12 test coins (src/keys/dev.json) in development only. */
+export function readKeyList(projectRoot: string, withTestCoins: boolean) {
+  const dir = join(projectRoot, 'src/keys');
+  const read = (file: string) => JSON.parse(readFileSync(file, 'utf8')) as KeyBatch;
+  const batches = readdirSync(join(dir, 'batches'))
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => read(join(dir, 'batches', f)));
+  if (withTestCoins && existsSync(join(dir, 'dev.json'))) batches.push(read(join(dir, 'dev.json')));
+  return mergeKeyBatches(batches);
+}
 
 // Fixed for good once the Family Controls requests go in (grill Q65). The 3 Screen Time
 // extensions get `<bundle id>.<target>`, and all 4 share the App Group.
@@ -14,7 +55,7 @@ const appGroup = `group.${bundleIdentifier}`;
 const appleTeamId = '';
 const easProjectId = '';
 
-export default ({ config }: ConfigContext): ExpoConfig => ({
+export default ({ config, projectRoot }: ConfigContext): ExpoConfig => ({
   ...config,
   name: 'Lắng',
   slug: 'lang',
@@ -54,7 +95,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   extra: {
     variant,
     ...(easProjectId ? { eas: { projectId: easProjectId } } : {}),
-    // Step 4 fills this from src/keys/dev.json. Production builds never contain it (ADR 0002).
-    ...(variant === 'development' ? { devKeys: [] as string[] } : {}),
+    // Hashed chip IDs only (ADR 0002). Production builds never contain the test coins.
+    keyList: readKeyList(projectRoot, variant === 'development'),
   },
 });

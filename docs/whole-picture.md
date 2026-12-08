@@ -74,5 +74,5 @@ Shopee and TikTok Shop (batch 2) · payOS auto-confirm · Android · Nhóm bạn
 
 ## What I need from you
 1. **Family business:** who is the chủ hộ, roughly last year's revenue, and its current business lines. Then I tell you "use the family one" or "register your own".
-2. **The card:** A (drop only, poem printed inside) or B (drop only, no poem).
+2. ~~**The card:** A or B~~ Decided 2026-12-08: **A**, the drop plus a printed poem slip (grill Q66).
 3. **12-07:** the Apple account. Everything in track 1 waits on it.

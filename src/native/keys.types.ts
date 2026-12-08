@@ -11,5 +11,21 @@ export type ScanResult =
   | { status: 'paired' | 'already-paired' | 'not-paired'; key: ScannedKey }
   | { status: 'not-lang' | 'cancelled' | 'read-failed' };
 
-export type KeyChangeError = 'max-keys' | 'last-key' | 'blocked';
+/** A key on this phone (Cài đặt › Chìa Lắng). */
+export interface PairedKey {
+  id: number;
+  hash: string;
+  kind: KeyKind;
+  name: string;
+  pairedAt: number;
+}
+
+/**
+ * Why a key wasn't paired or removed: at most 2 keys; never the last one; not during a block;
+ * in Nhà only with a parent's key or the Mã bố mẹ; already on this phone; not on Lắng's list.
+ */
+export type KeyChangeError = 'max-keys' | 'last-key' | 'blocked' | 'needs-parent' | 'already-paired' | 'not-lang';
 export type KeyChangeResult = { ok: true } | { ok: false; error: KeyChangeError };
+
+/** A parent's (or, in Tôi, the owner's) say-so: a paired key's hash, or a right Mã bố mẹ (store.ts). */
+export type { Auth } from '@/store/store';

@@ -41,7 +41,7 @@ SQLite, migrated with `PRAGMA user_version`. Times are Unix milliseconds. A "day
 **Derived, never stored:**
 - **Focus time for a day** is the union of `blocks` intervals clipped to that day. A session during a schedule isn't counted twice, and a block past midnight is split between the two days. A block ended by `screen_time_off` counts nothing and uses one emergency unlock ([APP_FLOW](APP_FLOW.md#decision-points)).
 - **A day meets the goal** when its focus time is at least the goal in force at the end of that day (`goal_changes`), so changing the goal never rewrites past days.
-- **Lòng bền** is the number of days in a row that met the goal, up to today (today joins once it meets the goal). It ends on a missed day, and at `streak_broken_at`. An emergency unlock doesn't end it (rule 1). After 21 days the number keeps counting and the 21 circles stay full. **Best streak** is the longest such run.
+- **Lòng bền** is the number of days in a row that met the goal, up to today (today joins once it meets the goal). It ends on a missed day, and at `streak_broken_at`. An emergency unlock doesn't end it (rule 1). After 21 days the number keeps counting and the 21 circles stay full. **Best streak** is the longest such run. A day that met the goal still counts towards it if the streak broke later that day, so the best never goes down.
 - **Emergency unlocks left** = 3 minus the uses in the last 28 days. The refill date shown is the oldest of those uses plus 28 days.
 
 **Schedule runs are written by the app**, not the extension. On each open, Lắng fills in `blocks` rows for runs since the last open, from the schedules and the extension's event log. Schedules can't change during a block (rule 2), so this is exact.
@@ -59,7 +59,9 @@ SQLite, migrated with `PRAGMA user_version`. Times are Unix milliseconds. A "day
 ```
 
 - `h` = SHA-256 of `"lang-keys-v1:" + UID`, with the UID as uppercase hex and no separators (14 characters for NTAG213).
-- `npm run keys` builds a batch file from the packing read test's CSV. It rejects bad or repeated UIDs.
+- `npm run keys` builds a batch file from the packing read test's CSV. It rejects bad or repeated UIDs, and any already in another batch.
+- `app.config.ts` merges the batches into the app's config (`extra.keyList`) at build time; a bad entry or a chip in two batches stops the build.
+- A chip not on the list is `not-lang` even if it was paired before (a test coin from a development build, once a production build is installed).
 - The 12 test coins are in `src/keys/dev.json`, added only to `development` builds ([ADR 0002](adr/0002-only-lang-keys-pair.md)).
 
 ## API
@@ -68,7 +70,8 @@ SQLite, migrated with `PRAGMA user_version`. Times are Unix milliseconds. A "day
 | Module | Call | Returns |
 | --- | --- | --- |
 | `keys.ts` | `scan(purpose)`, where purpose is `pair`, `unlock` or `parent` | `paired`, `already-paired`, `not-paired`, `not-lang`, `cancelled` or `read-failed`, plus the key |
-| | `pair(key)`, `remove(id)` | Fails with `max-keys`, `last-key` or `blocked` |
+| | `list()` | The keys on this phone (Cài đặt › Chìa Lắng) |
+| | `pair(key, auth?)`, `remove(id, auth?)` | Fails with `max-keys`, `last-key`, `blocked`, `needs-parent`, `already-paired` or `not-lang`. The first key (Setup 3) needs no key or code; after that the rules for editing keys apply |
 | | `readChipDev()`, development builds only | The raw UID and its hash, for the iPhone test screen. `null` in release builds |
 | `blocking.ts` | `authStatus()`, `requestAuth()` | `approved`, `denied` or `not-determined` |
 | | `<ListPicker visible onClose>`, `listSummary()` | Apple's app picker as a sheet; the list's counts of apps, categories and websites (Apple never tells the app which ones) |

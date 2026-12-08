@@ -686,6 +686,8 @@ if [[ ! -d node_modules ]] || (( DRY_RUN )); then act npm ci; fi
 act npm run build:dev
 step "Open the link on the iPhone (or scan the QR code) → Install."
 step "On the iPhone: Settings → Privacy & Security → Developer Mode → On → restart → Turn On. iOS asks once for development builds."
+step "A development build loads the app from this laptop. Open a second Git Bash window in $(pwd) and run: npm start. Leave it running; if Windows asks, allow Node.js on private networks."
+step "Put the iPhone on the same Wi-Fi as the laptop, open Lắng, and tap this laptop's server in the list. Not listed? Stop npm start (Ctrl+C) and run: npx expo start --dev-client --tunnel"
 step "Open Lắng → Cài đặt → Màn thử iPhone, start a screen recording, and work through plan step 2's 6 checks."
 pause "Press Enter to finish."
 

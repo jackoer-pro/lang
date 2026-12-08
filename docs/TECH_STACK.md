@@ -67,7 +67,7 @@ Then this table drops the losing library, and ADR 0001 gets a line saying which 
 ## Environment variables
 | Name | What it's for | Where it's set | Secret? |
 | --- | --- | --- | --- |
-| `APP_VARIANT` | `development` adds the 12 test coins' list to the build (`app.config.ts` → `extra.devKeys`); `production` leaves it out | `eas.json` build profile | No |
+| `APP_VARIANT` | `development` adds the 12 test coins to the key list (`app.config.ts` → `extra.keyList`); `production` leaves them out. Unset means `development` on the laptop (`npm start` serves only the development build) and stops an EAS build | `eas.json` build profile | No |
 | `EXPO_TOKEN` | Only if a CI job runs EAS builds | CI secrets, never the repo | Yes |
 
 Nothing secret lives in the app: the salt for hashing chip IDs is in the binary and anyone can read it (it only keeps raw IDs out of the app). `credentials.json`, `*.p12`, `*.mobileprovision` and `certs/` are in `.gitignore`.
@@ -81,7 +81,7 @@ Nothing secret lives in the app: the salt for hashing chip IDs is in the binary 
 | `npm run lint` | `expo lint` |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run build:dev` | `npx eas-cli@28.1.1 build --profile development --platform ios`: the exact EAS CLI without adding it to the lockfile |
-| `npm run keys -- <uids.csv> <batch>` | Hashes a batch's chip IDs read at packing into `src/keys/batches/<batch>.json` |
+| `npm run keys -- <uids.csv> <batch \| dev>` | Hashes a batch's chip IDs read at packing into `src/keys/batches/<batch>.json` (`dev`: the test coins, `src/keys/dev.json`). Rejects, by line, a row that isn't a UID, repeats an earlier row or is in another batch, and writes the rest. Exit 0 all written, 1 some rejected, 2 nothing written |
 | `node --test "tests/security/**/*.test.mjs"` | The abuse tests (also in CI) |
 | `bash scripts/signing-guide.sh` | On the owner's Windows laptop (Git Bash): Apple enrolment → App Group, 4 App IDs, the 4 Family Controls requests, the iPhone, the key and `.p12`, 4 development profiles, `credentials.json`, the two public IDs into `app.config.ts`, then `npm run build:dev`. `--dry-run` shows every stage; `--self-test` checks its file steps (also in `tests/security/`) |
 | `node scripts/site-csp.mjs` | Rewrites `site/_headers` after the site's inline script or style changes |
