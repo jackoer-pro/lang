@@ -59,7 +59,9 @@ SQLite, migrated with `PRAGMA user_version`. Times are Unix milliseconds. A "day
 ```
 
 - `h` = SHA-256 of `"lang-keys-v1:" + UID`, with the UID as uppercase hex and no separators (14 characters for NTAG213).
-- `npm run keys` builds a batch file from the packing read test's CSV. It rejects bad or repeated UIDs.
+- `npm run keys` builds a batch file from the packing read test's CSV. It rejects bad or repeated UIDs, and any already in another batch.
+- `app.config.ts` merges the batches into the app's config (`extra.keyList`) at build time; a bad entry or a chip in two batches stops the build.
+- A chip not on the list is `not-lang` even if it was paired before (a test coin from a development build, once a production build is installed).
 - The 12 test coins are in `src/keys/dev.json`, added only to `development` builds ([ADR 0002](adr/0002-only-lang-keys-pair.md)).
 
 ## API
@@ -68,7 +70,8 @@ SQLite, migrated with `PRAGMA user_version`. Times are Unix milliseconds. A "day
 | Module | Call | Returns |
 | --- | --- | --- |
 | `keys.ts` | `scan(purpose)`, where purpose is `pair`, `unlock` or `parent` | `paired`, `already-paired`, `not-paired`, `not-lang`, `cancelled` or `read-failed`, plus the key |
-| | `pair(key)`, `remove(id)` | Fails with `max-keys`, `last-key` or `blocked` |
+| | `list()` | The keys on this phone (Cài đặt › Chìa Lắng) |
+| | `pair(key, auth?)`, `remove(id, auth?)` | Fails with `max-keys`, `last-key`, `blocked`, `needs-parent`, `already-paired` or `not-lang`. The first key (Setup 3) needs no key or code; after that the rules for editing keys apply |
 | | `readChipDev()`, development builds only | The raw UID and its hash, for the iPhone test screen. `null` in release builds |
 | `blocking.ts` | `authStatus()`, `requestAuth()` | `approved`, `denied` or `not-determined` |
 | | `<ListPicker visible onClose>`, `listSummary()` | Apple's app picker as a sheet; the list's counts of apps, categories and websites (Apple never tells the app which ones) |

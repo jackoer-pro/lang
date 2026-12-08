@@ -65,7 +65,7 @@ Today they use:
 | Mac and Windows app | Later | Laptops have no NFC and the drop has no QR, so the unlock method is still to be decided |
 
 ## 5. Smallest version
-- **The box:** **the drop, the only Lắng key** (grill Q64, 2026-12-06: the card is gone). It stays on the desk. It is the same box for everyone; in "Cho con" the parent keeps it. A replacement drop is sold separately and pairs as a second key (up to 2 per phone). Whether a printed poem slip goes in the box is still open.
+- **The box:** **the drop, the only Lắng key** (grill Q64, 2026-12-06: the card is gone). It stays on the desk. It is the same box for everyone; in "Cho con" the parent keeps it. A replacement drop is sold separately and pairs as a second key (up to 2 per phone). A printed poem slip (paper, no chip) goes in the box with it (grill Q66).
   - ~~**The card**~~ (removed 2026-12-06, kept for the record) (54 × 85.6 mm, PVC with an NTAG213 inlay): the front is an ink picture of a water jar (lu nước) with a coconut-shell ladle under old eaves, with a small brush "LẮNG" (the temporary wordmark). The back has the 4-line poem, "Chủ tịch Hồ Chí Minh · 1951" and one seal. No App Store line, no 21-day pledge: the 21-day goal lives in the app. The picture is AI-made for now and labelled "Ảnh minh họa" in photos; a commissioned picture can replace it in January.
   - **The drop:** **one solid block**, a stock rounded-square NFC tag, ~45 × 45 mm, 5–10 mm thick, NTAG213, in stone colour, with no seam and nothing to assemble. The face follows the owner's reference board: the drop, its ripple, and one wide, soft **S-wave** that wraps the right end of the brush "LẮNG", sweeps under it and runs off the edge. The S stands for Vietnam's S-shaped land (*dải đất hình chữ S*). All in raised UV print; the wave is a soft height gradient (2.5D texture UV print from a greyscale height map), so real samples will be shallower than the photos. The photos are retouched from that AI board, so the main and front views look thicker than the real tag; the side view is slimmed to ~10 mm. No QR, no light, no port, no mould.
 - **iPhone only** (iOS 16.4+, Expo SDK 58's minimum; the spike may raise it), with every Must feature.
@@ -123,7 +123,7 @@ Today they use:
 - **Privacy:** VN personal data law in force since 2026-01-01. The app sends nothing off the phone. The pre-order form collects name, phone and address with a separate consent tick ([L5](launch-steps.md)).
 - **Copying:** only Lắng keys pair, so a sticker doesn't work. Someone with a special clone chip can still copy one key's ID (Brick has the same limit); the registered word mark is our tool against copies sold on Shopee. Our edge is brand, design, Vietnamese UX and distribution.
 - **Tết (6 Feb 2027):** factories and print shops close. Order the drops on "go", print by ~01-28, promise delivery late February. See [launch-plan.md](launch-plan.md).
-- **Hardware:** the user sources the drop in January from samples (and, with option A, the printed poem slip); NFC must read through the drop's thickness (test T1).
+- **Hardware:** the user sources the drop in January from samples (and the printed poem slip); NFC must read through the drop's thickness (test T1).
 - **Small batch:** at ~50 boxes each costs ~66k instead of ~40k, and a drop supplier may insist on 100 pieces. The pilot loses about 4.6M in cash by design: it buys feedback and videos.
 - **Test devices:** the user's iPhone 13 on iOS 18. Test on more iPhones before the batch.
 

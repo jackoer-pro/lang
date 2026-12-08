@@ -10,6 +10,7 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "build:dev": "npx --yes eas-cli@28.1.1 build --profile development --platform ios",
+    "keys": "node scripts/keys.mjs",
     "postinstall": "patch-package"
   },
   "dependencies": {

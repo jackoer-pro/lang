@@ -3,15 +3,25 @@
 import Constants from 'expo-constants';
 import NfcManager, { NfcTech } from 'react-native-nfc-manager';
 
-import { hashUid } from './keyHash';
-import type { KeyChangeResult, ScannedKey, ScanPurpose, ScanResult } from './keys.types';
+import { createKeyring, type Keyring } from '@/keys/keyring';
+import { appKeyList } from '@/keys/list';
+import { openStore } from '@/store/open';
 
-export type { KeyChangeError, KeyChangeResult, KeyKind, ScannedKey, ScanPurpose, ScanResult } from './keys.types';
+import { hashUid } from './keyHash';
+import type { Auth, KeyChangeResult, PairedKey, ScannedKey, ScanPurpose, ScanResult } from './keys.types';
+
+export type { Auth, KeyChangeError, KeyChangeResult, KeyKind, PairedKey, ScannedKey, ScanPurpose, ScanResult } from './keys.types';
 
 const SHEET_TEXT = 'Đặt giọt nước sát mép trên iPhone';
 const isDevelopmentBuild = Constants.expoConfig?.extra?.variant === 'development';
 
 let started = false;
+let keyring: Promise<Keyring> | null = null;
+
+function ring(): Promise<Keyring> {
+  keyring ??= openStore().then((store) => createKeyring(store, appKeyList()));
+  return keyring;
+}
 
 /** One read: the raw UID stays inside this file unless this is a development build. */
 async function readUid(): Promise<string | 'cancelled' | 'read-failed'> {
@@ -33,24 +43,25 @@ async function readUid(): Promise<string | 'cancelled' | 'read-failed'> {
   }
 }
 
-/** Step 2 gives the chip's hash; step 4 checks it against the key list and the paired keys. */
-export async function scan(_purpose: ScanPurpose): Promise<ScanResult> {
+/** One scan: the chip's hash, checked against Lắng's list and then the keys on this phone. */
+export async function scan(purpose: ScanPurpose): Promise<ScanResult> {
   const uid = await readUid();
   if (uid === 'cancelled' || uid === 'read-failed') return { status: uid };
-  try {
-    const key: ScannedKey = { hash: await hashUid(uid), kind: 'drop' };
-    return { status: 'not-paired', key };
-  } catch {
-    return { status: 'not-lang' };
-  }
+  const hash = await hashUid(uid).catch(() => null); // not a chip UID at all
+  return (await ring()).classify(hash, purpose);
 }
 
-export async function pair(_key: ScannedKey): Promise<KeyChangeResult> {
-  return { ok: false, error: 'blocked' };
+/** The keys on this phone, for Cài đặt › Chìa Lắng. */
+export async function list(): Promise<PairedKey[]> {
+  return (await openStore()).keys();
 }
 
-export async function remove(_id: number): Promise<KeyChangeResult> {
-  return { ok: false, error: 'blocked' };
+export async function pair(key: ScannedKey, auth?: Auth): Promise<KeyChangeResult> {
+  return (await ring()).pair(key, auth);
+}
+
+export async function remove(id: number, auth?: Auth): Promise<KeyChangeResult> {
+  return (await ring()).remove(id, auth);
 }
 
 export async function readChipDev(): Promise<{ uid: string; hash: string } | null> {

@@ -2,6 +2,7 @@
 // derived numbers (days, streak, emergency unlocks) and every rule, checked here before anything
 // is saved. Screens never write SQL. Open it on the phone with open.ts; tests pass testing/nodeDb.
 import type { BlockEndReason, SessionLength } from '@/native/blocking.types';
+import type { KeyChangeError, KeyKind, PairedKey } from '@/native/keys.types';
 
 import type { Bind, Db } from './db';
 import { spendCodeProof, type CodeProof } from './proofs';
@@ -100,7 +101,12 @@ const toSchedule = (r: ScheduleRowDb): Schedule => ({
 });
 
 const refused = (error: Refusal): Refused => ({ ok: false, error });
+const keyRefused = (error: KeyChangeError) => ({ ok: false, error }) as const;
 const SESSION_LENGTHS: readonly SessionLength[] = [null, 30, 60, 120];
+
+/** At most 2 keys (BACKEND_STRUCTURE › Validation), named in this order. */
+export const MAX_KEYS = 2;
+const KEY_NAMES = ['Giọt nước', 'Giọt nước 2'] as const;
 
 export type Store = Awaited<ReturnType<typeof createStore>>;
 
@@ -192,6 +198,13 @@ export async function createStore(db: Db, now: () => number = Date.now) {
     return streaks(list, breaks);
   }
 
+  async function keys(): Promise<PairedKey[]> {
+    const rows = await all<{ id: number; hash: string; kind: KeyKind; name: string; paired_at: number }>(
+      'SELECT id, hash, kind, name, paired_at FROM keys ORDER BY paired_at, id',
+    );
+    return rows.map((r) => ({ id: r.id, hash: r.hash, kind: r.kind, name: r.name, pairedAt: r.paired_at }));
+  }
+
   // ── Permission ─────────────────────────────────────────────────────────
 
   /** Checks a key against the paired keys, and spends a code proof. Anything else is no proof. */
@@ -277,6 +290,40 @@ export async function createStore(db: Db, now: () => number = Date.now) {
     return { ok: true };
   }
 
+  /**
+   * Pairs a key that keys.ts has checked against Lắng's list. The first key (Setup 3) needs no
+   * say-so, since there is nothing to prove it with; after that, the rules for editing keys apply.
+   */
+  async function pairKey(
+    key: { hash: string; kind: KeyKind },
+    auth?: Auth,
+  ): Promise<Done<{ id: number; name: string }> | { ok: false; error: KeyChangeError }> {
+    const paired = await keys();
+    const s = await situation();
+    if (paired.length === 0) {
+      if (s.blocking) return keyRefused('blocked');
+    } else {
+      const no = refusal('edit-lists', s, await verify(auth));
+      if (no === 'blocked' || no === 'needs-parent') return keyRefused(no);
+    }
+    if (paired.some((k) => k.hash === key.hash)) return keyRefused('already-paired');
+    if (paired.length >= MAX_KEYS) return keyRefused('max-keys');
+    const name = paired.some((k) => k.name === KEY_NAMES[0]) ? KEY_NAMES[1] : KEY_NAMES[0];
+    const r = await run('INSERT INTO keys (hash, kind, name, paired_at) VALUES (?, ?, ?, ?)', [key.hash, key.kind, name, now()]);
+    return { ok: true, id: r.lastInsertRowId, name };
+  }
+
+  /** Removes a key when nothing is blocked, but never the last one (APP_FLOW rule 4). */
+  async function removeKey(id: number, auth?: Auth): Promise<Done | { ok: false; error: KeyChangeError }> {
+    const no = refusal('edit-lists', await situation(), await verify(auth));
+    if (no === 'blocked' || no === 'needs-parent') return keyRefused(no);
+    const paired = await keys();
+    if (!paired.some((k) => k.id === id)) throw new Error(`No key ${id}`);
+    if (paired.length === 1) return keyRefused('last-key');
+    await run('DELETE FROM keys WHERE id = ?', [id]);
+    return { ok: true };
+  }
+
   async function startSession(minutes: SessionLength): Promise<Done<{ id: number }> | Refused> {
     if (!SESSION_LENGTHS.includes(minutes)) throw new RangeError(`Not a session length: ${minutes}`);
     const no = refusal('start-session', { ...(await situation()), sessionMinutes: minutes }, 'none');
@@ -355,6 +402,7 @@ export async function createStore(db: Db, now: () => number = Date.now) {
   return {
     // reading
     settings,
+    keys,
     schedules,
     activeBlocks,
     emergency,
@@ -371,6 +419,8 @@ export async function createStore(db: Db, now: () => number = Date.now) {
     setGoal,
     saveSchedule,
     deleteSchedule,
+    pairKey,
+    removeKey,
     startSession,
     recordScheduleRun,
     endEarly,

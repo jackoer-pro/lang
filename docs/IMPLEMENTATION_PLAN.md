@@ -94,11 +94,11 @@
 
 | # | Given / when | Then I see | Check by | Status |
 | --- | --- | --- | --- | --- |
-| 1 | `npm run keys -- coins.csv dev` with a bad and a repeated UID | Both rejected; the rest hashed into JSON | Script test | ☐ |
-| 2 | A sticker's UID / a test coin in a production build / a 3rd key | `not-lang` / `not-lang` / `max-keys` | `tests/security/keys.test.ts` | ☐ |
-| 3 | Pairing a paired key; removing the last key | "Chìa này đã được ghép rồi"; refused | `keys.test.ts` | ☐ |
+| 1 | `npm run keys -- coins.csv dev` with a bad and a repeated UID | Both rejected; the rest hashed into JSON | Script test | ✅ `tests/security/keys-script.test.mjs` 4 of 4: "line 3: not a chip UID", "line 4: repeats line 2", exit 1, 2 keys written with the app's own hash; no raw UID in the file; a chip in another batch rejected; a wrong command writes nothing |
+| 2 | A sticker's UID / a test coin in a production build / a 3rd key | `not-lang` / `not-lang` / `max-keys` | `tests/security/keys.test.ts` | ✅ 4 of 4, through `app.config.ts`'s real key list: sticker `not-lang` for every scan and refused by `pair`; the coin pairs in development, `not-lang` in production, also when paired before; 3rd key "Tối đa 2 chìa" |
+| 3 | Pairing a paired key; removing the last key | "Chìa này đã được ghép rồi"; refused | `keys.test.ts` | ✅ 3 of 3: `already-paired` with that message and nothing changed; `last-key`; with two keys one can go and a new one takes its name. Also: no key change during a block; in Nhà only with a parent's key or code |
 
-- **Status:** ☐
+- **Status:** ✅ 2026-12-08 (built early, while step 3 waits on `schedulesOverlap`)
 
 ## Step 5: Mã bố mẹ
 - **When / who:** 12-22 · Me
@@ -162,5 +162,5 @@ Each step lists the APP_FLOW section, the boards and the tests it must pass. Eac
 - **When / who:** submit ~02-01, release ~02-10 · You submit; I prepare the text, screenshots and the review video script (B8)
 - **Expected results:**
   1. Live in the VN App Store before the first box ships. ☐
-  2. The pilot batch's chip IDs, read at packing, are in an update that is live before shipping. Every packed drop and card shows "paired" on a release build. ☐
+  2. The pilot batch's chip IDs, read at packing, are in an update that is live before shipping. Every packed drop shows "paired" on a release build. ☐
 - **Status:** ☐
