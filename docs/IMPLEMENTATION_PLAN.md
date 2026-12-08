@@ -81,10 +81,10 @@
 | 2 | Goal changed from 2 to 3 hours today | Yesterday still judged at 2 hours | `store.test.ts › goal history` | ✅ 2 of 2: 150 minutes met on 5 January (goal 120), not met on 6 January (goal 180); goals outside 1–8 whole hours refused |
 | 3 | An emergency unlock today / Screen Time switched off | Streak kept / streak ended and one unlock used | `store.test.ts › streak` | ✅ 4 of 4: 4 kept after an unlock; 0 after Screen Time off, best stays 4, unlocks 3 → 1; a missed day; today joins once met |
 | 4 | 3 unlocks used on day 1, 10, 20 | 0 left; 1 back on day 29 | `store.test.ts › emergency` | ✅ 2 of 2: 0 left, back 29 January; a 4th refused (`none-left`); 1 left on 29 January 00:00, not at 28 January 23:59 |
-| 5 | CN 22:00 → 06:00 against T2 05:00 → 07:00 | Overlap; Lưu disabled with "Trùng giờ với lịch …" | `store.test.ts › overlap` | ☐ Waiting on `schedulesOverlap` (your part): the test and 12 cases are written and fail until it is |
+| 5 | CN 22:00 → 06:00 against T2 05:00 → 07:00 | Overlap; Lưu disabled with "Trùng giờ với lịch …" | `store.test.ts › overlap` | ✅ "Trùng giờ với lịch Giờ ngủ", save refused, 1 schedule kept; plus `schedulesOverlap` 12 of 12 both ways round (week wrap CN → T2, touching ends, two overnight runs, nearly 24 hours) |
 | 6 | Each Nhà action without a key or code | Refused by `store.ts` | `tests/security/permissions.test.ts` | ✅ 46 of 46: 7 Nhà actions refused with no proof, an unknown tag, SQL as a key and a made-up code proof, with every table unchanged; allowed with a key or a right code, which is then spent |
 
-- **Status:** ◐ 2026-12-06: 5 of 6 rows ✅; row 5 waits on `schedulesOverlap`. Rules settled while building (BACKEND_STRUCTURE): the best streak never goes down; with 0 unlocks left, switching off Screen Time ends the streak without a use; unlocks return at the start of the calendar day 28 days on; Tuần and Tháng are the last 7 and 30 days; one right Mã bố mẹ allows one change; no new session while a block is on
+- **Status:** ✅ 2026-12-08: 6 of 6 rows. `schedulesOverlap` was written by me at the user's request (12-08), to turn CI green. Rules settled while building (BACKEND_STRUCTURE): the best streak never goes down; with 0 unlocks left, switching off Screen Time ends the streak without a use; unlocks return at the start of the calendar day 28 days on; Tuần and Tháng are the last 7 and 30 days; one right Mã bố mẹ allows one change; no new session while a block is on
 
 ## Step 4: Lắng keys
 - **When / who:** 12-20 → 12-21 · Me
