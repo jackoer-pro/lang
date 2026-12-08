@@ -78,6 +78,7 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 - The child can start **timed** sessions only (rule 3).
 - Schedules run as above, but **only the parent's keys or the Mã bố mẹ** end one early ("Bố mẹ chạm giọt nước để mở", or "Nhập mã bố mẹ"). No emergency unlocks.
 - Changing the block list, schedules, goal, keys or Tôi / Con first asks for a parent's key or the Mã bố mẹ ("Cần chìa hoặc mã bố mẹ"). The code is changed in Cài đặt the same way.
+- Switching Con → Tôi deletes the Mã bố mẹ. Switching back to Con asks for a new one, as on Setup 5 (user, 2026-12-08).
 
 ### Lost keys (no remote unlock: there is no server)
 - **One of two drops lost:** the other still works. Remove the lost one in Cài đặt when nothing is blocked.
@@ -96,7 +97,7 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 | "Thêm lịch" | 3 schedules exist | Hidden; "Tối đa 3 lịch" stays |
 | "Mở khẩn cấp" | Tôi with ≥ 1 left / 0 left / Nhà | Shown / disabled with the refill date / not shown |
 | Any change in Nhà | A parent's key, the Mã bố mẹ, or neither | Key or code first; an unknown tag or a wrong code changes nothing |
-| Mã bố mẹ | Right / wrong / switched off | Wrong: "Sai mã. Còn 4 lần thử" (3, 2, 1) and the boxes clear. **5 wrong in a row switch the code off:** "Sai 5 lần nên mã đã khóa. Bố mẹ chạm giọt nước để mở lại." A parent's key still works and switches the code back on; a right code resets the count. No waits, so changing the clock changes nothing |
+| Mã bố mẹ | Right / wrong / switched off | Wrong: "Sai mã. Còn 4 lần thử" (3, 2, 1) and the boxes clear. **5 wrong in a row switch the code off:** "Sai 5 lần nên mã đã khóa. Bố mẹ chạm giọt nước để mở lại." A parent's key still works and switches the code back on, whatever it was scanned for; a right code resets the count. No waits, so changing the clock changes nothing |
 | Screen Time access | Switched off in iOS Settings | Next open: a banner to allow it again. If a block was on, it counts as one emergency unlock and the Lòng bền streak ends |
 | Khóa chặt hơn | iOS ≥ 26.4 or older | Older: the guide's first step is "update iOS" |
 | Device | Has NFC (iPhone) / none (iPad) | No NFC: Setup 3 says Lắng needs an iPhone, and stops |

@@ -5,6 +5,7 @@ import { createKeyring, keyChangeMessage, scanMessage } from '../../src/keys/key
 import { toKeyList } from '../../src/keys/list';
 import { issueCodeProof } from '../../src/store/proofs';
 import { createStore, type Store } from '../../src/store/store';
+import { memoryVault } from '../../src/store/testing/memoryVault';
 import { nodeDb } from '../../src/store/testing/nodeDb';
 
 // SHA-256("lang-keys-v1:" + UID) for made-up chips, as scripts/keys.mjs writes them. gitleaks:allow
@@ -36,7 +37,7 @@ function configKeyList(variant: 'development' | 'production'): unknown {
 
 async function phone(variant: 'development' | 'production' = 'production', mode: 'toi' | 'nha' = 'toi') {
   let t = new Date(2027, 0, 4, 8).getTime();
-  const store = await createStore(nodeDb(), () => t);
+  const store = await createStore(nodeDb(), memoryVault(), () => t);
   const ring = createKeyring(store, toKeyList(configKeyList(variant)));
   const tick = () => (t += 60_000);
   return { store, ring, tick, setup: async () => store.finishSetup(mode) };
@@ -70,9 +71,10 @@ describe('row 2: only Lắng keys, at most 2', () => {
 
   test('a paired test coin stops working once a production build is installed over it', async () => {
     const db = nodeDb();
-    const devStore = await createStore(db);
+    const vault = memoryVault();
+    const devStore = await createStore(db, vault);
     await createKeyring(devStore, toKeyList(configKeyList('development'))).pair({ hash: TEST_COIN, kind: 'drop' });
-    const prodRing = createKeyring(await createStore(db), toKeyList(configKeyList('production')));
+    const prodRing = createKeyring(await createStore(db, vault), toKeyList(configKeyList('production')));
     expect(await prodRing.classify(TEST_COIN, 'unlock')).toEqual({ status: 'not-lang' });
   });
 

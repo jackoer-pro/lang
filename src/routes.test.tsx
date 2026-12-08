@@ -27,7 +27,7 @@ describe('routes', () => {
     await renderRouter(appDir, { initialUrl: url });
     expect(await screen.findByRole('header', { name: title })).toBeOnTheScreen();
     expect(screen).toHavePathname(url);
-  });
+  }, 30_000); // the first one loads the whole app: over 5 s on a cold Windows run
 
   test('the first route opens the Lắng tab', async () => {
     await renderRouter(appDir, { initialUrl: '/' });

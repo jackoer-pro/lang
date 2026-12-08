@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -49,8 +49,9 @@ test('Claude is denied reading secret files', () => {
 });
 
 test('the pre-commit secret scan is in the repo and executable', () => {
-  const hook = new URL('.githooks/pre-commit', root);
-  assert.ok(statSync(hook).mode & 0o111, 'chmod +x .githooks/pre-commit');
+  // Git's recorded mode, which every checkout gets; Windows has no executable bit on disk.
+  const mode = execFileSync('git', ['ls-files', '-s', '.githooks/pre-commit'], { cwd: root, encoding: 'utf8' }).split(' ')[0];
+  assert.equal(mode, '100755', 'git update-index --chmod=+x .githooks/pre-commit');
   assert.match(read('.githooks/pre-commit'), /gitleaks git --pre-commit --staged/);
 });
 

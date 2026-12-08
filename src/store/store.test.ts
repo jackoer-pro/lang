@@ -3,6 +3,7 @@
 import { schedulesOverlap, type ScheduleTimes } from './overlap';
 import { scheduleMessage, type Mode, type ScheduleInput } from './rules';
 import { createStore, type Store } from './store';
+import { memoryVault } from './testing/memoryVault';
 import { nodeDb } from './testing/nodeDb';
 
 const KEY = 'a'.repeat(64);
@@ -14,7 +15,7 @@ const jan = (day: number, h = 0, m = 0) => new Date(2027, 0, day, h, m).getTime(
 async function open(mode: Mode = 'toi') {
   const db = nodeDb();
   let t = jan(1, 8);
-  const store = await createStore(db, () => t);
+  const store = await createStore(db, memoryVault(), () => t);
   await store.finishSetup(mode);
   await db.runAsync(`INSERT INTO keys (hash, kind, name, paired_at) VALUES (?, 'drop', 'Giọt nước', ?)`, [KEY, t]);
   const at = (ms: number) => {
@@ -264,9 +265,10 @@ describe('schedule rules', () => {
 describe('lang.db', () => {
   test('opening twice keeps the data (migrations run once)', async () => {
     const db = nodeDb();
-    const first = await createStore(db, () => jan(1, 8));
+    const vault = memoryVault();
+    const first = await createStore(db, vault, () => jan(1, 8));
     await first.finishSetup('nha');
-    const second = await createStore(db, () => jan(1, 9));
+    const second = await createStore(db, vault, () => jan(1, 9));
     expect(await second.settings()).toMatchObject({ mode: 'nha', setupDoneAt: jan(1, 8) });
     expect(await db.getFirstAsync('PRAGMA user_version', [])).toEqual({ user_version: 1 });
   });

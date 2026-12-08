@@ -1,2 +1,4 @@
-# Shell scripts run in Git Bash on Windows too: a CRLF checkout breaks them on line 1.
-*.sh text eol=lf
+# LF for every text file on every machine, as on CI and Cloudflare. On Windows a CRLF checkout
+# breaks shell scripts on line 1 (Git Bash, the pre-commit hook) and gives the site's inline
+# script other CSP hashes than the live site (scripts/site-csp.mjs).
+* text=auto eol=lf

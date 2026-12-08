@@ -11,7 +11,7 @@
 // UIDs are hashed exactly as the app does (src/native/keyHash.ts); raw UIDs are never written.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PREFIX = 'lang-keys-v1:';
@@ -48,7 +48,8 @@ function main([csvPath, name]) {
   const others = existsSync(batchesDir) ? readdirSync(batchesDir).filter((f) => f.endsWith('.json')).map((f) => join(batchesDir, f)) : [];
   for (const file of [...others, join(keysDir, 'dev.json')]) {
     if (file === out || !existsSync(file)) continue;
-    for (const e of JSON.parse(readFileSync(file, 'utf8')).keys ?? []) elsewhere.set(e.h, file.slice(keysDir.length + 1));
+    const shown = relative(keysDir, file).split(sep).join('/'); // batches/x.json on Windows too
+    for (const e of JSON.parse(readFileSync(file, 'utf8')).keys ?? []) elsewhere.set(e.h, shown);
   }
 
   const lines = readFileSync(csvPath, 'utf8').replace(/^﻿/, '').split(/\r?\n/);

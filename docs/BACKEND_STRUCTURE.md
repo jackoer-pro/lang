@@ -48,7 +48,9 @@ SQLite, migrated with `PRAGMA user_version`. Times are Unix milliseconds. A "day
 
 **The Keychain** holds two items, readable only while the phone is unlocked and never copied to another device:
 - `parentCode`: `v1:<16-byte salt hex>:<SHA-256(salt + code) hex>`.
-- `parentCodeTries`: `{ wrong }`, 0–5. At 5 the code is switched off: only a parent's key works, and it resets the count; a right code before then resets it too. Nothing depends on the clock (grill Q62).
+- `parentCodeTries`: `{ wrong }`, 0–5. At 5 the code is switched off: only a parent's key works, and any key the store accepts resets the count; a right code before then resets it too. Nothing depends on the clock (grill Q62). Each try is counted before the digits are compared, and tries run one at a time, so closing Lắng mid-check gains nothing.
+
+Switching to Tôi deletes both items; switching back to Con makes a new code. Before setup is finished the code can be made again freely; after that, changing it needs Nhà and a parent's key or the code.
 
 **Keychain items survive deleting the app on iOS**, so a first open with no `lang.db` deletes them before Setup 1.
 

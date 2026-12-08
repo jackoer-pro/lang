@@ -22,7 +22,8 @@ function loadWithVariant(variant: 'development' | 'production') {
   jest.doMock('@/store/open', () => {
     const { createStore } = require('@/store/store');
     const { nodeDb } = require('@/store/testing/nodeDb');
-    const store = createStore(nodeDb());
+    const { memoryVault } = require('@/store/testing/memoryVault');
+    const store = createStore(nodeDb(), memoryVault());
     return { openStore: () => store };
   });
   return require('./keys.ios') as typeof import('./keys.ios');

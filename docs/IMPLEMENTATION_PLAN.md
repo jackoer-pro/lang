@@ -108,11 +108,16 @@
 
 | # | Given / when | Then I see | Check by | Status |
 | --- | --- | --- | --- | --- |
-| 1 | Wrong code 1–4 times | "Sai mã. Còn 4 / 3 / 2 / 1 lần thử" | `tests/security/parent-code.test.ts` | ☐ |
-| 2 | A 5th wrong code, then the right code; then the clock moved or Lắng restarted | Still switched off; only a parent's key switches it back on | `parent-code.test.ts` | ☐ |
-| 3 | First open with no `lang.db` but old Keychain items | The items are deleted before Setup 1 | `parent-code.test.ts` | ☐ |
+| 1 | Wrong code 1–4 times | "Sai mã. Còn 4 / 3 / 2 / 1 lần thử"; no proof, nothing changes | `tests/security/parent-code.test.ts` | ✅ `row 1`: left 4, 3, 2, 1 with those four messages; the saved code unchanged; status still `on` |
+| 2 | A 5th wrong code, then the right code; then the clock moved or Lắng restarted | "Sai 5 lần nên mã đã khóa. Bố mẹ chạm giọt nước để mở lại."; still switched off; any parent's key the store accepts (for any Nhà action) switches it back on, with the count at 0 | `parent-code.test.ts` | ✅ 2 tests: the 5th is `off` with that message; the right code is `off`, also 30 days later and after a restart over the same Keychain; an unknown tag leaves it off; the key used to change the goal switches it on, and the next wrong code says 4 left |
+| 3 | First open with no `lang.db` but old Keychain items | The items are deleted before Setup 1 | `parent-code.test.ts` | ✅ 2 tests: both items gone and status `not-set`; if the Keychain can't be cleared, opening fails before `lang.db` is made, and the next open clears it |
+| 4 | The right code | One proof the store accepts once (e.g. ending a Nhà block); the wrong count back to 0 | `parent-code.test.ts` | ✅ after 3 wrong, the right code ends a Nhà session; the same proof is refused (`needs-parent`) on the next one; the next wrong code says 4 left |
+| 5 | Making or changing the code; switching Con → Tôi | Exactly 4 digits typed the same twice; changing it in Nhà needs a parent's key or the code; stored as `v1:salt:hash`, never the digits, readable only while unlocked, this device only. Switching to Tôi deletes the code (user, 12-08) | `parent-code.test.ts` | ✅ 10 tests: 3 or 5 digits, a letter, Arabic-Indic digits, a space and a mismatch refused with nothing saved; `v1:<32 hex>:<64 hex>` = SHA-256(salt + code), a new salt each time; no proof or an unknown tag refused, a key or a right code allowed; Tôi deletes both items, `setCode` in Tôi is `nha-only`, back in Con a new code is made; every `expo-secure-store` call passes `WHEN_UNLOCKED_THIS_DEVICE_ONLY` |
+| 6 | Lắng closed mid-check, or two checks at once | The wrong try is saved before the digits are compared, and checks run one at a time, so neither gives a free try | `parent-code.test.ts` | ✅ 4 tests: the log reads "save parentCodeTries" then "hash"; if the save fails nothing is compared and no proof is given; 6 checks at once give 4, 3, 2, 1, off, off; an unreadable count is `off`. Each of three deliberate breaks (no queue, compare first, no key reset) failed a test |
+| 7 | Standing checks | typecheck, lint, Jest and security tests pass; `expo-secure-store` exactly 58.0.3, as TECH_STACK lists | Command output | ⚠ On the laptop: `npm test` 158 of 158, `node --test` 19 of 19, typecheck and lint clean, `expo install --check` up to date, the lockfile adds only `expo-secure-store` 58.0.3. CI on Linux needs a push |
 
-- **Status:** ☐
+- **Learned:** on Windows `npm test` found 0 tests and still passed, and 6 security tests failed on CRLF and `\` paths; fixed the same day ([expect](expect/2026-12-08-windows-test-setup.md)). Rows 1–6 run against the Keychain stand-in; the real Keychain is checked on the iPhone with the Cài đặt screens (step 12, T8).
+- **Status:** ✅ 2026-12-08: rows 1–6; row 7 waits on CI
 
 ## Step 6: Components
 - **When / who:** 12-23 → 12-27 · Me
