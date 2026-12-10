@@ -19,14 +19,29 @@ describe('token contrast (WCAG)', () => {
     ['muted on bg', color.muted, color.bg, 5.1],
     ['muted on banner', color.muted, color.banner, 4.6],
     ['bg text on an ink button', color.bg, color.ink, 11.0],
+    // Step 6: the other pairs the components use.
+    ['text on surface (rows, inputs, cards)', color.text, color.surface, 13.6],
+    ['text on banner (banners, the segment track)', color.text, color.banner, 11.05],
+    ['muted on surface (row values, labels in cards)', color.muted, color.surface, 5.6],
+    ['ink on surface ("Đã tạo")', color.ink, color.surface, 12.15],
   ])('%s is %s:1 or more, and at least 4.5:1', (_name, fg, bg, documented) => {
     const ratio = contrast(fg, bg);
     expect(ratio).toBeGreaterThanOrEqual(4.5);
     expect(ratio).toBeCloseTo(documented, 1);
   });
 
-  test('past-day chart bars on surface are at least 3:1 (meaningful graphics)', () => {
-    expect(contrast(color.bar, color.surface)).toBeGreaterThanOrEqual(3);
+  test.each([
+    ['past-day chart bars on surface', color.bar, color.surface],
+    ['past-day chart bars on their track', color.bar, color.banner],
+    ['the stones still to cross (their outline) on surface', color.bar, color.surface],
+    ["today's bar, the goal line and the crossed stones on surface", color.ink, color.surface],
+  ])('%s are at least 3:1 (meaningful graphics)', (_name, fg, bg) => {
+    expect(contrast(fg, bg)).toBeGreaterThanOrEqual(3);
+  });
+
+  test('a disabled button (muted on border, 4.1:1) is exempt from 4.5:1 as an inactive control; its reason below is muted on bg', () => {
+    expect(contrast(color.muted, color.border)).toBeGreaterThanOrEqual(3);
+    expect(contrast(color.muted, color.bg)).toBeGreaterThanOrEqual(4.5);
   });
 
   test('no red: every token has more green than red minus a small margin', () => {

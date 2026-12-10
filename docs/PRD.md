@@ -76,7 +76,7 @@ Today they use:
   - iOS draws the NFC scan, the app picker and the block screen.
   - Full list: [grill](grill/2026-12-03-v1-plan.md#the-app-every-screen). Designs: [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci), rows "Ứng dụng v1".
 - **Brand:** the word "Lắng" in Vietnamese brush calligraphy and the one-line motif ([`design/brand/lang-motif.svg`](../design/brand/lang-motif.svg)). The current wordmark is temporary: the brush "LẮNG" traced from the owner's reference board, as a bold cut for small sizes and print ([`lang-brush-temp.svg`](../design/brand/lang-brush-temp.svg): site, card, app, the drop's print face) and a full cut with its dry-brush streaks for large uses ([`lang-brush-temp-full.svg`](../design/brand/lang-brush-temp-full.svg)). An ông đồ writes the real one in January.
-- **Colours:** stone, warm grey and charcoal. Red (đỏ son) appears once: the hand-pressed seal on the card's back, temporary until the calligrapher's own seal in January. None on the drop, site or app. AI product photos say "Ảnh minh họa" until the samples are photographed in January.
+- **Colours:** stone, warm grey and charcoal; in the app, Huế dark wood for what you press (2026-12-09). Red (đỏ son) appears once: the hand-pressed seal on the card's back, temporary until the calligrapher's own seal in January. None on the drop, site or app. AI product photos say "Ảnh minh họa" until the samples are photographed in January.
 - **No server.** The app runs entirely on the phone; the pre-order site is static on **Cloudflare Pages** (free, and shops are allowed; Vercel's free plan is for non-commercial use only and its Pro plan is $20 a month). Pre-orders go to a Google Form → Sheet with a VietQR deposit, so there is **no database**.
 
 ## 6. Prior art

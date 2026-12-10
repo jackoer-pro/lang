@@ -114,10 +114,10 @@
 | 4 | The right code | One proof the store accepts once (e.g. ending a Nhà block); the wrong count back to 0 | `parent-code.test.ts` | ✅ after 3 wrong, the right code ends a Nhà session; the same proof is refused (`needs-parent`) on the next one; the next wrong code says 4 left |
 | 5 | Making or changing the code; switching Con → Tôi | Exactly 4 digits typed the same twice; changing it in Nhà needs a parent's key or the code; stored as `v1:salt:hash`, never the digits, readable only while unlocked, this device only. Switching to Tôi deletes the code (user, 12-08) | `parent-code.test.ts` | ✅ 10 tests: 3 or 5 digits, a letter, Arabic-Indic digits, a space and a mismatch refused with nothing saved; `v1:<32 hex>:<64 hex>` = SHA-256(salt + code), a new salt each time; no proof or an unknown tag refused, a key or a right code allowed; Tôi deletes both items, `setCode` in Tôi is `nha-only`, back in Con a new code is made; every `expo-secure-store` call passes `WHEN_UNLOCKED_THIS_DEVICE_ONLY` |
 | 6 | Lắng closed mid-check, or two checks at once | The wrong try is saved before the digits are compared, and checks run one at a time, so neither gives a free try | `parent-code.test.ts` | ✅ 4 tests: the log reads "save parentCodeTries" then "hash"; if the save fails nothing is compared and no proof is given; 6 checks at once give 4, 3, 2, 1, off, off; an unreadable count is `off`. Each of three deliberate breaks (no queue, compare first, no key reset) failed a test |
-| 7 | Standing checks | typecheck, lint, Jest and security tests pass; `expo-secure-store` exactly 58.0.3, as TECH_STACK lists | Command output | ⚠ On the laptop: `npm test` 158 of 158, `node --test` 19 of 19, typecheck and lint clean, `expo install --check` up to date, the lockfile adds only `expo-secure-store` 58.0.3. CI on Linux needs a push |
+| 7 | Standing checks | typecheck, lint, Jest and security tests pass; `expo-secure-store` exactly 58.0.3, as TECH_STACK lists | Command output | ⚠ On the laptop: `npm test` 158 of 158, `node --test` 19 of 19, typecheck and lint clean, `expo install --check` up to date, the lockfile adds only `expo-secure-store` 58.0.3. ✅ CI on `main` after merging PR #25 (9642784): `app` and `security` both passed, 12-08 |
 
 - **Learned:** on Windows `npm test` found 0 tests and still passed, and 6 security tests failed on CRLF and `\` paths; fixed the same day ([expect](expect/2026-12-08-windows-test-setup.md)). Rows 1–6 run against the Keychain stand-in; the real Keychain is checked on the iPhone with the Cài đặt screens (step 12, T8).
-- **Status:** ✅ 2026-12-08: rows 1–6; row 7 waits on CI
+- **Status:** ✅ 2026-12-08: 7 of 7 rows (CI green on `main` after PR #25)
 
 ## Step 6: Components
 - **When / who:** 12-23 → 12-27 · Me
@@ -127,14 +127,23 @@
 
 | # | Given / when | Then I see | Check by | Status |
 | --- | --- | --- | --- | --- |
-| 1 | A component gallery at `/dev/gallery` (a development-only route, left out of iPhone builds; see APP_FLOW) | Every component and state from the table | Screenshots at 390 | ☐ |
-| 2 | Every text and background token pair used | Contrast ≥ 4.5:1 (bars ≥ 3:1) | `tokens.test.ts` | ☐ |
-| 3 | Font scale 1.35 | Rows grow; no text cut | Screen test | ☐ |
+| 1 | A component gallery at `/dev/gallery` (a development-only route, left out of iPhone builds; see APP_FLOW) | All 14 components from the table (the drop, chart and circles too; user, 12-09), each in every listed state, with its name and state above it | `gallery.test.tsx` + screenshot at 390 | ✅ `gallery.test.tsx`: the headers are "Thư viện" and the 14 names in order (the table has 14 rows, not 13). Each section shows its states with their names; the 390 screenshots show every one |
+| 2 | The gallery at 375, 390 and 430 wide | Same sizes and words as the boards (buttons 54 / 58, rows 52, radius 14 / 18); nothing cut, no sideways scroll | Web-preview screenshots beside the boards: I compare, you glance at the 390 one (user, 12-09) | ✅ / ⚠ In the web preview at 375 × 667, 390 × 844 and 430 × 932: page and scroller no wider than the screen, no text wider than its box, no console messages. Compared with App-Lich, App-TienBo, App-Lang-idle, App-Setup-3 / 5, Nha-CaiDat: buttons 54 / 58, rows 52, radius 14 / 18 match. Fixed on the way: "Đến khi chạm" was cut at 390 (chips now grow from their own width), and the web switch thumb was teal. Where the board and FRONTEND_GUIDELINES differ, the guidelines win: rows 15 / 500 (board 16 / 400), the segment track `banner` (board `border`), past bars `bar` (board `#B9B1A6`). ⚠ Your glance at the 390 one |
+| 3 | Every text and background token pair used | Contrast ≥ 4.5:1 (bars ≥ 3:1) | `tokens.test.ts` | ✅ `tokens.test.ts` 12 of 12: 8 text pairs ≥ 4.5:1 (lowest `muted` on `banner` 4.6), bars, today, goal line and circles ≥ 3:1 (`bar` 3.8). A disabled button (`muted` on `border`, 4.1:1) is an inactive control, exempt from 4.5:1; its reason below is `muted` on `bg` (5.1) |
+| 4 | Font scale 1.35 | Rows and buttons grow; no text cut | Screen test: every `Text` caps at 1.35×, rows use a minimum height, not a fixed one (automated; the iPhone check comes with the screens, user 12-09) | ✅ `gallery.test.tsx`: all 60+ texts and the name field cap at 1.35× (`AppText`); every button, tab and row uses `minHeight`, none a fixed height. The real iPhone check comes with the screens |
+| 5 | Every control | A Vietnamese label and a 44 × 44 target; switches and segments set their state; decorative drawings hidden from VoiceOver; the chart and circles are one image with a sentence ("5 trên 21 ngày") | `components.test.tsx` | ✅ `components.test.tsx` 24 tests + `gallery.test.tsx`: every button, tab and switch is labelled and ≥ 44 to the touch (segment chips 40 + 3 hit slop each side); segments are selected / not, switches checked / not; icons are hidden; step dots, drop, chart ("7 ngày qua: 5 ngày đạt mục tiêu 2 giờ") and circles ("5 trên 21 ngày") are one image each |
+| 6 | Reduce Motion on | The ripple stops; the numbers still change | Screen test | ✅ `components.test.tsx`: a read starts the ripple loop; with Reduce Motion on it never starts; still water never moves. (The countdown's numbers come with Emergency, step 10) |
+| 7 | A release build | `/dev/gallery` sends you to `/lang` | Routes test | ✅ `routes.test.tsx` › "/dev/gallery sends you to the Lắng tab" in a release build |
+| 8 | The placeholder screens and the tab bar | Use the new primary button and tab bar, so there is one of each in the code; they look as before (user, 12-09) | Screen tests + screenshot | ✅ `ScreenPlaceholder` uses `PrimaryButton`, the (tabs) layout uses `TabItem` and `tabBarStyle` from `src/ui/TabBar.tsx`; the 14 route tests pass and /lich at 390 looks as before |
+| 9 | Standing checks | typecheck, lint, Jest and security tests pass; CI `app` and `security` pass; no new dependency; no console errors | Command output, CI | ⚠ On the laptop: typecheck and lint clean, Jest 192 of 192, `node --test` 19 of 19, no new dependency (package.json unchanged). CI needs a push |
 
-- **Status:** ☐
+- **Learned:** the boards and FRONTEND_GUIDELINES disagreed in five places (row size, segment track, past bars, goal line, the drop's gradient); the guidelines won, and they now also list the segment size, the goal line and the drop's tones (12-09). The boards still show the old row size, segment track and past-bar colour.
+- **Status:** ✅ 2026-12-09: rows 1 and 3–8; row 2 waits on your glance, row 9 on CI
 
 ## Steps 7–12: The screens
 Each step lists the APP_FLOW section, the boards and the tests it must pass. Each runs in this order: web preview against the boards at 375, 390 and 430; screen tests; then **you** check the matching T-tests on the iPhone with a new development build.
+
+**Built ahead (2026-12-09, [cinematic look](expect/2026-12-09-cinematic-look.md)):** the Lắng tab and Tiến bộ screens in the Huế dawn look, with sample data and a pretend session (no NFC read, nothing blocked). Steps 8 and 11 keep the look and wire in the real reads, blocks and numbers.
 
 | Step | When | Screens and paths | Uses | Extra expected results |
 | --- | --- | --- | --- | --- |

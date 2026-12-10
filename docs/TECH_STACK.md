@@ -52,7 +52,7 @@ Then this table drops the losing library, and ADR 0001 gets a line saying which 
 - **Signing stays on the laptop:** the private key, the `.p12` (3DES + SHA-1 so macOS imports it), the 4 profiles and `credentials.json` live only in gitignored `certs/` and `credentials.json`. The certificate goes under `distributionCertificate` even for development: eas-cli 28.1.1 reads that key for every profile type and accepts Development profiles for `distribution: internal` (read in its source). `.gitattributes` keeps `*.sh` at LF so Git Bash can run them.
 - **Generated, not committed:** `ios/` and the extension sources in `targets/`, both rebuilt from the patched library at every prebuild (locally or on EAS).
 - No dependency that isn't listed here. Adding one means updating this file first, with the user's OK.
-- Versions are exact in `package.json` (no `^`, `~` or `latest`), and `package-lock.json` is committed. `npx expo install --check` must pass.
+- Versions are exact in `package.json` (no `^`, `~` or `latest`), and `package-lock.json` is committed. `npx expo install --check` must pass. CI runs it with `EXPO_OFFLINE=1`, against the installed `expo` package's own list, so Expo's newer patches come through Dependabot after its 7-day wait instead of turning CI red the day they come out (PR #26, 2026-12-10).
 - Upgrade the Expo SDK only as a planned step, never inside a feature.
 - Screen Time and NFC calls go through our own two modules (`src/native/blocking.ts`, `src/native/keys.ts`), so the library can change without touching screens.
 

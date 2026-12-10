@@ -2,7 +2,7 @@
 // Screens read every colour, size and font from here: no hex codes or font sizes inside screens.
 import type { TextStyle } from 'react-native';
 
-/** v1 is light only. Stone, warm grey and charcoal; no red anywhere in the app (PRD §5). */
+/** v1 is light only. Stone, warm grey and Huế dark wood; no red anywhere in the app (PRD §5). */
 export const color = {
   bg: '#F1ECE4',
   surface: '#FAF7F2',
@@ -10,12 +10,26 @@ export const color = {
   border: '#DDD5C9',
   text: '#2B2926',
   muted: '#68625B',
-  ink: '#34312D',
+  /** Huế dark wood (12-09): everything you press, today's bar, crossed stones. */
+  ink: '#3A2F28',
   bar: '#857D73',
   /** Decoration only (scan arcs, the goal line), never text. */
   line: '#B9B1A6',
-  /** Inside the drop and ripple drawing only, never for text. */
-  drop: { mid: '#7D756B', deep: '#5F584F', edge: '#857D73', light: '#FFFFFF' },
+  /** Inside the drop and ripple drawing only, never for text. The gradient stops are the board's. */
+  drop: {
+    mid: '#7D756B',
+    deep: '#5F584F',
+    edge: '#857D73',
+    light: '#FFFFFF',
+    glow: '#FDFCFA',
+    pale: '#E9E4DC',
+    stone: '#BDB5AA',
+    outline: '#6A635A',
+    shade: '#4E4842',
+    /** The rings on the pond: the water's own shadow and its lit edge. */
+    ring: '#4E625F',
+    ringLit: '#FFF7EC',
+  },
 } as const;
 
 /** Font family names as registered by useFonts() in src/app/_layout.tsx. */
@@ -46,6 +60,8 @@ export const type = {
   row: t(font.viet500, 15),
   small: t(font.viet400, 14, 1.55),
   label: t(font.viet600, 13),
+  segment: t(font.viet500, 14),
+  segmentActive: t(font.viet600, 14),
   tab: t(font.viet500, 12),
   tabActive: t(font.viet600, 12),
 } as const satisfies Record<string, TextStyle>;
@@ -88,6 +104,19 @@ export const size = {
   row: 52,
   input: 50,
   minTarget: 44,
+  segment: 40,
+  icon: 20,
+  rowIcon: 18,
+  codeBox: { width: 52, height: 58, dot: 12 },
+  stepDot: 8,
+  stepDotCurrent: 22,
+  chart: { height: 110, bar: 8, monthBar: 4, gutter: 36 },
+  stone: { width: 13, height: 9, milestone: 19 },
+  drop: 150,
+  /** The drop hanging under the eave on the Lắng tab. */
+  hangingDrop: 24,
+  /** assets/pond.jpg is painted at 390 × 460; the drop lands at x 265, 125 above the bottom. */
+  pond: { width: 390, height: 460, landX: 265, landFromBottom: 125 },
 } as const;
 
 /** Dynamic Type follows the phone up to 1.35× (FRONTEND_GUIDELINES › Accessibility). */
