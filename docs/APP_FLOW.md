@@ -12,8 +12,8 @@ Lắng v1, iPhone only. Built from the [PRD](PRD.md) §4–5, the [grill](grill/
 | Setup 3 · Pair (`App-Setup-3`) | `/setup/pair` | Setup | "Ghép giọt nước": scan the drop (the parent's drop, in Cho con) |
 | Setup 4 · Block list (`App-Setup-4`) | `/setup/list` | Setup | Pick apps, categories and websites in Apple's picker; daily goal shown (2 giờ) |
 | Setup 5 · Mã bố mẹ (`App-Setup-5-Con`) | `/setup/passcode` | Setup, Cho con only | The parent makes a 4-digit **Mã bố mẹ** for Lắng, then sets the same digits as the Apple Screen Time passcode (guide) |
-| **Lắng** tab (`App-Lang-idle`, `App-Lang-blocked`, `Nha-Lang-blocked`) | `/lang` | After setup | Idle: block list row, length, "Lắng lại", one status line. Blocked: elapsed or remaining time, how to open |
-| **Tiến bộ** tab (`App-TienBo`) | `/tien-bo` | After setup | Tuần / Tháng, today vs goal, 7-day chart, totals, best streak, Lòng bền x/21 (after 21 the number keeps counting and the circles stay full), "Chia sẻ" |
+| **Lắng** tab (`App-Lang-idle`, `App-Lang-blocked`, `Nha-Lang-blocked`) | `/lang` | After setup | The dawn pond picture on top. Idle: block list row, length, "Lắng lại", one status line. Blocked: "Đang lắng", elapsed or remaining time, what is blocked, how to open |
+| **Tiến bộ** tab (`App-TienBo`) | `/tien-bo` | After setup | Tuần / Tháng, today vs goal, 7-day chart, totals, best streak, Lòng bền x/21 as 21 stepping stones (after 21 the number keeps counting and every stone stays crossed), "Chia sẻ" |
 | **Lịch** tab (`App-Lich`) | `/lich` | After setup | Up to 3 schedules with on/off switches, the next start, "Thêm lịch" |
 | **Cài đặt** tab (`App-CaiDat`, `Nha-CaiDat`) | `/cai-dat` | After setup | Lắng keys (up to 2 drops), Mã bố mẹ (Nhà), daily goal, Tôi / Con, emergency count, help guides, Zalo support |
 | Schedule editor, sheet (`App-Lich-edit`) | `/lich/[id]` | From Lịch | Name, days, start, end; Lưu, Hủy, Xóa lịch |
@@ -85,6 +85,17 @@ The two help guides ("Khóa chặt hơn", "Gỡ chặn hoàn toàn") are steps i
 - **Tôi, both lost:** "Mở khẩn cấp" (5 minutes) frees the phone. With none left, switching Lắng off in iOS Settings frees it and ends the Lòng bền streak. Then buy a new box and pair its keys.
 - **Cho con, both lost:** the parent types the Mã bố mẹ. Code forgotten, or switched off after 5 wrong tries: the Apple Screen Time passcode lets the parent switch Lắng off, then set Lắng up again.
 - **Support (Zalo):** sends these steps as a ready message and helps pair the new keys. It can't unlock a phone from far away.
+
+## Words on the Lắng and Tiến bộ tabs (agreed 2026-12-09)
+As few words as the screen needs; the picture and the buttons say the rest. One word for blocking: **chặn**.
+
+| Where | Words |
+| --- | --- |
+| Lắng, idle | Lắng · Danh sách chặn, "6 ứng dụng · 2 web" · Đến khi chạm / 30 phút / 1 giờ / 2 giờ · **Lắng lại** · "Hôm nay 1 giờ 12 phút / 2 giờ · Lòng bền 5/21" |
+| Lắng, blocked | Đang lắng · the time ("0:42", or what's left in a timed session) · "Đang chặn 6 ứng dụng, 2 web" · **Chạm giọt nước để mở** · "Mở khẩn cấp · còn 3 lần" (Tôi only) |
+| Tiến bộ | Tiến bộ · Tuần / Tháng · Hôm nay, "1 giờ 12 phút", "Còn 48 phút là đủ 2 giờ" (or "Đã đủ 2 giờ") · "7 ngày qua" (Tháng: "30 ngày qua"), the goal line labelled "2 giờ" · Đã lắng · Chuỗi dài nhất · Lòng bền 5/21 · "Chỉ sợ lòng không bền." credited "Bác Hồ" · **Chia sẻ** |
+
+Dropped on 12-09: "Nước lắng thì trong." under the drop (the picture says it), "Đến khi chạm lại giọt nước" (the button says it), "Mục tiêu 2 giờ · còn 48 phút", "vạch đứt là mục tiêu", "Tổng đã lắng", "Mốc tiếp: 7 ngày" (the bigger stone shows it).
 
 ## Decision points
 | Where | Branches on | Then |

@@ -1,11 +1,13 @@
-// A stand-in for a screen that a later plan step builds. It already uses the real tokens and
-// fonts, so the skeleton shows the type scale and colours on every route.
+// A stand-in for a screen that a later plan step builds. It already uses the real tokens, fonts and
+// primary button, so the skeleton shows the type scale and colours on every route.
 import { Link, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { color, maxFontScale, radius, size, space, type } from './tokens';
+import { AppText } from './AppText';
+import { PrimaryButton } from './Button';
+import { color, radius, space, type } from './tokens';
 
 type Props = {
   title: string;
@@ -26,29 +28,19 @@ export function ScreenPlaceholder({ title, purpose, step, next, sheet, children 
     <View style={styles.screen}>
       <ScrollView
         contentContainerStyle={[styles.content, { paddingTop: (sheet ? 0 : insets.top) + space.xl }]}>
-        <Text accessibilityRole="header" maxFontSizeMultiplier={maxFontScale} style={[type.title, styles.text]}>
+        <AppText accessibilityRole="header" style={type.title}>
           {title}
-        </Text>
-        <Text maxFontSizeMultiplier={maxFontScale} style={[type.body, styles.text]}>
-          {purpose}
-        </Text>
+        </AppText>
+        <AppText style={type.body}>{purpose}</AppText>
         <View style={styles.banner}>
-          <Text maxFontSizeMultiplier={maxFontScale} style={[type.small, styles.muted]}>
-            {step}
-          </Text>
+          <AppText style={[type.small, styles.muted]}>{step}</AppText>
         </View>
         {children}
       </ScrollView>
       {next && (
         <View style={[styles.footer, { paddingBottom: sheet ? space.side : Math.max(insets.bottom, space.side) }]}>
           <Link href={next.href} asChild>
-            <Pressable
-              accessibilityRole="button"
-              style={({ pressed }) => [styles.primary, pressed && styles.pressed]}>
-              <Text maxFontSizeMultiplier={maxFontScale} style={[type.button, styles.primaryText]}>
-                {next.label}
-              </Text>
-            </Pressable>
+            <PrimaryButton label={next.label} />
           </Link>
         </View>
       )}
@@ -59,7 +51,6 @@ export function ScreenPlaceholder({ title, purpose, step, next, sheet, children 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: color.bg },
   content: { paddingHorizontal: space.side, paddingBottom: space.xl, gap: space.md2 },
-  text: { color: color.text },
   muted: { color: color.muted },
   banner: {
     backgroundColor: color.banner,
@@ -68,14 +59,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md2,
   },
   footer: { paddingHorizontal: space.side, paddingTop: space.md },
-  primary: {
-    minHeight: size.button,
-    borderRadius: radius.button,
-    backgroundColor: color.ink,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: space.lg,
-  },
-  pressed: { opacity: 0.85 },
-  primaryText: { color: color.bg },
 });

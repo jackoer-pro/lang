@@ -2,8 +2,10 @@
 
 Taken from the 15 app boards on the [Lắng canvas](https://claude.ai/artifact/2K2SYqaMXi7MYBwuojtEci) (rows "Ứng dụng v1"), measured 2026-12-05. When a board and this file disagree, this file wins and the board is updated. Code reads every value from `src/ui/tokens.ts`; no hex codes or font sizes inside screens.
 
+**The Huế dawn look (2026-12-09, canvas rows "Hướng A"):** the Lắng tab opens on a painted lotus pond at dawn, seen from under a Huế roof edge, made plain in Apple's way: one picture at the top, grouped rows below, lots of space. Everyday screens stay calm paper with dark wood for what you press. Light, not effects: no flares, glows or light streaks.
+
 ## Tokens
-**v1 is light only.** `app.json` sets `userInterfaceStyle: "light"`, so the Dark column is empty on purpose. Stone, warm grey and charcoal; no red anywhere in the app (PRD §5).
+**v1 is light only.** `app.json` sets `userInterfaceStyle: "light"`, so the Dark column is empty on purpose. Stone, warm grey and Huế dark wood; no red anywhere in the app (PRD §5).
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
@@ -13,10 +15,10 @@ Taken from the 15 app boards on the [Lắng canvas](https://claude.ai/artifact/2
 | `border` | `#DDD5C9` | – | Card borders, row dividers, the tab bar's top line |
 | `text` | `#2B2926` | – | Body text and headings (12.3:1 on `bg`) |
 | `muted` | `#68625B` | – | Secondary text, labels, inactive tabs (5.1:1 on `bg`, 4.6:1 on `banner`) |
-| `ink` | `#34312D` | – | Primary buttons, the active tab, today's bar (11.0:1 with `bg` text) |
-| `bar` | `#857D73` | – | Past days in the 7-day chart (3.8:1 on `surface`). **The board uses `#B9B1A6` (1.8:1); this changes when Tiến bộ is built** |
-| `line` | `#B9B1A6` | – | Decoration only: the scan arcs on Setup 3, the goal line |
-| `drop-*` | `#7D756B`, `#5F584F`, `#857D73`, `#FFFFFF` | – | Inside the drop and ripple drawing only, never for text |
+| `ink` | `#3A2F28` | – | Huế dark wood (12-09; was charcoal `#34312D`): primary buttons, the active tab, today's bar, crossed stepping stones (11.0:1 with `bg` text) |
+| `bar` | `#857D73` | – | Past days in the chart (3.8:1 on `surface`, 3.1:1 on their `banner` track) and the outline of stones still to cross |
+| `line` | `#B9B1A6` | – | Decoration only: the scan arcs on Setup 3 and the chart's two window rails. The goal line carries meaning, so it is `ink`, dashed (12-09) |
+| `drop-*` | `#7D756B`, `#5F584F`, `#857D73`, `#FFFFFF`, and the board's gradient and edge tones `#FDFCFA`, `#E9E4DC`, `#BDB5AA`, `#6A635A`, `#4E4842` | – | Inside the drop and ripple drawing only, never for text |
 
 **Type.** Two families, loaded at build time:
 - **Lora** for headings, numbers and quotes: weights 600, plus 400 italic for quotes.
@@ -33,6 +35,7 @@ Taken from the 15 app boards on the [Lắng canvas](https://claude.ai/artifact/2
 | `button` / `sheet-title` | Be Vietnam Pro 600 | 16 / 17 | Other primary buttons; sheet titles |
 | `body` | Be Vietnam Pro 400 | 16 / 1.5 | Paragraphs |
 | `row` | Be Vietnam Pro 500 | 15 | List rows, text buttons |
+| `segment` | Be Vietnam Pro 500, 600 when selected | 14 | Segmented control chips (from the boards, 12-09) |
 | `small` | Be Vietnam Pro 400 | 14 / 1.55 | Hints under buttons, status lines |
 | `label` | Be Vietnam Pro 600 | 13 | Field labels and row sublabels (400) |
 | `tab` | Be Vietnam Pro 500, 600 when active | 12 | Tab labels, chart day names |
@@ -66,16 +69,17 @@ Touch screens have no hover: "pressed" replaces it, and "focus" means VoiceOver 
 | **Code boxes**: 4 boxes, a number keypad, digits hidden after typing | empty · typing · done ("Đã tạo" with a tick) · wrong ("Sai mã. Còn 4 lần thử", the boxes clear) · switched off after 5 wrong ("Sai 5 lần nên mã đã khóa…", keypad disabled) | Setup 5, Nhà unlock, Cài đặt |
 | **Tab bar**: `surface`, top `border`, 24px line icons (stroke 1.8), 12px labels | active (`ink`, 600) · inactive (`muted`, 500) | The 4 tabs |
 | **Step dots** | current · done · to do | Setup 1–5 |
-| **Drop and ripple** (SVG) | still · ripple (on a read; off with Reduce Motion) | Lắng tab, Setup 3 |
-| **7-day chart** | today (`ink`, bold day name and its value) · past days (`bar`) · goal line | Tiến bộ |
-| **Lòng bền circles**: 21 | filled · empty | Tiến bộ, share image |
+| **Drop and ripple** (SVG), the big drop | still · ripple (on a read; off with Reduce Motion) | Setup 3 |
+| **Dawn pond scene**: a painted picture (`assets/pond.jpg`) across the top of the Lắng tab, under the status bar. Its height is the smaller of its own and half the screen, cropped from the sky down. A thin Huế roof edge at the top, with a small drop (24 wide) hanging from it. The picture is decorative; the state is in the text below | idle (the drop hangs) · a session starts (the drop falls in about 0.5 s and three rings spread over 1.6 s) · blocked (a small new bead at the eave) · it ends (the bead fills out again) · Reduce Motion (the drop fades; nothing moves) | Lắng tab |
+| **7-day chart**, drawn as a window: thin bars (8 wide) standing on a bottom rail, under a top rail | today (`ink`, bold day name and its value) · past days (`bar`) · goal line (`ink`, dashed, labelled "2 giờ") | Tiến bộ |
+| **Lòng bền stepping stones**: 21 on a gentle path; 7, 14 and 21 are bigger, so the next milestone shows | crossed (`ink`) · to cross (`bar` outline) | Tiến bộ, share image |
 
 ## Accessibility
 - Text contrast is at least 4.5:1 (the lowest pair is `muted` on `banner`, 4.6:1). Bars and icons that carry meaning are at least 3:1.
 - Every control is at least 44 × 44 and has a Vietnamese `accessibilityLabel`; switches and segments set `accessibilityState`.
 - Decorative drawings are hidden from VoiceOver. Meaningful ones are one image with a sentence, as on the boards: "Đạt 60% mục tiêu hôm nay", "7 ngày qua: 5 ngày đạt mục tiêu 2 giờ", "5 trên 21 ngày", "Còn 4 phút 38 giây".
 - Text follows Dynamic Type up to 1.35× (`maxFontSizeMultiplier`), and rows grow rather than cut words.
-- With Reduce Motion on, the ripple and countdown animations stop; the numbers still change.
+- With Reduce Motion on, the falling drop, the ripple and countdown animations stop (the drop fades instead); the numbers still change.
 - A key read gives a vibration **and** text: haptics are never the only sign. Colour is never the only sign either: today is also bold.
 
 ## Words
